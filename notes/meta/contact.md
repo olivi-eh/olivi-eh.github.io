@@ -1,16 +1,26 @@
 title: Contact
 description: How to contact me and list of social media platforms I actively use.
-modified: 2025-01-19
+modified: 2026-12-08
 ---
 
-## <i class="fa-duotone fa-light fa-envelope me-1"></i>Contact
+# <i class="fa-duotone fa-light fa-envelope me-1"></i>Contact
 
 Do you want to chat about something I've talked about, share a new opportunity with me,
 or simply would like to say hi? I would love to hear from you! Read more [about my communication style](/communication-style).
 
-The fastest way to reach me is via email at `bourgeoisor [symbol] gmail.com`.
+The fastest way to reach me is via email at <span id="email" data-user="bourgeoisor" data-host="gmail.com">`bourgeoisor [symbol] gmail.com`</span>.
 
-### Socials
+<script>
+  // Builds the address in the browser so it isn't in the HTML for scrapers to collect
+  const email = document.getElementById('email');
+  const address = `${email.dataset.user}@${email.dataset.host}`;
+  const link = document.createElement('a');
+  link.href = `mailto:${address}`;
+  link.textContent = address;
+  email.replaceChildren(link);
+</script>
+
+## Socials
 
 You can follow me or DM me through one of my social accounts:
 
@@ -21,7 +31,7 @@ You can follow me or DM me through one of my social accounts:
 
 I am not generally active on any other social media platforms. If in doubt, it's probably not me.
 
-### Blogs
+## Blogs
 
 In addition to [this site's blog](/blog/), I also sometimes publish articles at the following places:
 

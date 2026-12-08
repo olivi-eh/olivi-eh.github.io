@@ -10,6 +10,9 @@ __pycache__/
 .idea/
 .DS_Store
 
+# Build cache (generated share images)
+.cache/
+
 # Build staging directories
 out.tmp/
 out.old/

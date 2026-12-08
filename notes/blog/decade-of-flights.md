@@ -5,7 +5,6 @@ tags: datavis
 published: 2025-06-29
 modified: 2025-06-29
 template: blog
-length: 5
 ---
 
 I took my first flight on June 1, 2015 at the age of 20[^*]. Now well into June 2025, I wanted to look back on the past 10 years and see what kind of statistics I could get out of it. Please make sure your seat and tray table are in the upright position for take-off!
@@ -15,7 +14,7 @@ I took my first flight on June 1, 2015 at the age of 20[^*]. Now well into June 
 
 [^*]: Well okay... That's not exactly true. In late-2012 I stepped aboard an old Cessna 140 held together by duct tape and fairy dust about an hour north of Quebec City, and in the summer of 2014 I hung out in the back of a Cessna 182 and climbed up 10,000 feet before jumping out of it. But my first commercial flight was in 2015 so let's run with that.
 
-### Historical flight data
+## Historical flight data
 
 As I've mentioned in [my blog post about Obsidian](/obsidian), I take note of a lot of things. This includes flights that I've taken. I had on hand a complete list of flights that I've taken in the past, but I realized that it only contained flight numbers and dates, and nothing else. Surely the rest of the data should be available online somewhere, right?
 
@@ -23,7 +22,7 @@ It didn't take me long to realize that historical flight data was extremely diff
 
 From there, I built a short Python script to intake my flight data and output stats and graphs. Full disclosure, I am not a stats or data vis person, but I did my best!
 
-### Preliminary results
+## Preliminary results
 
 Using the aforementioned script, I computed a handful of interesting statistics out of the 76 flights I've taken over the past decade. Here they are:
 
@@ -42,7 +41,7 @@ Using the aforementioned script, I computed a handful of interesting statistics 
 
 Who knew that I would've spent just shy of 250 hours over the past decade stuck in airplanes! I don't think I want to know how many hours I've spent in the airports waiting for said flights, though.
 
-### When do I travel?
+## When do I travel?
 
 Immediately, the first thing that comes to mind in the following chart is that the global pandemic of 2020 really put a pause in my own travels. I did not fly at all in either 2020 or 2021, and only by necessity during 2022 and 2023. In fact, I'm still not up to par with the amount of flying I used to do pre-2020.
 
@@ -54,7 +53,7 @@ It's also fairly noticeable that I don't travel during the winter, in general. M
 ![Chart showcasing the # of flights per month](/static/images/decade-of-flights/flights_per_month.webp)
 {caption: Chart showcasing the # of flights per month.}
 
-### Where do I travel?
+## Where do I travel?
 
 I've lived most of my life on the east coast of Canada, which is a fairly sparsely populated area. This means that most of my flights had connections through Toronto or Montreal. It also means that a lot of these flights started or ended in Moncton, which was the city near where I grew up.
 
@@ -66,7 +65,7 @@ Consequently, the airports I've been in the most are also all Canadians (many of
 ![Chart showcasing the # of flights per airport](/static/images/decade-of-flights/flights_per_airport.webp)
 {caption: Chart showcasing the # of flights per airport.}
 
-### Through which means do I travel?
+## Through which means do I travel?
 
 This first chart is interesting. I thought for sure that the top aircraft used in my past flights would be a Boeing or an Airbus but hey, we do love that Bombardier representation!
 
@@ -78,7 +77,7 @@ And... Yeah I'm mostly an Air Canada guy. They often offer the best availability
 ![Chart showcasing the # of flights per airline](/static/images/decade-of-flights/flights_per_airline.webp)
 {caption: Chart showcasing the # of flights per airline.}
 
-### What do the flights look like?
+## What do the flights look like?
 
 Lastly, I was also interested in seeing how flights themselves looked like, in a bit more detail (departures, arrivals, duration, delays).
 
@@ -102,7 +101,7 @@ Delays was an interesting metric to chart, because naively I think of myself as 
 ![Chart showcasing the # of flights per arrival delta](/static/images/decade-of-flights/flights_per_arrival_delta_30m.webp)
 {caption: Chart showcasing the # of flights per arrival delta.}
 
-### Future improvements
+## Future improvements
 
 That's it for now, but I'm thinking of perhaps doing another one of these every 5 years or so. There are a number of improvements I'd like to look at for next time, including:
 

@@ -5,13 +5,12 @@ tags: webdev
 published: 2024-12-23
 modified: 2024-12-24
 template: blog
-length: 6
 related: my-personal-website
 ---
 
 This is officially the first post on my personal website since... Well, ever! In fact, my "personal website" had never before today been anything more than a simple glorified online resume (see the appendix section at the end of this post for some screenshots). So... Welcome to the next step in its evolution! I'm happy you're here!
 
-### A bit of historical context
+## A bit of historical context
 
 I got my first computer in 2001, though it wouldn't be connected to the Internet until 2003. At the time, much of the Internet was still static pages or at most PHP pages with basic interactivity. Dial-up was still common in households (I vividly remember my parents asking me to get off the Internet so they could make a phone call, and the [dial-up connection noises](https://en.wikipedia.org/wiki/File:Dial_up_modem_noises.ogg) are forever imprinted in my memory). Social media was just starting up (Myspace was founded that year, and Facebook wouldn't exist for another year), but despite the lack of interactive platforms as we know them today, many had personal web pages. This era of the Internet is now retroactively known as [Web 1.0](https://en.wikipedia.org/wiki/Web_2.0#Web_1.0).
 
@@ -19,7 +18,7 @@ During those early 2000s years, I fell in love with both the technology and the 
 
 Then, in the following years, there was an explosion of social media platforms: Myspace (2003), Facebook (2004), YouTube (2005), Twitter (2006), Tumblr (2007), and many more. The convenience, ease of use, and wanting to be where your friends were drove a lot of people to move away from their own managed websites, and away from forums, to create social media profiles instead. Slowly at first, but by the late 2000s it was clear that this trend was here to stay.
 
-### Why build a personal website?
+## Why build a personal website?
 
 Today in 2024, having a personal website (or even spending a significant amount of time browsing non-corporate platforms) is an anomaly, with virtually everyone spending much of their Internet time on the same few handful corporate web services. The result is centralisation of content, depersonalisation, and uniformisation. Web forums are now deserted, and personal websites are few and far between. But we can change that!
 
@@ -35,7 +34,7 @@ So what are the advantages of creating the web "the old way"?
 
 - **It's a ton of fun**, and a great learning experience!
 
-### What will I use this website for?
+## What will I use this website for?
 
 As you may have noticed already (if you decided to take a peek at the navigation bar), I have a few goals for this website:
 
@@ -49,7 +48,7 @@ As you may have noticed already (if you decided to take a peek at the navigation
 
 I'm also brainstorming additional sections (like an album for my [photographs](https://www.instagram.com/olivi_eh/)). Look forward to it!
 
-### How can you get started?
+## How can you get started?
 
 Interested in also having a little piece of the Internet you can call home, but not sure how to get started? Let's look at this together. The best part? You can have your own personal website, up and running for others to see, entirely for free!
 
@@ -76,7 +75,7 @@ In my [next post](/my-personal-website/) (which is already up!), I will do a dee
 
 ---
 
-### Appendix: Evolution over the years
+## Appendix: Evolution over the years
 
 In the process of building this version, I decided to do a little bit of digital spelunking to fetch screenshots of previous versions of my website. Think of this section like a little bonus! The source code repository for this only goes back as far as 2015, though I'm sure I had _something_ in the years prior. Unfortunately, I wasn't able to find backups of any of it, so it's likely been lost to time.
 

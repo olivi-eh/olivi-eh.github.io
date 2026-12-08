@@ -1,0 +1,168 @@
+# Cards rendered by {cards: ...} shortcodes on /resume/, /employment/, and /projects/.
+# Entries are listed newest first.
+
+[[employment]]
+role = "Senior DevRel Developer"
+org = "Google"
+dates = "2020 — Now"
+location = "Toronto, ON"
+logo = "logo-google.png"
+logo_height = 40
+highlights = [
+    "Technical lead for flagship Google Cloud reference architectures, Microservices Demo and Bank of Anthos, showcasing cloud-native best practices, totaling 21,000+ stars.",
+    "Strategized the Developer Experience (DX) roadmap for Google Kubernetes Engine (GKE), identifying critical friction points and implementing workflows that reduced developer onboarding time.",
+    "Created and maintained sample applications and client libraries for GKE products.",
+    "Produced high-authority technical content (tutorials, labs, architecture guides, and articles).",
+    "Presented talks and delivered workshop labs at conferences and workshop events.",
+    "Cross-functional collaborator with product and engineering teams to advocate for developer needs.",
+]
+
+[[employment]]
+role = "Senior Software Developer"
+org = "Dell EMC"
+dates = "2018 — 2020"
+location = "Moncton, NB"
+logo = "logo-dell-emc.png"
+logo_height = 30
+highlights = [
+    "Developer on a software offering for storing and analyzing high volumes of streaming data.",
+    "Led a team of five developers to implement and streamline product upgradability.",
+    "Implemented feature from PoC to release to reduce latency and improve data throughput tenfold.",
+    "Developed Kubernetes operators and service brokers for Pravega and Flink analytics.",
+    "Led a team of quality assurance engineers to develop and refine new testing processes.",
+    "Designed and developed a flexible Kubernetes PaaS installer used in multiple projects.",
+]
+
+[[employment]]
+role = "Research Assistant"
+org = "Mount Allison University"
+dates = "2018"
+location = "Sackville, NB"
+logo = "logo-mount-allison.png"
+logo_height = 40
+highlights = [
+    "Developed a custom template for displaying dynamically loaded data on Ektron CMS.",
+    "Converted a multi-table FileMaker database containing 20,000+ entries to an open flat-file format.",
+    "Designed layouts to display static database entries in a custom CMS page.",
+]
+
+[[employment]]
+role = "Software Developer"
+org = "Canada Moto Guide"
+dates = "2016 — 2017"
+location = "Sackville, NB"
+logo = "logo-canada-moto-guide.png"
+logo_height = 35
+highlights = [
+    "Revamped the overall feel of the website with bolder colors and responsive design.",
+    "Designed and developed a new layout for the homepage with bolder and brighter colors.",
+    "Optimized the main WordPress theme to be accessible over a variety of mobile devices.",
+]
+
+[[employment]]
+role = "Software Development Intern"
+org = "Dell EMC"
+dates = "2017"
+location = "Moncton, NB"
+logo = "logo-dell-emc.png"
+logo_height = 30
+highlights = [
+    "Implemented a metric aggregation system for multi-node clusters using StatsD and Graphite.",
+    "Developed a longevity test suite for a stress framework of continuously streaming data.",
+    "Maintained and automated the deployment of a DC/OS platform on bare metal nodes.",
+]
+
+[[employment]]
+role = "IT Technician"
+org = "Mount Allison University"
+dates = "2015 — 2017"
+location = "Sackville, NB"
+logo = "logo-mount-allison.png"
+logo_height = 40
+highlights = [
+    "Performed troubleshooting of various software and hardware issues.",
+    "Configured and set up new computers and systems, both Windows and macOS.",
+    "Advised staff and faculty members following technology-related questions.",
+]
+
+[[employment]]
+role = "Teaching Assistant"
+org = "Mount Allison University"
+dates = "2015 — 2017"
+location = "Sackville, NB"
+logo = "logo-mount-allison.png"
+logo_height = 40
+highlights = [
+    "Helped and guided students during computer science course labs.",
+    "Graded and gave feedback to students on assignments and projects.",
+    "Hosted review sessions prior to midterms and final exams.",
+]
+
+[[employment]]
+role = "Software Development Intern"
+org = "EMC Corporation"
+dates = "2016"
+location = "Moncton, NB"
+logo = "logo-emc-corporation.png"
+logo_height = 35
+highlights = [
+    "Led the development and automation of a virtual cluster deployment tool running in OpenStack.",
+    "Improved the error recovery capabilities of Ansible Playbooks launched for continuous integration.",
+    "Implemented workflow and automation features for the team's continuous integration bot.",
+]
+
+[[projects]]
+role = "Creator"
+org = "Kaero"
+dates = "2024 — Now"
+source = "https://github.com/olivi-eh/kaero"
+logo = "logo-kaero.png"
+logo_height = 30
+highlights = [
+    "Kaero is a lightweight and cozy terminal-based IRC client built in Golang.",
+    "Implements 125+ well-known IRC replies and 31+ user commands.",
+    "Supports SSL/TLS and UTF-8 with full-width characters.",
+]
+
+[[projects]]
+role = "Creator"
+org = "XIV ToDo"
+dates = "2021 — Now"
+website = "https://xivtodo.com"
+source = "https://github.com/olivi-eh/xivtodo"
+logo = "logo-xivtodo.png"
+logo_height = 30
+highlights = [
+    "XIV ToDo is a companion web app for the massively multiplayer online game, Final Fantasy XIV.",
+    "Provides useful character-based dashboards, tailored checklists, and tools.",
+    "Built from scratch using Vue.js, Firestore and Cloud Run, and available open source on GitHub.",
+    "Receives a sustained 500+ daily active users and 700,000+ yearly page views.",
+]
+
+[[projects]]
+role = "Developer"
+org = "olivi-eh.dev"
+dates = "2015 — Now"
+website = "https://olivi-eh.dev"
+source = "https://github.com/olivi-eh/olivi-eh.github.io"
+logo = "logo-olivi-eh.png"
+logo_height = 30
+logo_alt = "Logo for olivi-eh/"
+highlights = [
+    "My personal website where I host my resume, projects, and other relevant information.",
+    "Writes and publishes blog posts on various topics (tech, urbanism, philosophy).",
+    "Built from scratch using only HTML and CSS, and a Python pipeline to render Jinja templates.",
+]
+
+[[education]]
+role = "B.Sc. Computer Science"
+org = "Mount Allison University"
+dates = "2014 — 2018"
+location = "Sackville, NB"
+logo = "logo-mount-allison.png"
+logo_height = 40
+highlights = [
+    "President of the Mathematics and Computer Science Society.",
+    "Senior team member for the International Collegiate Programming Contest.",
+    "Peer tutor for the Meighen Centre for Learning Assistance and Research.",
+]

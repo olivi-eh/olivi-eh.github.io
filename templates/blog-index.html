@@ -1,9 +1,9 @@
 {% include "_prefix.html" %}
-<main>
+<main id="main">
   <div id="main-content">
     {{ md_html|safe }}
 
-    {% with hide_see_all=true %}
+    {% with group_by_year=true %}
       {% include "_blog-list.html" %}
     {% endwith %}
   </div>

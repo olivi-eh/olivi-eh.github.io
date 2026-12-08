@@ -52,7 +52,8 @@ class BuildLog:
 
     def warn(self, message):
         self.warnings.append(message)
-        print(f'  {yellow("!")} {message}', flush=True)
+        indented = message.replace('\n', '\n    ')
+        print(f'  {yellow("!")} {indented}', flush=True)
 
     @contextmanager
     def step(self, label):

@@ -5,9 +5,9 @@ tags: OTHER TAG
 published: 2025-01-01
 modified: 2025-01-01
 template: blog
-length: LENGTH
 ---
 
+<!-- Sections start at ## (the post title is the page's h1); reading time is calculated -->
 <!-- TODO: Review meta tags -->
 <!-- TODO: Check spelling + UK -->
 <!-- TODO: Publish -->

@@ -1,8 +1,7 @@
 {% from "_macros.html" import post_info -%}
-<div id="blog-list">
+{% macro post_cards(items, see_all) %}
   <div class="resume-cards-group">
-  {% for post in posts %}
-  {% if post.published %}
+  {% for post in items %}
     <a href="{{ post.url_absolute }}">
         <div class="resume-card">
           <div class="resume-card-header">
@@ -14,9 +13,8 @@
           </div>
         </div>
       </a>
-    {% endif %}
     {% endfor %}
-    {% if not hide_see_all %}
+    {% if see_all %}
     <div class="resume-card">
       <div class="resume-card-header">
         <b><i class="fa-regular fa-angle-right me-1"></i><a href="/blog/">See all posts</a></b>
@@ -24,4 +22,15 @@
     </div>
     {% endif %}
   </div>
+{% endmacro %}
+<div id="blog-list">
+  {% set published = posts|selectattr("published")|list %}
+  {% if group_by_year %}
+  {% for year, items in published|groupby(attribute="published.year")|reverse %}
+  <h3>{{ year }}</h3>
+  {{ post_cards(items, false) }}
+  {% endfor %}
+  {% else %}
+  {{ post_cards(published, not hide_see_all) }}
+  {% endif %}
 </div>

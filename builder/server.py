@@ -5,6 +5,7 @@ import time
 from pathlib import Path
 
 from builder.config import (
+    DATA_DIR,
     NOTES_DIR,
     OUT_DIR,
     ROOT_DIR,
@@ -16,7 +17,7 @@ from builder.log import BuildError, bold, cyan, dim, error, timestamp
 from builder.renderer import build
 
 PORT = 8082
-WATCH_DIRS = [NOTES_DIR, TEMPLATES_DIR, STATIC_DIR, STATIC_ROOT_DIR]
+WATCH_DIRS = [NOTES_DIR, DATA_DIR, TEMPLATES_DIR, STATIC_DIR, STATIC_ROOT_DIR]
 
 
 def snapshot():

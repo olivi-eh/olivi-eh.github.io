@@ -1,21 +1,46 @@
 {% from "_macros.html" import post_info -%}
 {% include "_prefix.html" %}
-<main>
+<main id="main" class="post">
   <div id="main-header">
-    <p><a href="/blog/">Blog</a> / <b>{{ title_raw }}</b></p>
+    <p class="post-back"><i class="fa-regular fa-angle-left me-1"></i><a href="/blog/">All posts</a></p>
+    <h1>{{ title_raw }}</h1>
 
     <p>{{ description }}</p>
-    
-    {{ post_info(page) }}
+
+    <p>
+      <span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-user-pen color-orange"></i>
+        <a href="/about/" rel="author">Olivier Bourgeois</a>
+      </span>
+      {{ post_info(page, link_tags=true) }}
+    </p>
   </div>
 
   <div id="main-content">
-    <h2>{{ title_raw }}</h2>
     {{ md_html|safe }}
+
+    {% if page.related_posts %}
+    <h2>Related posts</h2>
+    <ul>
+      {% for related in page.related_posts %}
+      <li><a href="{{ related.url_absolute }}">{{ related.title_raw }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </div>
 
-  <div id="main-footer">
-    <span><a href="/blog/">View all posts</a></span>
-  </div>
+  <nav id="main-footer" aria-label="More posts">
+    <div class="post-nav-older">
+      {% if page.older %}
+      <span class="post-nav-label">Previous post</span>
+      <a href="{{ page.older.url_absolute }}" rel="prev">{{ page.older.title_raw }}</a>
+      {% endif %}
+    </div>
+    <div class="post-nav-newer">
+      {% if page.newer %}
+      <span class="post-nav-label">Next post</span>
+      <a href="{{ page.newer.url_absolute }}" rel="next">{{ page.newer.title_raw }}</a>
+      {% endif %}
+    </div>
+  </nav>
 </main>
 {% include "_suffix.html" %}

@@ -4,7 +4,6 @@ tags: poem
 published: 2026-09-01
 modified: 2026-09-01
 template: blog
-length: 1
 ---
 
 I get up from bed slightly shivering,<br>

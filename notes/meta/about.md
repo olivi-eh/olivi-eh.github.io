@@ -1,15 +1,15 @@
 title: About
-description: Learn more about me, my interests, and my upbringings.
-modified: 2026-10-12
+description: Learn more about me, my interests, and my upbringing.
+modified: 2026-12-08
 ---
 
-## <i class="fa-duotone fa-light fa-messages-question me-1"></i>About me
+# <i class="fa-duotone fa-light fa-messages-question me-1"></i>About me
 
 If you're here, you're likely curious about me. Why this page? **Life is short**, and if it helps
 someone connect over shared interests, that's a win. This page also serves as a sort of **ever-evolving
 auto-biography**. See something interesting? Have questions? I'd love to [hear from you](/contact/)!
 
-### Hobbies & interests
+## Hobbies & interests
 
 Some things that inspire me, in no particular order!
 
@@ -28,11 +28,11 @@ Some things that inspire me, in no particular order!
 - <i class="fa-duotone fa-light fa-person-hiking color-orange"></i>
 **Time in nature**, rock climbing, hiking, and wandering in botanical gardens.
 - <i class="fa-duotone fa-light fa-chart-mixed-up-circle-dollar color-green"></i>
-**Financial independance**, FIRE movement, DIY investing, simple living.
+**Financial independence**, FIRE movement, DIY investing, simple living.
 - <i class="fa-duotone fa-light fa-radio color-aqua"></i>
 **Listening to music**, particularly progressive rock and metal.
 
-### Assorted fun facts
+## Assorted fun facts
 
 It's like two truths one lie, except I'm only listing truths! Again in no particular order.
 
@@ -49,7 +49,7 @@ It's like two truths one lie, except I'm only listing truths! Again in no partic
 - Didn't have a cellphone until mid-high school, a Palm Pre I purchased from a part-time job.
 - Love sharing hugs, receiving post cards, and connecting with others.
 
-### Favourite media
+## Favourite media
 
 Everything listed below, I consider "favourites".
 
@@ -64,7 +64,7 @@ Everything listed below, I consider "favourites".
 - <i class="fa-duotone fa-light fa-film color-red"></i>
 **Watching (films)**: Back to the Future, Ghibli, The Lord of the Rings, Monty Python, Pixar, Star Wars.
 
-### Brief timeline
+## Brief timeline
 
 Here's a very brief timeline of major events of my life. Non-exhaustive, of course!
 
@@ -78,8 +78,8 @@ Here's a very brief timeline of major events of my life. Non-exhaustive, of cour
 - **2004** (10y): Around this point, I **wanted to become an astronaut** and got very interested in everything space-related.
 - **2005** (11y): **Started learning English** more in-depth.
 - **2006** (12y): **Started playing drums**, getting my first ever kit (an Alesis DM5-based one).
-- **2007** (13y): Also **started playing guitar**. Coincidentally, the Taylor I went on to aquire a decade later was built that same year. **Learned C++** and got into programmation as a hobby.
-- **2008** (14y): **Graduaded from middle school** and **started highschool**. **Got into photography** as a hobby. At this point I thought I'd get into robotics or electronics as a career.
+- **2007** (13y): Also **started playing guitar**. Coincidentally, the Taylor I went on to acquire a decade later was built that same year. **Learned C++** and got into programming as a hobby.
+- **2008** (14y): **Graduated from middle school** and **started highschool**. **Got into photography** as a hobby. At this point I thought I'd get into robotics or electronics as a career.
 - **2010** (16y): Attended my first **LAN party**. Later that year, I would **host my own**, a yearly tradition I kept up with friends for the following 10 years before moving out of the province.
 - **2011** (17y): **Started learning Japanese** on and off.
 
@@ -87,7 +87,7 @@ Here's a very brief timeline of major events of my life. Non-exhaustive, of cour
 **Entering university**
 
 - **2012** (18y): **Graduated from highschool**, **moved to Québec (QC) alone** to attend Université Laval in software engineering. Boarded my **first ever flight** (a two-seater Cessna 140).
-- **2014** (20y): **Transferred university** to Mount Allison University in NB (for a variety of reasons) to pursue computer science. Went to the **outside the country for the first time** (USA). Hiked my **first 5k+ ft mountain** (Mount Katahdin in ME, a hair short from being an ultra). **Went skydiving**. Attended my **first big convention**, PAX East in Boston (MA).
+- **2014** (20y): **Transferred university** to Mount Allison University in NB (for a variety of reasons) to pursue computer science. Went **outside the country for the first time** (USA). Hiked my **first 5k+ ft mountain** (Mount Katahdin in ME, a hair short from being an ultra). **Went skydiving**. Attended my **first big convention**, PAX East in Boston (MA).
 - **2015** (21y): Took my **first ever (commercial) flights**, visiting university friends in Calgary (AB), Banff (AB), Los Angeles (CA), and Montreal (QC).
 - **2016** (22y): Hired for my **first summer tech internship**, at EMC Corporation.
 - **2017** (23y): Spent **3 weeks travelling Western Europe** as my **first truly solo trip** (and first time being outside North America). Completed a second **summer internship at EMC** (now acquired by Dell). Flew out to Mountain View (CA) for **interviews with Google** (which I wouldn't pass).

@@ -1,5 +1,5 @@
 import re
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit, urlunsplit
 from xml.etree import ElementTree as ET
 
 import markdown
@@ -8,7 +8,7 @@ from markdown.inlinepatterns import InlineProcessor
 from markdown.treeprocessors import Treeprocessor
 from PIL import Image
 
-from builder.config import ROOT_DIR, domain
+from builder.config import ROOT_DIR, domain, social_profiles
 from builder.log import BuildError
 
 # Everything 'extra' bundles except 'footnotes', which SectionFootnotesExtension replaces
@@ -48,8 +48,21 @@ class AutoExternalLinksTreeprocessor(Treeprocessor):
                 and not href.startswith(self.internal_prefixes)
             )
             is_pdf = href.endswith('.pdf')
+            rel = element.get('rel', '').split()
             if is_external or is_pdf:
                 element.set('target', '_blank')
+                rel.append('noopener')
+            if href in social_profiles:
+                rel.append('me')
+            if rel:
+                element.set('rel', ' '.join(dict.fromkeys(rel)))
+
+            # /about -> /about/: pages live in directories, so GitHub Pages would otherwise redirect
+            url = urlsplit(href)
+            last_segment = url.path.rsplit('/', 1)[-1]
+            is_internal_page = href.startswith('/') and not href.startswith('//') and '.' not in last_segment
+            if is_internal_page and last_segment:
+                element.set('href', urlunsplit(url._replace(path=url.path + '/')))
 
 
 class AutoExternalLinksExtension(Extension):
@@ -128,6 +141,26 @@ class ImagesExtension(Extension):
         md.treeprocessors.register(ImagesTreeprocessor(md), 'images', 10)
 
 
+class TableWrapperTreeprocessor(Treeprocessor):
+    """Wraps each table in a div that scrolls sideways when the table is wider than the screen."""
+
+    def run(self, root):
+        parent_map = {child: parent for parent in root.iter() for child in parent}
+        for table in list(root.iter('table')):
+            parent = parent_map[table]
+            idx = list(parent).index(table)
+            wrapper = ET.Element('div', {'class': 'table-wrapper'})
+            wrapper.tail, table.tail = table.tail, None
+            parent.remove(table)
+            wrapper.append(table)
+            parent.insert(idx, wrapper)
+
+
+class TableWrapperExtension(Extension):
+    def extendMarkdown(self, md):
+        md.treeprocessors.register(TableWrapperTreeprocessor(md), 'table_wrapper', 5)
+
+
 class ShortcodesInlineProcessor(InlineProcessor):
     CLASS_MAP = {'small': 'text-small', 'caption': 'img-caption'}
 
@@ -159,6 +192,7 @@ def get_markdown_instance(site_domain: str = domain) -> markdown.Markdown:
             AutoExternalLinksExtension(site_domain=site_domain),
             SectionFootnotesExtension(),
             ImagesExtension(),
+            TableWrapperExtension(),
             ShortcodesExtension(),
         ]
     )

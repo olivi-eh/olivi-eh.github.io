@@ -5,13 +5,12 @@ tags: webdev
 published: 2024-12-24
 modified: 2024-12-24
 template: blog
-length: 5
 related: hello-world
 ---
 
 In my [previous post](/hello-world/), I introduced the latest version of my personal website (the one you're looking at now.) In the past, changes to my web page were iterative, but this time I wanted to start from scratch. New beginnings; infinite possibilities. Let's dive into how this site was built!
 
-### A blank slate
+## A blank slate
 
 When I started this project, I had a few goals in mind and some ideas of what I wanted the end result to look like. I wanted a handful of pages with varying content, beautiful cards for my online resume, and a blog where I could publish writings. Most importantly though, I also wanted this project to be a learning opportunity. I'd always relied on at the very least a CSS framework like [Bootstrap](https://getbootstrap.com/) or other preexisting libraries[^*].
 
@@ -19,7 +18,7 @@ This time, as a challenge for myself, I aimed to use _nothing_ external. Only HT
 
 [^*]: There is nothing wrong with avoiding reinventing the wheel, and it's often [the preferable option](https://en.wikipedia.org/wiki/Not_invented_here#cite_note-5), especially if you're not intentionally looking for the learning experience that comes from a more DIY solution.
 
-### Generating worlds
+## Generating worlds
 
 You know how I said, about five seconds ago, how I didn't want to use any external libraries? Well that didn't last long at all. I knew from the start that I wanted to write my blog posts in [Markdown](https://www.markdownguide.org/cheat-sheet/) for simplicity and portability, but that meant converting it to HTML. So the first thing I worked on was a Markdown-to-HTML conversion script.
 
@@ -61,7 +60,7 @@ So now I have a handful of generated HTML files, but without any styling it does
 ![Screenshot of the now/ page before styling](/static/images/my-personal-website/website-before-style.webp)
 {caption: The now/ page without any styling.}
 
-### Let there be colour!
+## Let there be colour!
 
 As mentioned earlier, I typically use [Bootstrap](https://getbootstrap.com/) to help structure my websites and then style on top of it (a little fun fact is that [XIV ToDo](https://xivtodo.com/), which I created, also uses Bootstrap!) One of the problems with a CSS framework is that it can be difficult to get away from the "default" look it gives you out of the box. This time, I wanted to try creating something entirely different from scratch.
 
@@ -104,7 +103,7 @@ For the icons, I leveraged my trusty [Font Awesome](https://fontawesome.com/) Pr
 
 I have to say that even as I write this blog post, I'm still tweaking the styling ever so slightly. So it's always a work in progress, and that's okay!
 
-### The invisible host
+## The invisible host
 
 Finally, I now need to host my website somewhere. Since previous versions of my website were already using [GitHub Pages](https://pages.github.com/) (and it has been working great for me), I decided to leave it as-is. The only change I needed to make was adding a GitHub workflow to run the page generator whenever new changes were pushed to the repository and create a `gh-pages` branch with its output.
 

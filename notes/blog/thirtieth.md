@@ -5,14 +5,13 @@ tags: retrospective
 published: 2025-10-19
 modified: 2025-10-19
 template: blog
-length: 12
 ---
 
 Have you ever had a year so full of changes, adventures, and development, that the obvious outcome was to write about it? I'm not sure I had, until this year. Initially I even thought of writing some sort of wise "30 lessons learned at 30", but I don't consider myself wise (and those kinds of posts are a dime a dozen anyway), so instead I settled for "30 photos from my 30 (with accompanying thoughts)".
 
 Consider this a sort of retrospective over the past twelve months. Enjoy!
 
-### Land of the rising sun
+## Land of the rising sun
 
 It was October 19, 2024. I woke up on the day of my 30th birthday from the comfort of my own bed-- Except... Wait a minute, this isn't my bed! In fact this isn't even Canada! That's right. I had decided that the best place to wake up for my special three-decades celebration would be in a cool and windy autumn-adorned Sapporo, Japan. And what a great decision that was!
 
@@ -36,7 +35,7 @@ For the curious, I spent the day of my 30th birthday hiking up Mount Moiwa (è—»å
 ![New and old friends at the Nintendo Museum in Kyoto](/static/images/thirtieth/japan_nintendo.webp)
 {caption: New and old friends at the Nintendo Museum in Kyoto.}
 
-### Hermes watches over me
+## Hermes watches over me
 
 What a packed twelve months this was for travels! 23 flights (and frankly too many trains and buses to remember) bringing me to 20 different cities over the course of 11 trips. I'd been an avid traveller since about 2015, but had taken a break due to the global pandemic. In fact, I did not really go anywhere for the three years starting in 2020.
 
@@ -70,7 +69,7 @@ We'll see what this new year brings in terms of travels, but so far it's looking
 ![Area 15, that's the aliens thing right?](/static/images/thirtieth/vegas.webp)
 {caption: Area 15, that's the aliens thing right?}
 
-### Joy in nature's embrace
+## Joy in nature's embrace
 
 Alright I'll come clean, I mostly added this section to have an excuse for the photos. Will you forgive me?
 
@@ -95,7 +94,7 @@ But that's not to say that I haven't also spent a great chunk of my year climbin
 ![Spent time in the mountains of Squamish](/static/images/thirtieth/squamish.webp)
 {caption: Spent time in the mountains of Squamish.}
 
-### Live music and other acts*
+## Live music and other acts*
 
 This year was a great year for music. Between some of my favorite acts releasing new albums and seeing them play live, as well as the very recent news of my all-time favorite act (Rush) announcing one last tour after 10 years of retirement, it seemed like every month had something fun happening!
 
@@ -130,7 +129,7 @@ Towards the end of summer, I also managed to catch Back to the Future: The Music
 ![Finale spectacle of The Killers show](/static/images/thirtieth/killers.webp)
 {caption: Finale spectacle of The Killers show.}
 
-### On the road for work
+## On the road for work
 
 I'm realising as I'm writing these words that there's quite a bit of overlap between the sections of this blog post, but it's my birthday so I'm allowed, right? The past year brought quite a bit of change to what I do for work.
 
@@ -157,7 +156,7 @@ And although plans for 2026 are not quite done yet, I have the suspicion that tr
 ![Collecting Google Cloud wristbands like they're Infinity Stones](/static/images/thirtieth/bands.webp)
 {caption: Collecting Google Cloud wristbands like they're Infinity Stones.}
 
-### Growth loves discomfort
+## Growth loves discomfort
 
 The past year brought on a lot of change and growth.
 
@@ -182,7 +181,7 @@ And I'm of course looking forward to what learning and growth the next year brin
 ![Presenting a workshop on agentic development](/static/images/thirtieth/accelerate.webp)
 {caption: Presenting a workshop on agentic development.}
 
-### Life's greatest treasure
+## Life's greatest treasure
 
 Friendship. The answer is friendship. And do I ever feel grateful for it!
 
@@ -211,7 +210,7 @@ This is a short section, but I mostly really wanted to include photos of many of
 ![Had a great time wandering inside Omega Mart](/static/images/thirtieth/omega.webp)
 {caption: Had a great time wandering inside Omega Mart.}
 
-### Goodbye 30, hello 31!
+## Goodbye 30, hello 31!
 
 Twelve months later, today is my birthday once again. Not in Japan this time[^*], but instead from my new home in Toronto. I continue to be grateful for what life has to offer me, and looking forward to another twelve months full of new adventures and lovely people.
 

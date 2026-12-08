@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Tag pages only list posts that are linked from /blog/ already
+Disallow: /tags/
 
 Sitemap: https://olivi-eh.dev/sitemap.xml

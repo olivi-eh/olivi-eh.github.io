@@ -1,0 +1,39 @@
+{#- Renders one section of data/resume.toml. Called by the {cards: ...} shortcode. -#}
+{% macro cards(section, entries, more=None) -%}
+<div class="resume-cards-group">
+  {% for entry in entries %}
+  <div class="resume-card">
+    <div class="resume-card-header">
+      <div>
+        <b>{{ entry.role }}</b> {{ "of" if section == "projects" else "at" }} <b>{{ entry.org }}</b><br>
+        <span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-calendar me-1 color-green"></i>{{ entry.dates }}</span>
+        {% if entry.location %}
+        <span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-location-dot me-1 color-red"></i>{{ entry.location }}</span>
+        {% endif %}
+        {% if entry.website %}
+        <span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-globe-pointer me-1 color-aqua"></i><a href="{{ entry.website }}" target="_blank" rel="noopener">Website</a></span>
+        {% endif %}
+        {% if entry.source %}
+        <span class="me-2 no-wrap"><i class="fa-brands fa-github me-1"></i><a href="{{ entry.source }}" target="_blank" rel="noopener">Source</a></span>
+        {% endif %}
+      </div>
+      <img class="no-radius h-{{ entry.logo_height }} d-sm-none" src="/static/assets/{{ entry.logo }}" alt="{{ entry.logo_alt or 'Logo for ' ~ entry.org }}">
+    </div>
+    <div class="resume-card-content">
+      <ul>
+        {% for highlight in entry.highlights %}
+        <li>{{ highlight }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% endfor %}
+  {% if more %}
+  <div class="resume-card">
+    <div class="resume-card-header">
+      <b><i class="fa-regular fa-angle-right me-1"></i><a href="{{ more }}">See all {{ section }}</a></b>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{%- endmacro %}

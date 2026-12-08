@@ -22,37 +22,15 @@
   --color-orange: #86510c;
   --color-purple: #8418dd;
 
-  --font-sans-serif: "Google Sans Flex", sans-serif;
   --font-monospace: "Google Sans Code", monospace, sans-serif;
   --font-size: 16px;
+  /* About 80 characters of body text; in rem so headings line up with paragraphs */
+  --prose-width: 48rem;
   --line-height: 1.6;
 }
 
 :root[data-theme="winter"] {
   --background-image: url("/static/assets/bg-snow.png");
-}
-
-:root[data-theme="dark"] {
-  /* TODO: WIP */
-  --background-color: #1a1a1a;
-  --background-off-color: #171818;
-  --background-hover-color: #1e1f1f;
-  --main-background-color: #111111;
-  --borders-color: #5b6069;
-
-  --text-color: #f2f2f2;
-  --text-muted-color: #969aa7;
-  --header-color: #2e8cf0;
-  --link-color: #5299ff;
-
-  --color-red: #d14a4a;
-  --color-green: #2fd12f;
-  --color-blue: #7298f0;
-  --color-aqua: #45d9cb;
-  --color-pink: #dd64c4;
-  --color-yellow: #e6d049;
-  --color-orange: #dba053;
-  --color-purple: #c186f2;
 }
 
 ::selection {
@@ -114,6 +92,52 @@ main {
   border-bottom-right-radius: 20px;
   background-color: var(--background-off-color);
   border-top: 1px solid var(--borders-color);
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Blog posts: keep text to a readable line length, let images, tables and code use the full width */
+
+main.post :is(#main-header, #main-content)>* {
+  max-width: var(--prose-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main.post #main-content>:is(.table-wrapper, p:has(>img)) {
+  max-width: none;
+}
+
+main.post #main-footer {
+  padding-left: max(30px, calc((100% - var(--prose-width)) / 2));
+  padding-right: max(30px, calc((100% - var(--prose-width)) / 2));
+}
+
+#main-header>h1 {
+  font-size: 2rem;
+  line-height: 1.3;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+#main-header>.post-back {
+  margin-bottom: 0;
+}
+
+#main-footer>.post-nav-older,
+#main-footer>.post-nav-newer {
+  flex: 1;
+}
+
+#main-footer>.post-nav-newer {
+  text-align: right;
+}
+
+.post-nav-label {
+  display: block;
+  font-size: 0.8em;
+  color: var(--text-muted-color);
 }
 
 /* Header */
@@ -135,13 +159,15 @@ header {
   padding-left: 30px;
   padding-right: 30px;
   -webkit-text-stroke: 2px var(--background-color);
-  text-stroke: 2px var(--background-color);
   paint-order: stroke fill;
 }
 
-#header-card>h1 {
+#header-card>.site-name {
   font-family: var(--font-monospace);
+  font-size: 2.5rem;
+  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 600;
   color: var(--text-color);
+  margin-top: 0.67em;
   margin-bottom: 0;
 }
 
@@ -196,7 +222,6 @@ footer {
   padding: 30px 30px;
   color: var(--text-muted-color);
   -webkit-text-stroke: 2px var(--background-color);
-  text-stroke: 2px var(--background-color);
   paint-order: stroke fill;
 }
 
@@ -236,21 +261,22 @@ h6 {
 }
 
 h1 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
+  font-size: 2rem;
+  margin-top: 0.83em;
 }
 
 h2 {
-  font-size: 2rem;
-}
-
-h3 {
   font-size: 1.5rem;
   margin-top: 40px;
 }
 
-h4 {
+h3 {
   font-size: 1.25rem;
+  margin-top: 1.33em;
+}
+
+h4 {
+  font-size: 1.1rem;
 }
 
 hr {
@@ -276,6 +302,27 @@ a {
 a:hover {
   color: var(--link-color);
   border-color: var(--link-color);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 10px;
+  top: -100px;
+  padding: 8px 12px;
+  background-color: var(--main-background-color);
+  border: 1px solid var(--borders-color);
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 10px;
 }
 
 main a[target="_blank"]:after {
@@ -304,15 +351,19 @@ pre code {
   padding-left: 20px;
   display: block;
   width: auto;
-  overflow: scroll;
+  overflow: auto;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 30px;
+  margin-bottom: 30px;
 }
 
 table {
   width: 90%;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 30px;
-  margin-bottom: 30px;
   border: 1px solid var(--borders-color);
   border-radius: 10px;
 }
@@ -469,7 +520,7 @@ table>tbody>tr>td {
   border-bottom: none;
 }
 
-a:hover>.resume-card {
+a:is(:hover, :focus-visible)>.resume-card {
   color: var(--text-color);
 
   .resume-card-header {
@@ -525,6 +576,10 @@ a:hover>.resume-card {
   margin-top: 30px;
 }
 
+#blog-list>h3+.resume-cards-group:not(:first-child) {
+  margin-top: 10px;
+}
+
 /* Responsiveness */
 
 @media (max-width: 576px) {
@@ -540,7 +595,8 @@ a:hover>.resume-card {
 
   #main-header,
   #main-content,
-  #main-footer {
+  #main-footer,
+  main.post #main-footer {
     border-radius: 0;
     padding-left: 15px;
     padding-right: 15px;
@@ -570,11 +626,11 @@ a:hover>.resume-card {
     padding: 15px;
   }
 
-  h1 {
+  #header-card>.site-name {
     font-size: 2rem;
   }
 
-  h2 {
+  h1 {
     font-size: 1.8rem;
   }
 
@@ -598,5 +654,21 @@ a:hover>.resume-card {
 @media (max-width: 992px) {
   .d-md-none {
     display: none;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .visually-hidden-md {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

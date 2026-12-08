@@ -3,13 +3,13 @@ description: Summarized snapshot of what I'm up to, updated regularly.
 modified: 2026-10-12
 ---
 
-## <i class="fa-duotone fa-light fa-calendar-lines-pen me-1"></i>Now
+# <i class="fa-duotone fa-light fa-calendar-lines-pen me-1"></i>Now
 
 Most websites have an _About_ page where you can learn about the background of the person
 or business. They have a _Contact_ page where you can reach out. In contrast, a _Now_ page
 is an up-to-date summarized snapshot of where a person is focused on, at this very moment.
 
-### What have I been up to, lately?
+## What have I been up to, lately?
 
 _Updated as of October 12, 2026._
 

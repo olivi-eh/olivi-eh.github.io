@@ -1,5 +1,6 @@
 from datetime import date, datetime, time
 from email.utils import format_datetime
+import re
 from xml.etree import ElementTree as ET
 
 from builder.config import (
@@ -12,7 +13,16 @@ from builder.config import (
 )
 
 ATOM_NS = 'http://www.w3.org/2005/Atom'
+CONTENT_NS = 'http://purl.org/rss/1.0/modules/content/'
 ET.register_namespace('atom', ATOM_NS)
+ET.register_namespace('content', CONTENT_NS)
+
+# Root-relative href and src attributes, which feed readers can't resolve on their own
+ROOT_RELATIVE_URL_RE = re.compile(r'(\s(?:href|src))="/(?!/)')
+
+
+def feed_html(post):
+    return ROOT_RELATIVE_URL_RE.sub(rf'\1="{domain}', post['md_html'])
 
 
 def to_datetime(d: date) -> datetime:
@@ -52,6 +62,7 @@ def generate_rss(posts, out_dir):
         ET.SubElement(item, 'title').text = post['title_raw']
         ET.SubElement(item, 'link').text = post['url']
         ET.SubElement(item, 'description').text = post['description']
+        ET.SubElement(item, f'{{{CONTENT_NS}}}encoded').text = feed_html(post)
         ET.SubElement(item, 'pubDate').text = format_datetime(to_datetime(post['published']))
         ET.SubElement(item, 'guid').text = post['url']
     write_xml(rss, out_dir / 'rss.xml')
@@ -75,6 +86,7 @@ def generate_atom(posts, out_dir):
         entry = el(feed, 'entry')
         el(entry, 'title', post['title_raw'])
         el(entry, 'summary', post['description'])
+        el(entry, 'content', feed_html(post), type='html')
         el(entry, 'link', rel='alternate', href=post['url'])
         el(entry, 'updated', to_datetime(post['modified'] or post['published']).isoformat())
         el(entry, 'published', to_datetime(post['published']).isoformat())

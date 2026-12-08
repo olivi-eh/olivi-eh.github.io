@@ -1,0 +1,13 @@
+{% include "_prefix.html" %}
+<main id="main">
+  <div id="main-content">
+    <h1><i class="fa-duotone fa-light fa-tags me-1"></i>#{{ tag }}</h1>
+
+    <p>Posts tagged <b>#{{ tag }}</b>, newest first. See <a href="/blog/">all posts</a>.</p>
+
+    {% with posts=tagged_posts, hide_see_all=true %}
+      {% include "_blog-list.html" %}
+    {% endwith %}
+  </div>
+</main>
+{% include "_suffix.html" %}

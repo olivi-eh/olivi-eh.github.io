@@ -7,7 +7,10 @@ Source for my personal website and blog, hosted at [olivi-eh.dev](https://olivi-
 
 - **Markdown content:** pages and posts are plain Markdown files with front matter.
 - **Pretty URLs:** every page is served from its own directory (`/about/` rather than `/about.html`).
-- **Feeds:** RSS, Atom, and a sitemap are generated on every build.
+- **Feeds:** RSS and Atom feeds with each post's full content, plus a sitemap, are generated on every build.
+- **Share images:** every page gets a generated 1200x630 preview image for social media links, served at `/og/<page>.png`. Images are cached in `.cache/og/`, so rebuilds only redraw pages whose title, description, or date changed.
+- **Tag pages:** every tag used by a published post gets a page at `/tags/<tag>/`. They're kept out of search engines (`robots.txt`, `noindex`, and left out of the sitemap).
+- **Structured data:** JSON-LD for search and answer engines: `WebSite` and `Person` on the home page, `ProfilePage` on /about/, and `BlogPosting` with breadcrumbs on posts. Social profiles and other identity details live in `builder/config.py`.
 - **Link checking:** the build fails if any page links to an internal page or asset that doesn't exist.
 - **Dev server:** local preview with automatic rebuilds on save.
 
@@ -21,7 +24,7 @@ cd olivi-eh.github.io
 ./dev.sh
 ```
 
-The site is served at [http://localhost:8082](http://localhost:8082) and rebuilds whenever a file in `notes/`, `templates/`, `static/`, or `static-root/` changes.
+The site is served at [http://localhost:8082](http://localhost:8082) and rebuilds whenever a file in `notes/`, `data/`, `templates/`, `static/`, or `static-root/` changes.
 
 To produce a one-time production build in `out/`:
 
@@ -36,13 +39,15 @@ notes/
   blog/          Blog posts, served at /<filename>/ and listed in the feeds
   meta/          Standalone pages (index, about, now, 404, ...)
   wip/           Drafts and the post template; never built
-templates/       Jinja2 templates (default, blog, blog-index, index)
+data/            Structured content (resume.toml: employment, projects, education)
+templates/       Jinja2 templates (default, blog, blog-index, index, tag) and partials (_*.html)
 static/          CSS, fonts, and images, served at /static/
 static-root/     Files copied to the site root (CNAME, robots.txt)
-builder/         The site generator
+builder/         The site generator (builder/fonts/ holds the font used for share images)
 build.py         Entry point for builds and the dev server
 optimize_images.py
 out/             Build output (git ignored)
+.cache/          Generated share images, reused between builds (git ignored)
 ```
 
 ## Writing content
@@ -57,34 +62,44 @@ tags: second-tag
 published: 2026-01-31
 modified: 2026-01-31
 template: blog
-length: 5
 ---
 ```
 
 | Key | Notes |
 | --- | --- |
 | `title` | Page title. Omit it to use the site's default title. |
-| `description` | Used for meta tags and feeds. Defaults to the site description. |
-| `tags` | Repeat the key once per tag. |
+| `description` | Used for meta tags and feeds. Defaults to the site description. The build warns if it's missing (except on the home page) or over 160 characters. |
+| `tags` | Repeat the key once per tag. Use lowercase slugs, since each one becomes a `/tags/<tag>/` URL. |
 | `published` | `YYYY-MM-DD`. Posts without it are left out of the blog list and feeds. |
 | `modified` | `YYYY-MM-DD`. Shown in the footer and used in the sitemap. |
-| `template` | `default` (the default), `blog`, `blog-index`, or `index`. |
-| `length` | Reading time in minutes. |
-| `related` | Optional, repeatable. |
+| `template` | `default` (the default), `blog`, `blog-index`, or `index`. (`tag` is used only for generated tag pages.) |
+| `related` | Optional, repeatable. The slug (file name without `.md`) of a published post to list under "Related posts". |
 
 The build warns about any other key, which usually means a typo.
 
+Reading time is worked out from the word count (250 words per minute, not counting code blocks and tables), so there's no key for it.
+
 > [!IMPORTANT]
 > Every file in `notes/blog/` is published on the next deploy, whatever its `published` date. Keep drafts in `notes/wip/` until they're ready. `notes/wip/!template.md` is a starting point for new posts.
+>
+> As a safety net, the production build fails if a file in `notes/blog/` has no title or still has a placeholder from the template (`TITLE`, `DESCRIPTION`, `TAG`). The dev server only warns.
 
 ### Markdown extras
 
 On top of standard Markdown (with tables, fenced code, attribute lists, and admonitions):
 
 - **Footnotes:** reference with `[^1]` or `[^*]`, and define at the start of a line with `[^1]: text`. Definitions render in place as small text rather than at the end of the page.
+- **Headings:** each page has exactly one `<h1>`. Standalone pages start with a `#` heading and use `##` for sections. Posts get their `<h1>` from the title, so their sections start at `##`; the build warns about a `#` in a post. On the home page, the site name in the header is the `<h1>`, so `index.md` uses only `##`.
 - **Shortcodes:** `{caption: text}` for an image caption and `{small: text}` for small text.
-- **External links:** links to other sites and to PDFs open in a new tab automatically.
+- **Cards:** `{cards: <section>}` on a line of its own renders that section of `data/resume.toml` as cards. Add `limit=N` to show only the first N entries, and `more=/url/` to add a "See all" link, as in `{cards: employment limit=2 more=/employment/}`.
+- **External links:** links to other sites and to PDFs open in a new tab automatically, with `rel="noopener"`. Links to the profiles in `social_profiles` (`builder/config.py`) also get `rel="me"`.
+- **Internal links:** a trailing slash is added to links to pages (`/about` becomes `/about/`), which saves a redirect.
+- **Tables:** wrapped in a container that scrolls sideways on narrow screens.
 - **Images:** local images get `loading="lazy"` and their width and height added automatically.
+
+### Resume, employment, and projects
+
+The cards on `/resume/`, `/employment/`, and `/projects/` all come from `data/resume.toml`, so each entry is written once. Entries are listed newest first, and `/resume/` shows the first two of each section. Each entry needs `role`, `org`, `dates`, `logo` (a file in `static/assets/`), `logo_height` (30, 35, or 40), and `highlights`. `location`, `website`, `source`, and `logo_alt` are optional.
 
 ### Adding images
 

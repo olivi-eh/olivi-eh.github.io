@@ -97,7 +97,7 @@ main {
   gap: 20px;
 }
 
-/* Blog posts: keep text to a readable line length, let images, tables and code use the full width */
+/* Blog posts: keep text and images to a readable line length; only tables use the full width */
 
 main.post :is(#main-header, #main-content)>* {
   max-width: var(--prose-width);
@@ -105,8 +105,13 @@ main.post :is(#main-header, #main-content)>* {
   margin-right: auto;
 }
 
-main.post #main-content>:is(.table-wrapper, p:has(>img)) {
+main.post #main-content>.table-wrapper {
   max-width: none;
+}
+
+/* Inside the text column, images line up with the text edges */
+main.post p>img {
+  max-width: 100%;
 }
 
 main.post #main-footer {

@@ -2,6 +2,13 @@
 <main id="main">
   <div id="main-content">
     {{ md_html|safe }}
+    {%- if dev %}
+
+    <div class="admonition warning">
+      <p class="admonition-title">Dev server</p>
+      <p><a href="/wip/">{{ drafts|length }} draft{{ '' if drafts|length == 1 else 's' }}</a> in notes/wip/, not shown below.</p>
+    </div>
+    {%- endif %}
 
     {% with group_by_year=true %}
       {% include "_blog-list.html" %}

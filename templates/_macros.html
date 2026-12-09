@@ -1,8 +1,10 @@
 {# link_tags must stay false wherever post_info is rendered inside a link, such as the blog list cards #}
 {% macro post_info(post, link_tags=false) %}
+{% if post.published_formatted -%}
 <span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-calendar-lines-pen color-green"></i>
   {{ post.published_formatted }}
 </span>
+{%- endif %}
 
 <span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-clock color-blue"></i>
   {{ post.length }} min read

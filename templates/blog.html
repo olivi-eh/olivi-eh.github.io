@@ -2,7 +2,15 @@
 {% include "_prefix.html" %}
 <main id="main" class="post">
   <div id="main-header">
+    {% if page.draft -%}
+    <p class="post-back"><i class="fa-regular fa-angle-left me-1"></i><a href="/wip/">All drafts</a></p>
+    <div class="admonition warning">
+      <p class="admonition-title">Draft</p>
+      <p>Rendered from notes/wip/ by the dev server only.</p>
+    </div>
+    {%- else -%}
     <p class="post-back"><i class="fa-regular fa-angle-left me-1"></i><a href="/blog/">All posts</a></p>
+    {%- endif %}
     <h1>{{ title_raw }}</h1>
 
     <p>{{ description }}</p>
@@ -11,7 +19,7 @@
       <span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-user-pen color-orange"></i>
         <a href="/about/" rel="author">Olivier Bourgeois</a>
       </span>
-      {{ post_info(page, link_tags=true) }}
+      {{ post_info(page, link_tags=not page.draft) }}
     </p>
   </div>
 

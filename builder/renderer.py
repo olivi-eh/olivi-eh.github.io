@@ -170,6 +170,56 @@ def link_related_posts(posts, published_posts):
         ]
 
 
+def read_drafts(md, log):
+    """Reads the drafts in notes/wip/, which only dev builds render, at /wip/<slug>/."""
+    drafts = []
+    for input_path in sorted((NOTES_DIR / 'wip').glob('*.md')):
+        # Skips !template.md
+        if input_path.name.startswith('!'):
+            continue
+        draft = read_note(input_path, md, log)
+        slug = f'wip/{input_path.stem}'
+        path = f'{slug}/'
+        draft.update({
+            'slug': slug,
+            'path': path,
+            'url': domain + path,
+            'url_absolute': '/' + path,
+            'template': 'blog',
+            'draft': True,
+        })
+        if not draft['title_raw']:
+            draft['title_raw'] = input_path.stem
+            draft['title'] = f'{input_path.stem} - {author}'
+        drafts.append(draft)
+    return sorted(drafts, key=lambda p: p['published'] or date.min, reverse=True)
+
+
+def make_drafts_page(drafts):
+    path = 'wip/'
+    return {
+        'md_html': '',
+        'slug': 'wip',
+        'path': path,
+        'template': 'wip-index',
+        'title': f'Drafts - {author}',
+        'title_raw': 'Drafts',
+        'description': 'Drafts in notes/wip/, rendered by the dev server only.',
+        'tags': [],
+        'drafts': drafts,
+        'draft': True,
+        'modified': None,
+        'modified_formatted': None,
+        'published': None,
+        'published_formatted': None,
+        'url': domain + path,
+        'url_absolute': '/' + path,
+        'word_count': 0,
+        'length': None,
+        'related': [],
+    }
+
+
 def make_tag_pages(published_posts):
     tags = sorted({tag for post in published_posts for tag in post['tags']})
     pages = []
@@ -214,10 +264,12 @@ def render_notes(md, j2env, out_dir, log, dev):
     meta_pages = [read_note(p, md, log) for p in sorted((NOTES_DIR / 'meta').rglob('*.md'))]
     posts = sorted(blog_pages, key=lambda p: p['published'] or date.min, reverse=True)
     published_posts = [p for p in posts if p['published']]
+    # Drafts stay out of posts, so they never show up in post lists, tag pages, or feeds
+    drafts = read_drafts(md, log) if dev else []
     link_adjacent_posts(published_posts)
-    link_related_posts(posts, published_posts)
+    link_related_posts(posts + drafts, published_posts)
 
-    for post in blog_pages:
+    for post in blog_pages + drafts:
         if '<h1' in post['md_html']:
             log.warn(f'{post["slug"]}.md has a # heading; the post title is the h1, so start sections at ##')
 
@@ -226,10 +278,13 @@ def render_notes(md, j2env, out_dir, log, dev):
         expand_cards(page, j2env, resume_data)
 
     pages = posts + meta_pages + make_tag_pages(published_posts)
+    if dev:
+        pages += drafts + [make_drafts_page(drafts)]
     for page in pages:
         page['og_image'] = f'og/{page["slug"]}.png'
     for page in pages:
-        page['structured_data'] = to_json(nodes) if (nodes := graph_for(page, resume_data)) else None
+        nodes = None if page.get('draft') else graph_for(page, resume_data)
+        page['structured_data'] = to_json(nodes) if nodes else None
 
     seen = set()
     for page in pages:
@@ -243,9 +298,9 @@ def render_notes(md, j2env, out_dir, log, dev):
             output_path = output_path / 'index.html'
         output_path.parent.mkdir(parents=True, exist_ok=True)
         template = j2env.get_template(f'{page["template"]}.html')
-        output_path.write_text(template.render(page, page=page, posts=posts), encoding='utf-8')
+        output_path.write_text(template.render(page, page=page, posts=posts, drafts=drafts), encoding='utf-8')
 
-    return pages, posts
+    return pages, posts, drafts
 
 
 def build(dev=False, verbose=True):
@@ -267,21 +322,24 @@ def build(dev=False, verbose=True):
         loader=jinja2.FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=True,
     )
-    j2env.globals.update(site_name=site_name, domain=domain)
+    j2env.globals.update(site_name=site_name, domain=domain, dev=dev)
 
     try:
         with log.step('Pages') as step:
-            pages, posts = render_notes(md, j2env, staging_dir, log, dev)
+            pages, posts, drafts = render_notes(md, j2env, staging_dir, log, dev)
             published_posts = [p for p in posts if p['published']]
             step.detail = f'{len(pages)} pages, {len(published_posts)} posts'
+            if dev:
+                step.detail += f', {len(drafts)} drafts'
 
         with log.step('Share images') as step:
             drawn = generate_share_images(pages, staging_dir)
             step.detail = f'{len(pages)} images, {drawn} redrawn'
 
         with log.step('Feeds') as step:
-            # Tag pages are blocked in robots.txt, and the 404 page isn't a real page
-            generate_sitemap([p for p in pages if p['slug'] != '404' and p['template'] != 'tag'], staging_dir)
+            # Tag pages are blocked in robots.txt, the 404 page isn't a real page, and drafts are dev-only
+            sitemap_pages = [p for p in pages if p['slug'] != '404' and p['template'] != 'tag' and not p.get('draft')]
+            generate_sitemap(sitemap_pages, staging_dir)
             generate_rss(published_posts, staging_dir)
             generate_atom(published_posts, staging_dir)
             step.detail = 'sitemap, RSS, Atom'

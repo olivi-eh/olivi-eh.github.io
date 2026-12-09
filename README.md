@@ -12,7 +12,7 @@ Source for my personal website and blog, hosted at [olivi-eh.dev](https://olivi-
 - **Tag pages:** every tag used by a published post gets a page at `/tags/<tag>/`. They're kept out of search engines (`robots.txt`, `noindex`, and left out of the sitemap).
 - **Structured data:** JSON-LD for search and answer engines: `WebSite` and `Person` on the home page, `ProfilePage` on /about/, and `BlogPosting` with breadcrumbs on posts. Social profiles and other identity details live in `builder/config.py`.
 - **Link checking:** the build fails if any page links to an internal page or asset that doesn't exist.
-- **Dev server:** local preview with automatic rebuilds on save.
+- **Dev server:** local preview with automatic rebuilds on save. Drafts in `notes/wip/` are rendered too, at `/wip/`, which the blog index links to.
 
 ## Quick start
 
@@ -38,9 +38,9 @@ uv run build.py
 notes/
   blog/          Blog posts, served at /<filename>/ and listed in the feeds
   meta/          Standalone pages (index, about, now, 404, ...)
-  wip/           Drafts and the post template; never built
+  wip/           Drafts (git ignored) and the post template; dev server only, at /wip/<filename>/
 data/            Structured content (resume.toml: employment, projects, education)
-templates/       Jinja2 templates (default, blog, blog-index, index, tag) and partials (_*.html)
+templates/       Jinja2 templates (default, blog, blog-index, index, tag, wip-index) and partials (_*.html)
 static/          CSS, fonts, and images, served at /static/
 static-root/     Files copied to the site root (CNAME, robots.txt)
 builder/         The site generator (builder/fonts/ holds the font used for share images)
@@ -81,6 +81,8 @@ Reading time is worked out from the word count (250 words per minute, not counti
 
 > [!IMPORTANT]
 > Every file in `notes/blog/` is published on the next deploy, whatever its `published` date. Keep drafts in `notes/wip/` until they're ready. `notes/wip/!template.md` is a starting point for new posts.
+>
+> Drafts are git ignored, so they're never committed or deployed. The dev server renders them at `/wip/<filename>/`, with an index at [/wip/](http://localhost:8082/wip/). They stay out of the blog list, tag pages, feeds, and sitemap. Their tags aren't linked, and `related` can only point at published posts.
 >
 > As a safety net, the production build fails if a file in `notes/blog/` has no title or still has a placeholder from the template (`TITLE`, `DESCRIPTION`, `TAG`). The dev server only warns.
 

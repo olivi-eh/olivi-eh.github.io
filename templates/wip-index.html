@@ -1,0 +1,15 @@
+{% from "_blog-list.html" import post_cards -%}
+{% include "_prefix.html" %}
+<main id="main">
+  <div id="main-content">
+    <h1>Drafts</h1>
+    <p>Posts in <code>notes/wip/</code>, rendered by the dev server only.</p>
+
+    {% if drafts %}
+    {{ post_cards(drafts, false) }}
+    {% else %}
+    <p>No drafts.</p>
+    {% endif %}
+  </div>
+</main>
+{% include "_suffix.html" %}

@@ -19,8 +19,8 @@
 
     <meta name="author" content="Olivier Bourgeois">
     <meta name="description" content="{{ description }}">
-    {# Tag pages are also blocked in robots.txt; the 404 page is served for any missing URL #}
-    <meta name="robots" content="{{ 'noindex, follow' if template == 'tag' or slug == '404' else 'index, follow' }}">
+    {# Drafts only exist in dev builds; tag pages are also blocked in robots.txt; the 404 page is served for any missing URL #}
+    <meta name="robots" content="{{ 'noindex, follow' if template == 'tag' or slug == '404' or page.draft else 'index, follow' }}">
 
     <meta property="og:site_name" content="{{ site_name }}">
     <meta property="og:locale" content="en_CA">

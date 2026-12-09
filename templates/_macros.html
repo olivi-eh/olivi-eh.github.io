@@ -1,16 +1,16 @@
 {# link_tags must stay false wherever post_info is rendered inside a link, such as the blog list cards #}
 {% macro post_info(post, link_tags=false) %}
 {% if post.published_formatted -%}
-<span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-calendar-lines-pen color-green"></i>
+<span class="post-info-date me-2 no-wrap"><i class="fa-duotone fa-light fa-calendar-lines-pen color-green"></i>
   {{ post.published_formatted }}
 </span>
 {%- endif %}
 
-<span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-clock color-blue"></i>
+<span class="post-info-length me-2 no-wrap"><i class="fa-duotone fa-light fa-clock color-blue"></i>
   {{ post.length }} min read
 </span>
 
-<span class="me-2 no-wrap"><i class="fa-duotone fa-light fa-tags color-purple"></i>
+<span class="post-info-tags me-2 no-wrap"><i class="fa-duotone fa-light fa-tags color-purple"></i>
 {% for tag in post.tags %}
   {% if link_tags %}<a href="/tags/{{ tag }}/">#{{ tag }}</a>{% else %}#{{ tag }}{% endif %}{% if not loop.last %}, {% endif %}
 {% endfor %}

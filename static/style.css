@@ -13,14 +13,19 @@
   --header-color: #4c8df6;
   --link-color: #4c8df6;
 
-  --color-red: #860c0c;
-  --color-green: #1b860c;
-  --color-blue: #1e50c6;
-  --color-aqua: #068074;
-  --color-pink: #860c6d;
-  --color-yellow: #e6d049;
-  --color-orange: #86510c;
-  --color-purple: #8418dd;
+  /* Icon palette: one lightness and chroma for every hue, so no colour stands out from the rest.
+     Blue shares the link colour's hue; at these values all of them are over 3:1 against white */
+  --icon-lightness: 58%;
+  --icon-chroma: 0.12;
+  --color-red: oklch(var(--icon-lightness) var(--icon-chroma) 25);
+  --color-orange: oklch(var(--icon-lightness) var(--icon-chroma) 55);
+  --color-green: oklch(var(--icon-lightness) var(--icon-chroma) 145);
+  --color-aqua: oklch(var(--icon-lightness) var(--icon-chroma) 190);
+  --color-blue: oklch(var(--icon-lightness) var(--icon-chroma) 258);
+  --color-purple: oklch(var(--icon-lightness) var(--icon-chroma) 300);
+  --color-pink: oklch(var(--icon-lightness) var(--icon-chroma) 350);
+  /* Only used for borders and underlines, so it's lighter to read as yellow */
+  --color-yellow: oklch(86% 0.15 95);
 
   --font-monospace: "Google Sans Code", monospace, sans-serif;
   --font-size: 16px;
@@ -583,6 +588,18 @@ a:is(:hover, :focus-visible)>.resume-card {
 
 #blog-list>h3+.resume-cards-group:not(:first-child) {
   margin-top: 10px;
+}
+
+/* Fixed widths line up each card's read time and tags; the text is monospace, so ch fits it exactly.
+   Each is the icon (1.25em), a space, and the longest text: "September 30, 2025" and "99 min read" */
+#blog-list .post-info-date {
+  display: inline-block;
+  min-width: calc(1.25em + 19ch);
+}
+
+#blog-list .post-info-length {
+  display: inline-block;
+  min-width: calc(1.25em + 12ch);
 }
 
 /* Responsiveness */

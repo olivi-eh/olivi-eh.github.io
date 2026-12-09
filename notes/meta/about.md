@@ -57,7 +57,7 @@ Everything listed below, I consider "favourites".
 **Listening**: Ayreon, Between the Buried and Me, The Dear Hunter, Haken, Porcupine Tree, Rush, Tool.
 - <i class="fa-duotone fa-light fa-book color-purple"></i>
 **Reading**: Anne of Green Gables, Asterix, Harry Potter, The Hitchhiker's Guide to the Galaxy, The Little Prince, The Lord of the Rings.
-- <i class="fa-duotone fa-light fa-game-console-handheld color-green"></i>
+- <i class="fa-duotone fa-light fa-game-console-handheld color-orange"></i>
 **Playing**: Age of Empires, BioShock, Factorio, Final Fantasy, Outer Wilds, Ragnarok Online, Stardew Valley, Trials of Mana.
 - <i class="fa-duotone fa-light fa-tv-retro color-pink"></i>
 **Watching (series)**: Adventure Time, Angel Beats, Clannad, Doctor Who, Futurama, Freaks and Geeks, Game of Thrones, Kaguya-sama, Spy x Family, Stranger Things, Toradora.

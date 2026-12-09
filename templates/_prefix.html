@@ -41,7 +41,7 @@
     <meta property="og:image" content="{{ domain }}{{ og_image }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{{ title_raw or site_name }}">
+    <meta property="og:image:alt" content="{{ og_image_alt }}">
     <meta property="og:description" content="{{ description }}">
 
     <meta name="twitter:card" content="summary_large_image">
@@ -88,7 +88,7 @@
         {% else %}
         <p class="site-name">Olivier Bourgeois</p>
         {% endif %}
-        <p>Software developer with a focus on cloud, back-end development, and developer experience.</p>
+        <p>{{ byline }}</p>
       </div>
       <nav>
         <ul>

@@ -8,7 +8,7 @@ Source for my personal website and blog, hosted at [olivi-eh.dev](https://olivi-
 - **Markdown content:** pages and posts are plain Markdown files with front matter.
 - **Pretty URLs:** every page is served from its own directory (`/about/` rather than `/about.html`).
 - **Feeds:** RSS and Atom feeds with each post's full content, plus a sitemap, are generated on every build.
-- **Share images:** every page gets a generated 1200x630 preview image for social media links, served at `/og/<page>.png`. Images are cached in `.cache/og/`, so rebuilds only redraw pages whose title, description, or date changed.
+- **Share images:** every blog post and draft gets a generated 1200x630 preview image for social media links, served at `/og/<post>.png`; every other page shares `/og/default.png` (name, byline, and profile photo). Images are cached in `.cache/og/`, so rebuilds only redraw posts whose title, description, or date changed.
 - **Tag pages:** every tag used by a published post gets a page at `/tags/<tag>/`. They're kept out of search engines (`robots.txt`, `noindex`, and left out of the sitemap).
 - **Structured data:** JSON-LD for search and answer engines: `WebSite` and `Person` on the home page, `ProfilePage` on /about/, and `BlogPosting` with breadcrumbs on posts. Social profiles and other identity details live in `builder/config.py`.
 - **Link checking:** the build fails if any page links to an internal page or asset that doesn't exist.

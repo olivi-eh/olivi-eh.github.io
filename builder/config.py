@@ -15,6 +15,8 @@ site_name = 'Olivier Bourgeois: Cloud and backend software developer'
 default_title = site_name
 default_description = 'Cloud and backend software developer based in Canada. Specializes in Golang, Kubernetes, and fostering delightful developer experiences.'
 author = 'Olivier Bourgeois'
+# Shown under the name in the site header and on the default share image
+byline = 'Software developer with a focus on cloud, back-end development, and developer experience.'
 domain = 'https://olivi-eh.dev/'
 language = 'en-ca'
 

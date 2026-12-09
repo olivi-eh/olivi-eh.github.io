@@ -1,4 +1,4 @@
-"""Generates the 1200x630 share image (og:image) for every page."""
+"""Generates the 1200x630 share images (og:image): one per blog post and draft, and a default for every other page."""
 
 from dataclasses import dataclass
 from functools import cache
@@ -9,7 +9,7 @@ import shutil
 
 from PIL import Image, ImageDraw, ImageFont
 
-from builder.config import ROOT_DIR, STATIC_DIR, author, domain
+from builder.config import ROOT_DIR, STATIC_DIR, author, byline, domain
 
 WIDTH, HEIGHT = 1200, 630
 FONT_PATH = ROOT_DIR / 'builder' / 'fonts' / 'GoogleSansCode.ttf'
@@ -20,29 +20,43 @@ SITE = domain.removeprefix('https://').rstrip('/')
 
 # Light theme colours from static/style.css
 BACKGROUND = '#f6f8fc'
-CARD = '#ffffff'
-BORDER = '#d1d7e4'
 TEXT = '#282829'
-MUTED = '#515359'
-ACCENT = '#4c8df6'
+BORDER = '#d1d7e4'
 
-MARGIN = 40  # Between the image edge and the card
-PADDING = 70  # Inside the card
-TEXT_WIDTH = WIDTH - 2 * (MARGIN + PADDING)
+# Flat background with no card, so the image still reads well when cropped or shrunk to a thumbnail
+PADDING = 80  # Between the image edge and the content
+TEXT_WIDTH = WIDTH - 2 * PADDING
+LABEL_SIZE = 32
 # Every title uses the first size; the smaller ones are only for titles too long to fit at it
-TITLE_SIZES = (48, 42, 36)
+TITLE_SIZES = (64, 56, 48)
 TITLE_MAX_LINES = 3
 TITLE_LINE_HEIGHT = 1.2
-DESCRIPTION_SIZE = 30
+DESCRIPTION_SIZE = 34
 DESCRIPTION_LINE_HEIGHT = 1.4
 DESCRIPTION_MAX_LINES = 3
-TITLE_DESCRIPTION_GAP = 16
-AVATAR_SIZE = 76
+TITLE_DESCRIPTION_GAP = 12
+AVATAR_SIZE = 104
+AVATAR_OUTLINE = 2
+NAME_SIZE = 38
+DETAILS_SIZE = 30
 
-LABEL_TOP = MARGIN + 50
-CONTENT_TOP = LABEL_TOP + 56
-AVATAR_TOP = HEIGHT - MARGIN - PADDING + 10 - AVATAR_SIZE
-CONTENT_BOTTOM = AVATAR_TOP - 30
+# Top and bottom sit a little closer to the edge than the sides, to leave more room for text
+LABEL_TOP = PADDING - 16
+CONTENT_TOP = LABEL_TOP + LABEL_SIZE + 28
+AVATAR_TOP = HEIGHT - PADDING + 16 - AVATAR_SIZE
+CONTENT_BOTTOM = AVATAR_TOP - 28
+
+# The default image: site label, name, and byline in the left two thirds, avatar centred in the right third
+DEFAULT_IMAGE = 'og/default.png'
+DEFAULT_COLUMN_RIGHT = WIDTH * 2 // 3
+DEFAULT_TEXT_WIDTH = DEFAULT_COLUMN_RIGHT - PADDING - 40  # Leaves a gap before the avatar's column
+DEFAULT_AVATAR_SIZE = 300
+DEFAULT_NAME_SIZE = 64
+DEFAULT_NAME_LINE_HEIGHT = 1.1
+DEFAULT_BYLINE_SIZE = 34
+DEFAULT_BYLINE_LINE_HEIGHT = 1.4
+DEFAULT_LABEL_GAP = 28
+DEFAULT_NAME_GAP = 28
 
 
 def font(size, weight):
@@ -104,70 +118,129 @@ def fit_content(title, description):
 
 
 def circular_avatar(size):
+    """Crops the profile photo to a circle with a thin outline, drawn at 4x and scaled down to smooth the edges."""
+    scale = 4
+    big = size * scale
     with Image.open(PROFILE_PATH) as image:
-        avatar = image.convert('RGB').resize((size, size), Image.Resampling.LANCZOS)
-    mask = Image.new('L', (size * 4, size * 4), 0)
-    ImageDraw.Draw(mask).ellipse((0, 0, size * 4, size * 4), fill=255)
-    avatar.putalpha(mask.resize((size, size), Image.Resampling.LANCZOS))
-    return avatar
+        avatar = image.convert('RGB').resize((big, big), Image.Resampling.LANCZOS)
+    ImageDraw.Draw(avatar).ellipse((0, 0, big - 1, big - 1), outline=BORDER, width=AVATAR_OUTLINE * scale)
+    mask = Image.new('L', (big, big), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, big - 1, big - 1), fill=255)
+    avatar.putalpha(mask)
+    return avatar.resize((size, size), Image.Resampling.LANCZOS)
 
 
 @dataclass(frozen=True)
-class ShareCard:
+class PostCard:
     label: str
     title: str
     description: str
     details: str | None = None  # Shown under the author's name
 
 
+@dataclass(frozen=True)
+class DefaultCard:
+    name: str = author
+    byline: str = byline
+    label: str = SITE
+
+
+def has_own_image(page):
+    """Blog posts and drafts get an image of their own; every other page shares the default."""
+    return page['template'] == 'blog'
+
+
+def share_image_path(page):
+    return f'og/{page["slug"]}.png' if has_own_image(page) else DEFAULT_IMAGE
+
+
+def share_image_alt(page):
+    return page['title_raw'] if has_own_image(page) else f'{author}: {byline}'
+
+
 def share_card(page):
-    if page['template'] == 'blog' and page['published']:
-        return ShareCard(
-            label=f'{SITE}/blog',
-            title=page['title_raw'],
-            description=page['description'],
-            details=f'{page["published_formatted"]}  ·  {page["length"]} min read',
-        )
-    path = page['path'].removesuffix('.html').rstrip('/')
-    return ShareCard(
-        label=f'{SITE}/{path}' if path else SITE,
-        title=page['title_raw'] or author,
+    if not has_own_image(page):
+        return DefaultCard()
+    details = None
+    if page['published']:
+        details = f'{page["published_formatted"]}  ·  {page["length"]} min read'
+    return PostCard(
+        label=f'{SITE}/blog',
+        title=page['title_raw'],
         description=page['description'],
+        details=details,
     )
 
 
-def draw_card(card):
+def draw_post_card(card):
     image = Image.new('RGB', (WIDTH, HEIGHT), BACKGROUND)
     draw = ImageDraw.Draw(image)
-    draw.rounded_rectangle(
-        (MARGIN, MARGIN, WIDTH - MARGIN, HEIGHT - MARGIN),
-        radius=32, fill=CARD, outline=BORDER, width=2,
-    )
 
-    left = MARGIN + PADDING
-    draw.text((left, LABEL_TOP), card.label, font=font(26, 500), fill=MUTED)
+    left = PADDING
+    draw.text((left, LABEL_TOP), card.label, font=font(LABEL_SIZE, 300), fill=TEXT)
 
     title_font, title_lines, description_font, description_lines = fit_content(card.title, card.description)
     y = CONTENT_TOP
     for line in title_lines:
-        draw.text((left, y), line, font=title_font, fill=ACCENT)
+        draw.text((left, y), line, font=title_font, fill=TEXT)
         y += round(title_font.size * TITLE_LINE_HEIGHT)
     y += TITLE_DESCRIPTION_GAP
     for line in description_lines:
         draw.text((left, y), line, font=description_font, fill=TEXT)
         y += round(DESCRIPTION_SIZE * DESCRIPTION_LINE_HEIGHT)
 
-    # Footer: avatar, name, and optional details, pinned to the bottom of the card
+    # Footer: avatar, name, and optional details, pinned to the bottom of the image
     avatar = circular_avatar(AVATAR_SIZE)
     image.paste(avatar, (left, AVATAR_TOP), avatar)
-    text_left = left + AVATAR_SIZE + 24
-    name_font = font(30, 700)
+    text_left = left + AVATAR_SIZE + 28
+    name_font = font(NAME_SIZE, 700)
     if card.details:
-        draw.text((text_left, AVATAR_TOP + 4), author, font=name_font, fill=TEXT)
-        draw.text((text_left, AVATAR_TOP + 44), card.details, font=font(24, 400), fill=MUTED)
+        middle = AVATAR_TOP + AVATAR_SIZE // 2
+        draw.text((text_left, middle - 6), author, font=name_font, fill=TEXT, anchor='ls')
+        draw.text((text_left, middle + 8), card.details, font=font(DETAILS_SIZE, 300), fill=TEXT, anchor='lt')
     else:
         draw.text((text_left, AVATAR_TOP + AVATAR_SIZE // 2), author, font=name_font, fill=TEXT, anchor='lm')
     return image
+
+
+def draw_default_card(card):
+    image = Image.new('RGB', (WIDTH, HEIGHT), BACKGROUND)
+    draw = ImageDraw.Draw(image)
+
+    label_font = font(LABEL_SIZE, 300)
+    name_font = font(DEFAULT_NAME_SIZE, 700)
+    byline_font = font(DEFAULT_BYLINE_SIZE, 400)
+    name_lines = wrap(card.name, name_font, DEFAULT_TEXT_WIDTH)
+    byline_lines = wrap(card.byline, byline_font, DEFAULT_TEXT_WIDTH)
+    name_line_height = round(DEFAULT_NAME_SIZE * DEFAULT_NAME_LINE_HEIGHT)
+    byline_line_height = round(DEFAULT_BYLINE_SIZE * DEFAULT_BYLINE_LINE_HEIGHT)
+    total = (
+        LABEL_SIZE + DEFAULT_LABEL_GAP
+        + len(name_lines) * name_line_height + DEFAULT_NAME_GAP
+        + len(byline_lines) * byline_line_height
+    )
+
+    # Centres the text block vertically in the left column
+    y = (HEIGHT - total) // 2
+    draw.text((PADDING, y), card.label, font=label_font, fill=TEXT)
+    y += LABEL_SIZE + DEFAULT_LABEL_GAP
+    for line in name_lines:
+        draw.text((PADDING, y), line, font=name_font, fill=TEXT)
+        y += name_line_height
+    y += DEFAULT_NAME_GAP
+    for line in byline_lines:
+        draw.text((PADDING, y), line, font=byline_font, fill=TEXT)
+        y += byline_line_height
+
+    # Centres the avatar in the right column, between the two thirds mark and the right padding
+    avatar = circular_avatar(DEFAULT_AVATAR_SIZE)
+    centre_x = (DEFAULT_COLUMN_RIGHT + WIDTH - PADDING) // 2
+    image.paste(avatar, (centre_x - DEFAULT_AVATAR_SIZE // 2, (HEIGHT - DEFAULT_AVATAR_SIZE) // 2), avatar)
+    return image
+
+
+def draw_card(card):
+    return draw_default_card(card) if isinstance(card, DefaultCard) else draw_post_card(card)
 
 
 @cache
@@ -180,12 +253,18 @@ def renderer_version():
 
 
 def generate_share_images(pages, out_dir):
-    """Writes each page's card to out_dir / page['og_image']. Returns how many had to be drawn."""
+    """Writes each page's card to out_dir / page['og_image']. Returns how many images there are and how many had to be drawn."""
+    cards = {}
+    for page in pages:
+        card = share_card(page)
+        existing = cards.setdefault(page['og_image'], card)
+        if existing != card:
+            raise ValueError(f'Two different share images would be written to {page["og_image"]}; rename {page["slug"]}')
+
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     used = set()
     drawn = 0
-    for page in pages:
-        card = share_card(page)
+    for image_path, card in cards.items():
         key = hashlib.sha256(f'{renderer_version()}{card!r}'.encode()).hexdigest()
         cached = CACHE_DIR / f'{key}.png'
         used.add(cached.name)
@@ -195,11 +274,11 @@ def generate_share_images(pages, out_dir):
             draw_card(card).save(partial, format='PNG', optimize=True)
             partial.replace(cached)
             drawn += 1
-        output_path = out_dir / page['og_image']
+        output_path = out_dir / image_path
         output_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(cached, output_path)
 
     for stale in CACHE_DIR.glob('*.png'):
         if stale.name not in used:
             stale.unlink()
-    return drawn
+    return len(cards), drawn

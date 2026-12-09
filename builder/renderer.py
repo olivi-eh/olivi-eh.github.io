@@ -14,6 +14,7 @@ from builder.config import (
     STATIC_ROOT_DIR,
     TEMPLATES_DIR,
     author,
+    byline,
     default_description,
     default_title,
     domain,
@@ -23,7 +24,7 @@ from builder.checks import check_internal_links
 from builder.extensions import get_markdown_instance
 from builder.feeds import generate_atom, generate_rss, generate_sitemap
 from builder.log import BuildError, BuildLog, bold, dim
-from builder.og import generate_share_images
+from builder.og import generate_share_images, share_image_alt, share_image_path
 from builder.structured_data import graph_for, to_json
 
 KNOWN_META_KEYS = {'title', 'description', 'tags', 'published', 'modified', 'template', 'related'}
@@ -281,7 +282,8 @@ def render_notes(md, j2env, out_dir, log, dev):
     if dev:
         pages += drafts + [make_drafts_page(drafts)]
     for page in pages:
-        page['og_image'] = f'og/{page["slug"]}.png'
+        page['og_image'] = share_image_path(page)
+        page['og_image_alt'] = share_image_alt(page)
     for page in pages:
         nodes = None if page.get('draft') else graph_for(page, resume_data)
         page['structured_data'] = to_json(nodes) if nodes else None
@@ -322,7 +324,7 @@ def build(dev=False, verbose=True):
         loader=jinja2.FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=True,
     )
-    j2env.globals.update(site_name=site_name, domain=domain, dev=dev)
+    j2env.globals.update(site_name=site_name, byline=byline, domain=domain, dev=dev)
 
     try:
         with log.step('Pages') as step:
@@ -333,8 +335,8 @@ def build(dev=False, verbose=True):
                 step.detail += f', {len(drafts)} drafts'
 
         with log.step('Share images') as step:
-            drawn = generate_share_images(pages, staging_dir)
-            step.detail = f'{len(pages)} images, {drawn} redrawn'
+            images, drawn = generate_share_images(pages, staging_dir)
+            step.detail = f'{images} images, {drawn} redrawn'
 
         with log.step('Feeds') as step:
             # Tag pages are blocked in robots.txt, the 404 page isn't a real page, and drafts are dev-only

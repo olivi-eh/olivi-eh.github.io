@@ -96,7 +96,7 @@ In terms of responsiveness, I heavily leveraged media queries. In general, this 
 ```
 
 For the icons, I leveraged my trusty [Font Awesome](https://fontawesome.com/) Pro lifetime licence (one of my favourite Kickstarter purchases). For those on a budget, they do have a free tier with over 2,000 icons available. I am absolutely not sponsored; I just really like their offerings.
-<i class="fa-duotone fa-light fa-face-smile-hearts" style="--fa-primary-color: #ff2d2d; --fa-primary-opacity: 0.8; --fa-secondary-color: #fee7bc; --fa-secondary-opacity: 1;"></i>
+<i class="fa-duotone fa-light fa-face-smile-hearts" style="--fa-primary-color: var(--ctp-red); --fa-secondary-color: var(--ctp-yellow);"></i>
 
 ![Screenshot of the now/ page after styling](/static/images/my-personal-website/website-after-style.webp)
 {caption: The now/ page with styling.}

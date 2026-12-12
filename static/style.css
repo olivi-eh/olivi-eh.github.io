@@ -1,31 +1,56 @@
 /* Variables */
 
+/* Catppuccin Latte palette: https://catppuccin.com/palette */
 :root {
+  --ctp-rosewater: #dc8a78;
+  --ctp-flamingo: #dd7878;
+  --ctp-pink: #ea76cb;
+  --ctp-mauve: #8839ef;
+  --ctp-red: #d20f39;
+  --ctp-maroon: #e64553;
+  --ctp-peach: #fe640b;
+  --ctp-yellow: #df8e1d;
+  --ctp-green: #40a02b;
+  --ctp-teal: #179299;
+  --ctp-sky: #04a5e5;
+  --ctp-sapphire: #209fb5;
+  --ctp-blue: #1e66f5;
+  --ctp-lavender: #7287fd;
+  --ctp-text: #4c4f69;
+  --ctp-subtext1: #5c5f77;
+  --ctp-subtext0: #6c6f85;
+  --ctp-overlay2: #7c7f93;
+  --ctp-overlay1: #8c8fa1;
+  --ctp-overlay0: #9ca0b0;
+  --ctp-surface2: #acb0be;
+  --ctp-surface1: #bcc0cc;
+  --ctp-surface0: #ccd0da;
+  --ctp-base: #eff1f5;
+  --ctp-mantle: #e6e9ef;
+  --ctp-crust: #dce0e8;
+
   --background-image: none;
-  --background-color: #f6f8fc;
-  --background-off-color: #f4f6fb80;
-  --background-hover-color: #f3f5f9;
-  --main-background-color: #ffffff;
-  --borders-color: #d1d7e4;
+  --background-color: var(--ctp-mantle);
+  --background-off-color: var(--ctp-mantle);
+  --background-hover-color: var(--ctp-crust);
+  --main-background-color: var(--ctp-base);
+  --borders-color: var(--ctp-surface0);
 
-  --text-color: #282829;
-  --text-muted-color: #515359;
-  --header-color: #4c8df6;
-  --link-color: #4c8df6;
+  --text-color: var(--ctp-text);
+  --text-muted-color: var(--ctp-subtext1);
+  --header-color: var(--ctp-text);
+  --link-color: var(--ctp-blue);
 
-  /* Icon palette: one lightness and chroma for every hue, so no colour stands out from the rest.
-     Blue shares the link colour's hue; at these values all of them are over 3:1 against white */
-  --icon-lightness: 58%;
-  --icon-chroma: 0.12;
-  --color-red: oklch(var(--icon-lightness) var(--icon-chroma) 25);
-  --color-orange: oklch(var(--icon-lightness) var(--icon-chroma) 55);
-  --color-green: oklch(var(--icon-lightness) var(--icon-chroma) 145);
-  --color-aqua: oklch(var(--icon-lightness) var(--icon-chroma) 190);
-  --color-blue: oklch(var(--icon-lightness) var(--icon-chroma) 258);
-  --color-purple: oklch(var(--icon-lightness) var(--icon-chroma) 300);
-  --color-pink: oklch(var(--icon-lightness) var(--icon-chroma) 350);
-  /* Only used for borders and underlines, so it's lighter to read as yellow */
-  --color-yellow: oklch(86% 0.15 95);
+  /* Icon palette */
+  --color-red: var(--ctp-red);
+  --color-orange: var(--ctp-peach);
+  --color-green: var(--ctp-green);
+  --color-aqua: var(--ctp-teal);
+  --color-blue: var(--ctp-blue);
+  --color-purple: var(--ctp-mauve);
+  --color-pink: var(--ctp-pink);
+  /* Only used for borders and underlines */
+  --color-yellow: var(--ctp-yellow);
 
   --font-monospace: "Google Sans Code", monospace, sans-serif;
   --font-size: 16px;
@@ -38,14 +63,27 @@
   --background-image: url("/static/assets/bg-snow.png");
 }
 
+/* Keep browser-drawn parts in the palette too */
+html {
+  color-scheme: light;
+  scrollbar-color: var(--ctp-surface2) var(--ctp-mantle);
+}
+
+/* Font Awesome draws the secondary layer at 40% opacity, which blends into colours outside the palette */
+.fa-duotone {
+  --fa-secondary-color: var(--ctp-surface1);
+  --fa-secondary-opacity: 0.2;
+}
+
 ::selection {
-  background: var(--borders-color);
+  background: var(--ctp-surface1);
 }
 
 /* Main */
 
 body {
-  background-image: var(--background-image);
+  /* The pattern fades in below the name and byline, so it doesn't compete with them */
+  background-image: linear-gradient(to bottom, var(--background-color) 120px, transparent 260px), var(--background-image);
   background-color: var(--background-color);
   color: var(--text-color);
 
@@ -56,7 +94,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  max-width: 1200px;
+  max-width: 1000px;
   padding: 0 50px;
   padding-top: 20px;
   margin-left: auto;
@@ -81,6 +119,8 @@ main {
 }
 
 #main-content {
+  /* Break long URLs and inline code that would otherwise push past a narrow screen */
+  overflow-wrap: break-word;
   padding-top: 5px;
   padding-left: 30px;
   padding-right: 30px;
@@ -156,10 +196,15 @@ header {
   padding-bottom: 20px;
 }
 
+header>a {
+  border-bottom: none;
+  padding: 0;
+}
+
 #header-image {
+  /* Not display: block, which would beat .d-sm-none; this drops the gap under inline images instead */
+  vertical-align: top;
   border-radius: 3em;
-  float: left;
-  margin-top: 16px;
   margin-right: 20px;
   border: 1px solid var(--borders-color);
   background-color: var(--main-background-color);
@@ -183,6 +228,8 @@ header {
 }
 
 #header-card>p {
+  /* A sentence that wraps splits into two even lines, instead of leaving one word behind */
+  text-wrap: balance;
   margin-top: 5px;
   margin-bottom: 20px;
 }
@@ -215,8 +262,13 @@ header>nav>ul>li>a {
 }
 
 header>nav>ul>li.active>a {
-  color: var(--link-color);
+  color: var(--link-text);
   font-variation-settings: "slnt" 0, "wdth" 100, "wght" 700;
+}
+
+/* Social link labels only show in the tab bar, where every other item has one; aria-label names the link */
+.nav-tab-label {
+  display: none;
 }
 
 header>nav>ul>li>a:hover {
@@ -271,7 +323,9 @@ h6 {
   margin-bottom: 0px;
 }
 
-h1 {
+/* .h1 looks like a page title without being one, for pages whose h1 is elsewhere (the home page's is the site name) */
+h1,
+.h1 {
   font-size: 2rem;
   margin-top: 0.83em;
 }
@@ -593,6 +647,11 @@ a:is(:hover, :focus-visible)>.resume-card {
 
 /* Fixed widths line up each card's read time and tags; the text is monospace, so ch fits it exactly.
    Each is the icon (1.25em), a space, and the longest text: "September 30, 2025" and "99 min read" */
+/* Tags vary in length, so they get their own line instead of wrapping there only sometimes */
+.post-meta>.post-info-tags {
+  display: block;
+}
+
 #blog-list .post-info-date {
   display: inline-block;
   min-width: calc(1.25em + 19ch);
@@ -603,74 +662,33 @@ a:is(:hover, :focus-visible)>.resume-card {
   min-width: calc(1.25em + 12ch);
 }
 
-/* Responsiveness */
+/* Responsiveness: widest first, so each narrower block can override the ones above it */
 
-@media (max-width: 576px) {
-  body {
-    background-image: none;
-    padding: 0 0;
-    font-size: 16px;
-  }
-
-  main {
-    border-radius: 0;
-  }
-
-  #main-header,
-  #main-content,
-  #main-footer,
-  main.post #main-footer {
-    border-radius: 0;
-    padding-left: 15px;
-    padding-right: 15px;
+/* Photo beside the name and byline, nav underneath. The grid keeps wrapped byline lines from sliding under the photo,
+   and the text block has no outer margins, so the photo centres on the visible text */
+@media (min-width: 577px) {
+  header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    row-gap: 20px;
+    padding-top: 20px;
   }
 
   header>nav {
-    border-radius: 0;
-    justify-content: center;
-  }
-
-  header>nav>ul {
-    justify-content: space-evenly;
-    width: 100%;
+    grid-column: 1 / -1;
   }
 
   #header-card {
-    padding-left: 15px;
-    padding-right: 15px;
-    text-align: center;
-  }
-
-  #blog-list>.resume-cards-group:not(:first-child) {
-    margin-top: 15px;
-  }
-
-  footer {
-    padding: 15px;
+    padding-left: 0;
   }
 
   #header-card>.site-name {
-    font-size: 2rem;
+    margin-top: 0;
   }
 
-  h1 {
-    font-size: 1.8rem;
-  }
-
-  .d-xs-none {
-    display: none;
-  }
-}
-
-@media (min-width: 576px) and (max-width: 768px) {
-  body {
-    padding: 10px 30px;
-  }
-}
-
-@media (max-width: 768px) {
-  .d-sm-none {
-    display: none;
+  #header-card>p {
+    margin-bottom: 0;
   }
 }
 
@@ -693,5 +711,180 @@ a:is(:hover, :focus-visible)>.resume-card {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+
+  /* Tab bar: a small label under each icon, and taps of at least 44px */
+  header>nav>ul>li>a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 6px 8px;
+    box-sizing: border-box;
+  }
+
+  .nav-tab-label {
+    display: inline;
+  }
+
+  /* Cards are too narrow to always fit their tags beside the date, so the tags always get their own line */
+  .resume-card .post-info-tags {
+    display: block;
+  }
+
+  /* More specific than .visually-hidden-md above, so the nav labels show */
+  header>nav .visually-hidden-md,
+  .nav-tab-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    margin-left: 0;
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 768px) {
+  .d-sm-none {
+    display: none;
+  }
+
+  /* A smaller name, so it still fits beside the photo */
+  #header-card>.site-name {
+    font-size: 2rem;
+  }
+
+  /* Narrower items, so the labelled social links still fit beside the rest */
+  header>nav {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  header>nav>ul>li>a {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  /* One item per line, so wrapping never leaves an uneven split */
+  .stack-sm>span {
+    display: block;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 768px) {
+  body {
+    padding: 10px 30px;
+  }
+}
+
+@media (max-width: 576px) {
+  body {
+    background-image: none;
+    padding: 0 0;
+    font-size: 16px;
+  }
+
+  /* Edge to edge on phones, so side borders only add clutter */
+  main,
+  header>nav {
+    border-left: none;
+    border-right: none;
+  }
+
+  /* The nav sits directly on the content, sharing the nav's bottom border */
+  main {
+    border-top: none;
+    border-radius: 0;
+  }
+
+  main.post #main-footer {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  #main-footer>.post-nav-newer {
+    text-align: left;
+  }
+
+  /* The first and latest posts have only one neighbour; drop the empty slot so it doesn't add a gap */
+  #main-footer>div:not(:has(a)) {
+    display: none;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  table>thead>tr>th,
+  table>tbody>tr>td {
+    padding: 8px;
+  }
+
+  #main-header,
+  #main-content,
+  #main-footer,
+  main.post #main-footer {
+    border-radius: 0;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  header>nav {
+    border-radius: 0;
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  header>nav>ul>li>a {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  header>nav>ul {
+    justify-content: space-evenly;
+    width: 100%;
+  }
+
+  /* No photo on phones, so the header is a centred stack */
+  #header-card {
+    padding-left: 15px;
+    padding-right: 15px;
+    text-align: center;
+  }
+
+  #blog-list>.resume-cards-group:not(:first-child) {
+    margin-top: 15px;
+  }
+
+  footer {
+    padding: 15px;
+  }
+
+  /* A shorter header, so the page content starts higher up */
+  header {
+    padding-bottom: 0;
+  }
+
+  #header-card>.site-name {
+    font-size: 1.6rem;
+    margin-top: 0.5em;
+  }
+
+  #header-card>p {
+    margin-bottom: 12px;
+  }
+
+  h1,
+  .h1 {
+    font-size: 1.8rem;
+  }
+
+  .d-xs-none {
+    display: none;
   }
 }

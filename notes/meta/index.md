@@ -2,7 +2,7 @@ modified: 2026-11-03
 template: index
 ---
 
-## <i class="fa-duotone fa-light fa-messages-question me-1"></i>Bonjour!
+## <i class="fa-duotone fa-light fa-messages-question me-1"></i>Bonjour! {: .h1 }
 
 Hi! My name's Olivier (`/ɔ.li.vje/`). I'm a Canadian software developer with a decade of experience. Outside of tech, I enjoy being in nature, taking [photographs](https://www.instagram.com/olivi_eh/), listening to & playing music, exploring urbanism, and learning how the world around me works. You can find out [more about me](/about/), or take a look at [my resume](/resume/) and [projects](/projects/).
 

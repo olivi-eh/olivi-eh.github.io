@@ -18,10 +18,10 @@ PROFILE_PATH = STATIC_DIR / 'assets' / 'profile.jpg'
 CACHE_DIR = ROOT_DIR / '.cache' / 'og'
 SITE = domain.removeprefix('https://').rstrip('/')
 
-# Light theme colours from static/style.css
-BACKGROUND = '#f6f8fc'
-TEXT = '#282829'
-BORDER = '#d1d7e4'
+# Catppuccin Latte colours, as in static/style.css
+BACKGROUND = '#e6e9ef'  # Mantle
+TEXT = '#4c4f69'  # Text
+BORDER = '#ccd0da'  # Surface 0
 
 # Flat background with no card, so the image still reads well when cropped or shrunk to a thumbnail
 PADDING = 80  # Between the image edge and the content

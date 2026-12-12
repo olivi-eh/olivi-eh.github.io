@@ -67,6 +67,20 @@ def create_server(directory, port):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=str(directory), **kwargs)
 
+        def send_error(self, code, message=None, explain=None):
+            # Serve the site's own 404 page, as GitHub Pages does, instead of Python's default error page
+            not_found = Path(self.directory) / '404.html'
+            if code != 404 or not not_found.is_file():
+                super().send_error(code, message, explain)
+                return
+            body = not_found.read_bytes()
+            self.send_response(404)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            if self.command != 'HEAD':
+                self.wfile.write(body)
+
         def log_message(self, format, *args):
             # Suppress normal server logs to keep rebuild console clean
             pass

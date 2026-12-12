@@ -79,7 +79,7 @@
     <a href="#main" class="skip-link">Skip to content</a>
     <header>
       <a href="/">
-        <img src="/static/assets/profile.jpg" alt="Olivier Bourgeois" id="header-image" class="d-sm-none" width="88" height="88">
+        <img src="/static/assets/profile.jpg" alt="Olivier Bourgeois" id="header-image" class="d-xs-none" width="88" height="88">
       </a>
       <div id="header-card">
         {# The site name is the home page's h1; every other page has its own # heading as its h1 #}
@@ -88,41 +88,42 @@
         {% else %}
         <p class="site-name">Olivier Bourgeois</p>
         {% endif %}
-        <p>{% for line in byline %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+        {# Up to tablets only the first line shows, to keep the header short #}
+        <p>{{ byline[0] }}{% for line in byline[1:] %}<span class="d-md-none"><br>{{ line }}</span>{% endfor %}</p>
       </div>
       <nav>
         <ul>
-          <li {% if url_absolute=="/" %}class="active" {% endif %}><a href="/"{% if url_absolute=="/" %} aria-current="page"{% endif %}>
+          <li {% if url_absolute=="/" %}class="active" {% endif %}><a href="/" {% if url_absolute=="/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-house"></i><span class="visually-hidden-md ms-1">Home</span>
             </a></li>
-          <li {% if url_absolute=="/blog/" or template in ("blog", "tag") %}class="active" {% endif %}><a href="/blog/"{% if url_absolute=="/blog/" or template in ("blog", "tag") %} aria-current="page"{% endif %}>
+          <li {% if url_absolute=="/blog/" or template in ("blog", "tag") %}class="active" {% endif %}><a href="/blog/" {% if url_absolute=="/blog/" or template in ("blog", "tag") %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-newspaper"></i><span class="visually-hidden-md ms-1">Blog</span>
             </a></li>
-          <li {% if url_absolute=="/about/" %}class="active" {% endif %}><a href="/about/"{% if url_absolute=="/about/" %} aria-current="page"{% endif %}>
+          <li {% if url_absolute=="/about/" %}class="active" {% endif %}><a href="/about/" {% if url_absolute=="/about/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-messages-question"></i><span class="visually-hidden-md ms-1">About</span>
             </a></li>
-          <li {% if url_absolute=="/now/" %}class="active" {% endif %}><a href="/now/"{% if url_absolute=="/now/" %} aria-current="page"{% endif %}>
+          <li {% if url_absolute=="/now/" %}class="active" {% endif %}><a href="/now/" {% if url_absolute=="/now/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-calendar-lines-pen"></i><span class="visually-hidden-md ms-1">Now</span>
             </a></li>
-          <li {% if url_absolute=="/projects/" %}class="active" {% endif %}><a href="/projects/"{% if url_absolute=="/projects/" %} aria-current="page"{% endif %}>
+          <li {% if url_absolute=="/projects/" %}class="active" {% endif %}><a href="/projects/" {% if url_absolute=="/projects/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-seedling"></i><span class="visually-hidden-md ms-1">Projects</span>
             </a></li>
-          <li {% if url_absolute=="/resume/" or url_absolute=="/employment/" %}class="active" {% endif %}><a href="/resume/"{% if url_absolute=="/resume/" or url_absolute=="/employment/" %} aria-current="page"{% endif %}>
+          <li {% if url_absolute=="/resume/" or url_absolute=="/employment/" %}class="active" {% endif %}><a href="/resume/" {% if url_absolute=="/resume/" or url_absolute=="/employment/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-memo-circle-info"></i><span class="visually-hidden-md ms-1">Resume</span>
             </a></li>
-          <li {% if url_absolute=="/contact/" %}class="active" {% endif %}><a href="/contact/"{% if url_absolute=="/contact/" %} aria-current="page"{% endif %}>
+          <li {% if url_absolute=="/contact/" %}class="active" {% endif %}><a href="/contact/" {% if url_absolute=="/contact/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-envelope"></i><span class="visually-hidden-md ms-1">Contact</span>
             </a></li>
         </ul>
         <ul class="d-xs-none">
           <li><a href="https://github.com/olivi-eh" target="_blank" rel="noopener me" aria-label="Link to my GitHub profile">
-              <i class="fa-brands fa-github"></i>
+              <i class="fa-brands fa-github"></i><span class="nav-tab-label" aria-hidden="true">GitHub</span>
             </a></li>
           <li><a href="https://www.linkedin.com/in/olivi-eh/" target="_blank" rel="noopener me" aria-label="Link to my LinkedIn profile">
-              <i class="fa-brands fa-linkedin"></i>
+              <i class="fa-brands fa-linkedin"></i><span class="nav-tab-label" aria-hidden="true">LinkedIn</span>
             </a></li>
           <li><a href="https://bsky.app/profile/olivi-eh.dev" target="_blank" rel="noopener me" aria-label="Link to my Bluesky profile">
-              <i class="fa-brands fa-bluesky"></i>
+              <i class="fa-brands fa-bluesky"></i><span class="nav-tab-label" aria-hidden="true">Bluesky</span>
             </a></li>
         </ul>
       </nav>

@@ -15,7 +15,7 @@ site_name = 'Olivier Bourgeois'
 default_title = 'Olivier Bourgeois: Kubernetes, DevEx, and curiosity'
 default_description = 'Olivier Bourgeois is a Canadian developer advocate working on Kubernetes, secure AI agents, and open source. Writing on tech, travel, urbanism, and curious living.'
 author = 'Olivier Bourgeois'
-# Shown under the name in the site header, one line per sentence, and on the default share image as one paragraph
+# Shown under the name in the site header, one line per sentence (only the first up to tablets), and on the default share image as one paragraph
 byline = (
     'Engineering secure cloud platforms and polished developer experiences.',
     'Tech, travel, urbanism, and curious living.',

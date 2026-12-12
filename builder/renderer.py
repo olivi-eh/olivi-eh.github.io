@@ -324,7 +324,7 @@ def build(dev=False, verbose=True):
         loader=jinja2.FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=True,
     )
-    j2env.globals.update(site_name=site_name, byline=byline, domain=domain, dev=dev)
+    j2env.globals.update(site_name=site_name, default_title=default_title, byline=byline, domain=domain, dev=dev)
 
     try:
         with log.step('Pages') as step:

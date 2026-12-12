@@ -11,12 +11,15 @@ NOTES_DIR = ROOT_DIR / 'notes'
 TEMPLATES_DIR = ROOT_DIR / 'templates'
 
 # Site Metadata Configuration
-site_name = 'Olivier Bourgeois: Cloud and backend software developer'
-default_title = site_name
-default_description = 'Cloud and backend software developer based in Canada. Specializes in Golang, Kubernetes, and fostering delightful developer experiences.'
+site_name = 'Olivier Bourgeois'
+default_title = 'Olivier Bourgeois: Kubernetes, DevEx, and curiosity'
+default_description = 'Olivier Bourgeois is a Canadian developer advocate working on Kubernetes, secure AI agents, and open source. Writing on tech, travel, urbanism, and curious living.'
 author = 'Olivier Bourgeois'
-# Shown under the name in the site header and on the default share image
-byline = 'Software developer with a focus on cloud, back-end development, and developer experience.'
+# Shown under the name in the site header, one line per sentence, and on the default share image as one paragraph
+byline = (
+    'Engineering secure cloud platforms and polished developer experiences.',
+    'Tech, travel, urbanism, and curious living.',
+)
 domain = 'https://olivi-eh.dev/'
 language = 'en-ca'
 

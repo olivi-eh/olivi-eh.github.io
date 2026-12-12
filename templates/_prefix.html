@@ -24,7 +24,7 @@
 
     <meta property="og:site_name" content="{{ site_name }}">
     <meta property="og:locale" content="en_CA">
-    <meta property="og:title" content="{{ title_raw or site_name }}">
+    <meta property="og:title" content="{{ title_raw or default_title }}">
     {% if template == "blog" and published %}
     <meta property="og:type" content="article">
     <meta property="article:published_time" content="{{ published.isoformat() }}">
@@ -45,7 +45,7 @@
     <meta property="og:description" content="{{ description }}">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ title_raw or site_name }}">
+    <meta name="twitter:title" content="{{ title_raw or default_title }}">
     <meta name="twitter:description" content="{{ description }}">
     <meta name="twitter:image" content="{{ domain }}{{ og_image }}">
 
@@ -88,7 +88,7 @@
         {% else %}
         <p class="site-name">Olivier Bourgeois</p>
         {% endif %}
-        <p>{{ byline }}</p>
+        <p>{% for line in byline %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
       </div>
       <nav>
         <ul>

@@ -159,6 +159,7 @@ header {
 #header-image {
   border-radius: 3em;
   float: left;
+  margin-top: 16px;
   margin-right: 20px;
   border: 1px solid var(--borders-color);
   background-color: var(--main-background-color);

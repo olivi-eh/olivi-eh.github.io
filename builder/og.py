@@ -9,7 +9,7 @@ import shutil
 
 from PIL import Image, ImageDraw, ImageFont
 
-from builder.config import ROOT_DIR, STATIC_DIR, author, byline, domain
+from builder.config import ROOT_DIR, STATIC_DIR, author, byline as byline_sentences, domain
 
 WIDTH, HEIGHT = 1200, 630
 FONT_PATH = ROOT_DIR / 'builder' / 'fonts' / 'GoogleSansCode.ttf'
@@ -141,7 +141,7 @@ class PostCard:
 @dataclass(frozen=True)
 class DefaultCard:
     name: str = author
-    byline: str = byline
+    byline: str = ' '.join(byline_sentences)
     label: str = SITE
 
 
@@ -155,7 +155,7 @@ def share_image_path(page):
 
 
 def share_image_alt(page):
-    return page['title_raw'] if has_own_image(page) else f'{author}: {byline}'
+    return page['title_raw'] if has_own_image(page) else f'{author}: {DefaultCard.byline}'
 
 
 def share_card(page):

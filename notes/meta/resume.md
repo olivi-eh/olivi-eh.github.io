@@ -1,5 +1,5 @@
 title: Resume
-description: Resume of Olivier Bourgeois: employment history, projects, and education as a cloud and backend software developer.
+description: Resume of Olivier Bourgeois, a Canadian developer advocate working on Kubernetes, secure AI agents, and open source.
 modified: 2025-01-13
 ---
 

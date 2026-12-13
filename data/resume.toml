@@ -117,6 +117,7 @@ org = "Kaero"
 dates = "2024 — Now"
 source = "https://github.com/olivi-eh/kaero"
 logo = "logo-kaero.png"
+logo_dark = "logo-kaero-dark.png"
 logo_height = 30
 highlights = [
     "Kaero is a lightweight and cozy terminal-based IRC client built in Golang.",
@@ -131,6 +132,7 @@ dates = "2021 — Now"
 website = "https://xivtodo.com"
 source = "https://github.com/olivi-eh/xivtodo"
 logo = "logo-xivtodo.png"
+logo_dark = "logo-xivtodo-dark.png"
 logo_height = 30
 highlights = [
     "XIV ToDo is a companion web app for the massively multiplayer online game, Final Fantasy XIV.",
@@ -146,6 +148,7 @@ dates = "2015 — Now"
 website = "https://olivi-eh.dev"
 source = "https://github.com/olivi-eh/olivi-eh.github.io"
 logo = "logo-olivi-eh.png"
+logo_dark = "logo-olivi-eh-dark.png"
 logo_height = 30
 logo_alt = "Logo for olivi-eh/"
 highlights = [

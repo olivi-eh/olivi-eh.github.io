@@ -527,6 +527,24 @@ table>tbody>tr>td {
   font-family: serif;
 }
 
+/* Shows an element in one theme only. These only ever hide, so they don't undo other display rules like .d-sm-none */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme="light"]) .only-light {
+    display: none;
+  }
+}
+
+@media not (prefers-color-scheme: dark) {
+  :root:not([data-color-scheme="dark"]) .only-dark {
+    display: none;
+  }
+}
+
+:root[data-color-scheme="dark"] .only-light,
+:root[data-color-scheme="light"] .only-dark {
+  display: none;
+}
+
 .no-radius {
   border-radius: 0;
 }

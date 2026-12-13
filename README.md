@@ -103,7 +103,7 @@ On top of standard Markdown (with tables, fenced code, attribute lists, and admo
 
 ### Resume, employment, and projects
 
-The cards on `/resume/`, `/employment/`, and `/projects/` all come from `data/resume.toml`, so each entry is written once. Entries are listed newest first, and `/resume/` shows the first two of each section. Each entry needs `role`, `org`, `dates`, `logo` (a file in `static/assets/`), `logo_height` (30, 35, or 40), and `highlights`. `location`, `website`, `source`, and `logo_alt` are optional.
+The cards on `/resume/`, `/employment/`, and `/projects/` all come from `data/resume.toml`, so each entry is written once. Entries are listed newest first, and `/resume/` shows the first two of each section. Each entry needs `role`, `org`, `dates`, `logo` (a file in `static/assets/`), `logo_height` (30, 35, or 40), and `highlights`. `location`, `website`, `source`, `logo_alt`, and `logo_dark` (a copy of the logo shown in dark mode) are optional.
 
 ### Adding images
 

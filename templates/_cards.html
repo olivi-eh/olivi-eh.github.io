@@ -17,7 +17,11 @@
         <span class="me-2 no-wrap"><i class="fa-brands fa-github me-1"></i><a href="{{ entry.source }}" target="_blank" rel="noopener">Source<span class="visually-hidden"> for {{ entry.org }}</span></a></span>
         {% endif %}
       </div>
-      <img class="no-radius h-{{ entry.logo_height }} d-sm-none" src="/static/assets/{{ entry.logo }}" alt="{{ entry.logo_alt or 'Logo for ' ~ entry.org }}">
+      {# A dark copy, if any, swaps in with the theme; <picture> would ignore the footer toggle, so CSS picks one #}
+      <img class="no-radius h-{{ entry.logo_height }} d-sm-none{{ ' only-light' if entry.logo_dark }}" src="/static/assets/{{ entry.logo }}" alt="{{ entry.logo_alt or 'Logo for ' ~ entry.org }}">
+      {% if entry.logo_dark %}
+      <img class="no-radius h-{{ entry.logo_height }} d-sm-none only-dark" src="/static/assets/{{ entry.logo_dark }}" alt="{{ entry.logo_alt or 'Logo for ' ~ entry.org }}">
+      {% endif %}
     </div>
     <div class="resume-card-content">
       <ul>

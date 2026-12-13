@@ -1,33 +1,33 @@
 /* Variables */
 
-/* Catppuccin Latte palette: https://catppuccin.com/palette */
+/* Catppuccin palette, Latte for light and Mocha for dark: https://catppuccin.com/palette */
 :root {
-  --ctp-rosewater: #dc8a78;
-  --ctp-flamingo: #dd7878;
-  --ctp-pink: #ea76cb;
-  --ctp-mauve: #8839ef;
-  --ctp-red: #d20f39;
-  --ctp-maroon: #e64553;
-  --ctp-peach: #fe640b;
-  --ctp-yellow: #df8e1d;
-  --ctp-green: #40a02b;
-  --ctp-teal: #179299;
-  --ctp-sky: #04a5e5;
-  --ctp-sapphire: #209fb5;
-  --ctp-blue: #1e66f5;
-  --ctp-lavender: #7287fd;
-  --ctp-text: #4c4f69;
-  --ctp-subtext1: #5c5f77;
-  --ctp-subtext0: #6c6f85;
-  --ctp-overlay2: #7c7f93;
-  --ctp-overlay1: #8c8fa1;
-  --ctp-overlay0: #9ca0b0;
-  --ctp-surface2: #acb0be;
-  --ctp-surface1: #bcc0cc;
-  --ctp-surface0: #ccd0da;
-  --ctp-base: #eff1f5;
-  --ctp-mantle: #e6e9ef;
-  --ctp-crust: #dce0e8;
+  --ctp-rosewater: light-dark(#dc8a78, #f5e0dc);
+  --ctp-flamingo: light-dark(#dd7878, #f2cdcd);
+  --ctp-pink: light-dark(#ea76cb, #f5c2e7);
+  --ctp-mauve: light-dark(#8839ef, #cba6f7);
+  --ctp-red: light-dark(#d20f39, #f38ba8);
+  --ctp-maroon: light-dark(#e64553, #eba0ac);
+  --ctp-peach: light-dark(#fe640b, #fab387);
+  --ctp-yellow: light-dark(#df8e1d, #f9e2af);
+  --ctp-green: light-dark(#40a02b, #a6e3a1);
+  --ctp-teal: light-dark(#179299, #94e2d5);
+  --ctp-sky: light-dark(#04a5e5, #89dceb);
+  --ctp-sapphire: light-dark(#209fb5, #74c7ec);
+  --ctp-blue: light-dark(#1e66f5, #89b4fa);
+  --ctp-lavender: light-dark(#7287fd, #b4befe);
+  --ctp-text: light-dark(#4c4f69, #cdd6f4);
+  --ctp-subtext1: light-dark(#5c5f77, #bac2de);
+  --ctp-subtext0: light-dark(#6c6f85, #a6adc8);
+  --ctp-overlay2: light-dark(#7c7f93, #9399b2);
+  --ctp-overlay1: light-dark(#8c8fa1, #7f849c);
+  --ctp-overlay0: light-dark(#9ca0b0, #6c7086);
+  --ctp-surface2: light-dark(#acb0be, #585b70);
+  --ctp-surface1: light-dark(#bcc0cc, #45475a);
+  --ctp-surface0: light-dark(#ccd0da, #313244);
+  --ctp-base: light-dark(#eff1f5, #1e1e2e);
+  --ctp-mantle: light-dark(#e6e9ef, #181825);
+  --ctp-crust: light-dark(#dce0e8, #11111b);
 
   --background-image: none;
   --background-color: var(--ctp-mantle);
@@ -64,10 +64,30 @@
   --background-image: url("/static/assets/bg-snow.png");
 }
 
-/* Keep browser-drawn parts in the palette too */
+/* The pattern has the palette baked in, so dark mode needs its own copy */
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="winter"]:not([data-color-scheme="light"]) {
+    --background-image: url("/static/assets/bg-snow-dark.png");
+  }
+}
+
+:root[data-theme="winter"][data-color-scheme="dark"] {
+  --background-image: url("/static/assets/bg-snow-dark.png");
+}
+
+/* Follows the system unless the footer toggle saved a choice; this also picks each light-dark() pair above.
+   Keeps browser-drawn parts in the palette too */
 html {
-  color-scheme: light;
+  color-scheme: light dark;
   scrollbar-color: var(--ctp-surface2) var(--ctp-mantle);
+}
+
+:root[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+:root[data-color-scheme="dark"] {
+  color-scheme: dark;
 }
 
 /* Font Awesome draws the secondary layer at 40% opacity, which blends into colours outside the palette */
@@ -300,6 +320,28 @@ footer {
   color: var(--text-muted-color);
   -webkit-text-stroke: 2px var(--background-color);
   paint-order: stroke fill;
+}
+
+#theme-toggle {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+#theme-toggle:hover {
+  color: var(--link-color);
+}
+
+#theme-toggle:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
 }
 
 /* Tags */

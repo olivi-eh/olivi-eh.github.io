@@ -12,6 +12,16 @@
       gtag('config', 'G-0546BJCVFH');
     </script>
 
+    <script>
+      // Applies a saved light/dark choice before the page draws, so it doesn't flash the system theme first
+      try {
+        const scheme = localStorage.getItem('color-scheme');
+        if (scheme === 'light' || scheme === 'dark') {
+          document.documentElement.dataset.colorScheme = scheme;
+        }
+      } catch { }
+    </script>
+
     <title>{{ title }}</title>
 
     <meta charset="utf-8">

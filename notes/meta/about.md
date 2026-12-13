@@ -1,13 +1,13 @@
 title: About
-description: Learn more about me, my interests, and my upbringing.
-modified: 2026-12-08
+description: About me: hobbies, fun facts, favourite media, and a brief timeline from growing up in New Brunswick to life in Toronto.
+modified: 2026-12-12
 ---
 
 # <i class="fa-duotone fa-light fa-messages-question me-1"></i>About me
 
 If you're here, you're likely curious about me. Why this page? **Life is short**, and if it helps
 someone connect over shared interests, that's a win. This page also serves as a sort of **ever-evolving
-auto-biography**. See something interesting? Have questions? I'd love to [hear from you](/contact/)!
+autobiography**. See something interesting? Have questions? I'd love to [hear from you](/contact/)!
 
 ## Hobbies & interests
 
@@ -36,18 +36,18 @@ Some things that inspire me, in no particular order!
 
 It's like two truths one lie, except I'm only listing truths! Again in no particular order.
 
-- Came across a highschool friend by chance while solo travelling in Montenegro.
+- Came across a high school friend by chance while solo travelling in Montenegro.
 - Walked the 15km of roads and highway interchanges separating Brussels and its airport.
 - Did some urban exploration photography, breaking into abandoned factories and schools.
 - Piloted an airplane while the pilot was busy taking video footage.
-- Traveled to Europe (and missed school) primarily to see a one-off music show.
+- Travelled to Europe (and missed school) primarily to see a one-off music show.
 - Hosted 16 multi-day themed LAN party weekends, with a rotation of 19 friends.
-- Hitchhiked and was picked up by a former Navy in the north of Japan.
-- Reliably traced my lineage in two direction going back to the early 1600s.
-- Organised and tracked my life in a large digital notebook (3,200+ notes worth of information).
+- Hitchhiked and was picked up by a former navy officer in the north of Japan.
+- Reliably traced my lineage in two directions going back to the early 1600s.
+- Organized and tracked my life in a large digital notebook (5,000+ notes worth of information).
 - Received a Pentium 3 machine with 64MB of RAM and a 20GB hard drive as first computer.
 - Didn't have a cellphone until mid-high school, a Palm Pre I purchased from a part-time job.
-- Love sharing hugs, receiving post cards, and connecting with others.
+- Love sharing hugs, receiving postcards, and connecting with others.
 
 ## Favourite media
 
@@ -79,14 +79,14 @@ Here's a very brief timeline of major events of my life. Non-exhaustive, of cour
 - **2005** (11y): **Started learning English** more in-depth.
 - **2006** (12y): **Started playing drums**, getting my first ever kit (an Alesis DM5-based one).
 - **2007** (13y): Also **started playing guitar**. Coincidentally, the Taylor I went on to acquire a decade later was built that same year. **Learned C++** and got into programming as a hobby.
-- **2008** (14y): **Graduated from middle school** and **started highschool**. **Got into photography** as a hobby. At this point I thought I'd get into robotics or electronics as a career.
+- **2008** (14y): **Graduated from middle school** and **started high school**. **Got into photography** as a hobby. At this point I thought I'd get into robotics or electronics as a career.
 - **2010** (16y): Attended my first **LAN party**. Later that year, I would **host my own**, a yearly tradition I kept up with friends for the following 10 years before moving out of the province.
 - **2011** (17y): **Started learning Japanese** on and off.
 
 <i class="fa-duotone fa-light fa-user-graduate"></i>
 **Entering university**
 
-- **2012** (18y): **Graduated from highschool**, **moved to Québec (QC) alone** to attend Université Laval in software engineering. Boarded my **first ever flight** (a two-seater Cessna 140).
+- **2012** (18y): **Graduated from high school**, **moved to Québec (QC) alone** to attend Université Laval in software engineering. Boarded my **first ever flight** (a two-seater Cessna 140).
 - **2014** (20y): **Transferred university** to Mount Allison University in NB (for a variety of reasons) to pursue computer science. Went **outside the country for the first time** (USA). Hiked my **first 5k+ ft mountain** (Mount Katahdin in ME, a hair short from being an ultra). **Went skydiving**. Attended my **first big convention**, PAX East in Boston (MA).
 - **2015** (21y): Took my **first ever (commercial) flights**, visiting university friends in Calgary (AB), Banff (AB), Los Angeles (CA), and Montreal (QC).
 - **2016** (22y): Hired for my **first summer tech internship**, at EMC Corporation.

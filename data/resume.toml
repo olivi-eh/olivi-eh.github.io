@@ -9,7 +9,7 @@ location = "Toronto, ON"
 logo = "logo-google.png"
 logo_height = 40
 highlights = [
-    "Technical lead for flagship Google Cloud reference architectures, Microservices Demo and Bank of Anthos, showcasing cloud-native best practices, totaling 21,000+ stars.",
+    "Technical lead for flagship Google Cloud reference architectures, Microservices Demo and Bank of Anthos, showcasing cloud-native best practices, totalling 21,000+ stars.",
     "Strategized the Developer Experience (DX) roadmap for Google Kubernetes Engine (GKE), identifying critical friction points and implementing workflows that reduced developer onboarding time.",
     "Created and maintained sample applications and client libraries for GKE products.",
     "Produced high-authority technical content (tutorials, labs, architecture guides, and articles).",
@@ -54,8 +54,8 @@ location = "Sackville, NB"
 logo = "logo-canada-moto-guide.png"
 logo_height = 35
 highlights = [
-    "Revamped the overall feel of the website with bolder colors and responsive design.",
-    "Designed and developed a new layout for the homepage with bolder and brighter colors.",
+    "Revamped the overall feel of the website with bolder colours and responsive design.",
+    "Designed and developed a new layout for the homepage with bolder and brighter colours.",
     "Optimized the main WordPress theme to be accessible over a variety of mobile devices.",
 ]
 

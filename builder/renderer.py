@@ -48,6 +48,12 @@ SPECIAL_PATHS = {'index': '', '404': '404.html'}
 CARDS_RE = re.compile(r'<p>\{cards:\s*(\w+)((?:\s+\w+=\S+?)*)\s*\}</p>')
 CARD_REQUIRED_KEYS = {'role', 'org', 'dates', 'logo', 'logo_height', 'highlights'}
 
+# Matches a Font Awesome <i> tag that screen readers would otherwise announce
+ICON_RE = re.compile(r'<i (?![^>]*\baria-hidden=)([^>]*\bclass="[^"]*\bfa-[^"]*"[^>]*)>')
+
+# Pages that list posts, so they change whenever a post is published
+POST_LIST_TEMPLATES = {'index', 'blog-index'}
+
 
 def parse_date(value):
     return date.fromisoformat(value) if value else None
@@ -55,6 +61,11 @@ def parse_date(value):
 
 def format_date(d):
     return f'{d:%B} {d.day}, {d.year}' if d else None
+
+
+def hide_icons(html):
+    """Hides Font Awesome icons from screen readers; they're decorative, and their glyphs read as junk."""
+    return ICON_RE.sub(r'<i \1 aria-hidden="true">', html)
 
 
 def count_words(html):
@@ -278,6 +289,14 @@ def render_notes(md, j2env, out_dir, log, dev):
     for page in meta_pages:
         expand_cards(page, j2env, resume_data)
 
+    # The home page and blog index list posts, so publishing one changes them; the sitemap and footer show that date
+    if published_posts:
+        newest = published_posts[0]['published']
+        for page in meta_pages:
+            if page['template'] in POST_LIST_TEMPLATES and (page['modified'] is None or page['modified'] < newest):
+                page['modified'] = newest
+                page['modified_formatted'] = format_date(newest)
+
     pages = posts + meta_pages + make_tag_pages(published_posts)
     if dev:
         pages += drafts + [make_drafts_page(drafts)]
@@ -300,7 +319,8 @@ def render_notes(md, j2env, out_dir, log, dev):
             output_path = output_path / 'index.html'
         output_path.parent.mkdir(parents=True, exist_ok=True)
         template = j2env.get_template(f'{page["template"]}.html')
-        output_path.write_text(template.render(page, page=page, posts=posts, drafts=drafts), encoding='utf-8')
+        html = template.render(page, page=page, posts=posts, drafts=drafts)
+        output_path.write_text(hide_icons(html), encoding='utf-8')
 
     return pages, posts, drafts
 

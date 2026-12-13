@@ -1,6 +1,6 @@
 title: Contact
-description: How to contact me and list of social media platforms I actively use.
-modified: 2026-12-08
+description: How to reach me by email, plus the social media and blogging platforms where I'm active.
+modified: 2026-12-12
 ---
 
 # <i class="fa-duotone fa-light fa-envelope me-1"></i>Contact

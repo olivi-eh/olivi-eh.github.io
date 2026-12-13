@@ -71,7 +71,7 @@ template: blog
 | `description` | Used for meta tags and feeds. Defaults to the site description. The build warns if it's missing (except on the home page) or over 160 characters. |
 | `tags` | Repeat the key once per tag. Use lowercase slugs, since each one becomes a `/tags/<tag>/` URL. |
 | `published` | `YYYY-MM-DD`. Posts without it are left out of the blog list and feeds. |
-| `modified` | `YYYY-MM-DD`. Shown in the footer and used in the sitemap. |
+| `modified` | `YYYY-MM-DD`. Shown in the footer and used in the sitemap. The home page and blog index use the newest post's date instead when it's later, since they list posts. |
 | `template` | `default` (the default), `blog`, `blog-index`, or `index`. (`tag` is used only for generated tag pages.) |
 | `related` | Optional, repeatable. The slug (file name without `.md`) of a published post to list under "Related posts". |
 
@@ -92,12 +92,13 @@ On top of standard Markdown (with tables, fenced code, attribute lists, and admo
 
 - **Footnotes:** reference with `[^1]` or `[^*]`, and define at the start of a line with `[^1]: text`. Definitions render in place as small text rather than at the end of the page.
 - **Headings:** each page has exactly one `<h1>`. Standalone pages start with a `#` heading and use `##` for sections. Posts get their `<h1>` from the title, so their sections start at `##`; the build warns about a `#` in a post. On the home page, the site name in the header is the `<h1>`, so `index.md` uses only `##`.
-- **Shortcodes:** `{caption: text}` for an image caption and `{small: text}` for small text.
+- **Shortcodes:** `{caption: text}` for an image caption and `{small: text}` for small text. An image followed by a caption on the next line renders as a `<figure>` with a `<figcaption>`, so give the image alt text that describes what it shows rather than repeating the caption.
 - **Cards:** `{cards: <section>}` on a line of its own renders that section of `data/resume.toml` as cards. Add `limit=N` to show only the first N entries, and `more=/url/` to add a "See all" link, as in `{cards: employment limit=2 more=/employment/}`.
-- **External links:** links to other sites and to PDFs open in a new tab automatically, with `rel="noopener"`. Links to the profiles in `social_profiles` (`builder/config.py`) also get `rel="me"`.
+- **External links:** links to other sites and to PDFs open in a new tab automatically, with `rel="noopener"`, and screen readers announce that they open a new tab. Links to the profiles in `social_profiles` (`builder/config.py`) also get `rel="me"`.
 - **Internal links:** a trailing slash is added to links to pages (`/about` becomes `/about/`), which saves a redirect.
 - **Tables:** wrapped in a container that scrolls sideways on narrow screens.
 - **Images:** local images get `loading="lazy"` and their width and height added automatically.
+- **Icons:** Font Awesome `<i>` icons are decorative, so every page gets `aria-hidden="true"` added to them at build time.
 
 ### Resume, employment, and projects
 

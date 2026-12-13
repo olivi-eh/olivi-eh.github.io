@@ -1,9 +1,9 @@
 title: My stance on AI: Where I feel it belongs (or doesn't)
-description: All content I publish is created by me personally. This page is a thorough understanding of how I feel about AI and where I think it does or doesn't belong.
+description: All content I publish is created by me personally. This is where I stand on AI, and where I think it does or doesn't belong.
 tags: meta
 tags: ai
 published: 2025-01-12
-modified: 2025-01-12
+modified: 2026-12-12
 template: blog
 ---
 

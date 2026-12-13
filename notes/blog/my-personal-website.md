@@ -3,7 +3,7 @@ description: A detailed look into the creation of my personal website, from rend
 tags: meta
 tags: webdev
 published: 2024-12-24
-modified: 2024-12-24
+modified: 2026-12-12
 template: blog
 related: hello-world
 ---
@@ -53,20 +53,20 @@ For those unfamiliar with the Jinja syntax, here is the entire source code of my
 {% include "_suffix.html" %}
 ```
 
-I also created functions to generate a sitemap, an RSS feed, and an Atom feed. All in all, my generator script is just about 150 lines long (at the time of writing), which you can [view here](https://github.com/olivi-eh/olivi-eh.github.io/blob/main/build.py).
+I also created functions to generate a sitemap, an RSS feed, and an Atom feed. All in all, my generator script is just about 150 lines long (at the time of writing), which you can [view on GitHub](https://github.com/olivi-eh/olivi-eh.github.io/blob/main/build.py).
 
 So now I have a handful of generated HTML files, but without any styling it doesn't look so sharp. Let's fix that!
 
-![Screenshot of the now/ page before styling](/static/images/my-personal-website/website-before-style.webp)
+![Unstyled page in the browser default serif font: a heading, bulleted navigation links, empty list bullets where icons belong, and the Now text](/static/images/my-personal-website/website-before-style.webp)
 {caption: The now/ page without any styling.}
 
 ## Let there be colour!
 
 As mentioned earlier, I typically use [Bootstrap](https://getbootstrap.com/) to help structure my websites and then style on top of it (a little fun fact is that [XIV ToDo](https://xivtodo.com/), which I created, also uses Bootstrap!) One of the problems with a CSS framework is that it can be difficult to get away from the "default" look it gives you out of the box. This time, I wanted to try creating something entirely different from scratch.
 
-The way I approached it was to start with the bigger objects, and make my way down from there. I started with the main containers (the header, navigation bar, the content box, the footer) and sized them properly. At that point I also decided on some initial colors and fonts. From there, I moved on to smaller and smaller details. Any helpers that I needed (like `text-muted` or `me-1`) I would just create on the fly as I needed them (instead of mass-producing them beforehand).
+The way I approached it was to start with the bigger objects, and make my way down from there. I started with the main containers (the header, navigation bar, the content box, the footer) and sized them properly. At that point I also decided on some initial colours and fonts. From there, I moved on to smaller and smaller details. Any helpers that I needed (like `text-muted` or `me-1`) I would just create on the fly as I needed them (instead of mass-producing them beforehand).
 
-To future-proof the colors and keep things tidy, I maintained variables that I reused throughout the style sheet instead of hardcoding values. This also means that if I add an eventual dark mode, I only need to override a handful of variables.
+To future-proof the colours and keep things tidy, I maintained variables that I reused throughout the style sheet instead of hardcoding values. This also means that if I add an eventual dark mode, I only need to override a handful of variables.
 
 ```css
 :root {
@@ -98,7 +98,7 @@ In terms of responsiveness, I heavily leveraged media queries. In general, this 
 For the icons, I leveraged my trusty [Font Awesome](https://fontawesome.com/) Pro lifetime licence (one of my favourite Kickstarter purchases). For those on a budget, they do have a free tier with over 2,000 icons available. I am absolutely not sponsored; I just really like their offerings.
 <i class="fa-duotone fa-light fa-face-smile-hearts" style="--fa-primary-color: var(--ctp-red); --fa-secondary-color: var(--ctp-yellow);"></i>
 
-![Screenshot of the now/ page after styling](/static/images/my-personal-website/website-after-style.webp)
+![The same page styled, with my photo and name above a rounded navigation bar with icons, and the Now text in a monospace font inside a card](/static/images/my-personal-website/website-after-style.webp)
 {caption: The now/ page with styling.}
 
 I have to say that even as I write this blog post, I'm still tweaking the styling ever so slightly. So it's always a work in progress, and that's okay!

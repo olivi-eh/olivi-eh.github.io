@@ -3,7 +3,7 @@ description: A short introduction to monospace fonts and the kind of use cases t
 tags: technology
 tags: typography
 published: 2025-01-25
-modified: 2026-12-08
+modified: 2026-12-12
 template: blog
 ---
 
@@ -24,13 +24,13 @@ All[^*] computer programmers use monospace fonts to write their code, where a mi
 
 | Proportional | Monospace |
 | :- | :- |
-| <span style="font-family: serif">0 / O / o<br>1 / l / I<br>cl / d<br>rn / m</span> | 0 / O / o<br>1 / l / I<br>cl / d<br>rn / m |
+| <span class="font-serif">0 / O / o<br>1 / l / I<br>cl / d<br>rn / m</span> | 0 / O / o<br>1 / l / I<br>cl / d<br>rn / m |
 
 Additionally, monospace fonts make code appear less squished and more structured making it easier to parse.
 
 | Proportional | Monospace |
 | :- | :- |
-| <span style="font-family: serif">if &lowbar;&lowbar;name&lowbar;&lowbar; == &apos;&lowbar;&lowbar;main&lowbar;&lowbar;&apos;:<br>&nbsp;&nbsp;&nbsp;&nbsp;pages_meta = process_notes()<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_sitemap(pages_meta)<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_rss(pages_meta)<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_atom(pages_meta)</span> | if &lowbar;&lowbar;name&lowbar;&lowbar; == &apos;&lowbar;&lowbar;main&lowbar;&lowbar;&apos;:<br>&nbsp;&nbsp;&nbsp;&nbsp;pages_meta = process_notes()<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_sitemap(pages_meta)<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_rss(pages_meta)<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_atom(pages_meta) |
+| <span class="font-serif">if &lowbar;&lowbar;name&lowbar;&lowbar; == &apos;&lowbar;&lowbar;main&lowbar;&lowbar;&apos;:<br>&nbsp;&nbsp;&nbsp;&nbsp;pages_meta = process_notes()<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_sitemap(pages_meta)<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_rss(pages_meta)<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_atom(pages_meta)</span> | if &lowbar;&lowbar;name&lowbar;&lowbar; == &apos;&lowbar;&lowbar;main&lowbar;&lowbar;&apos;:<br>&nbsp;&nbsp;&nbsp;&nbsp;pages_meta = process_notes()<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_sitemap(pages_meta)<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_rss(pages_meta)<br>&nbsp;&nbsp;&nbsp;&nbsp;generate_atom(pages_meta) |
 
 [^*]: Do you write code and use a proportional font? Please reach out to me, I would love to hear about it!
 
@@ -40,7 +40,7 @@ Interestingly enough, monospace fonts also have use in the creation of arts. Tak
 
 | Proportional | Monospace |
 | :- | :- |
-| <span style="font-family: serif">e&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>B&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>G&vert;&dash;&dash;&dash;&dash;&dash;3&dash;&dash;&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;3&dash;&dash;&dash;6&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>D&vert;&dash;5&dash;&dash;&dash;3&dash;&dash;&dash;5&dash;&dash;&dash;&dash;5&dash;&vert;&dash;&dash;&dash;3&dash;&dash;&dash;6&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>A&vert;&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;5&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>E&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;</span> | e&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>B&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>G&vert;&dash;&dash;&dash;&dash;&dash;3&dash;&dash;&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;3&dash;&dash;&dash;6&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>D&vert;&dash;5&dash;&dash;&dash;3&dash;&dash;&dash;5&dash;&dash;&dash;&dash;5&dash;&vert;&dash;&dash;&dash;3&dash;&dash;&dash;6&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>A&vert;&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;5&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>E&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert; |
+| <span class="font-serif" role="img" aria-label="Guitar tablature for the opening riff of Smoke on the Water, in a proportional font">e&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>B&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>G&vert;&dash;&dash;&dash;&dash;&dash;3&dash;&dash;&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;3&dash;&dash;&dash;6&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>D&vert;&dash;5&dash;&dash;&dash;3&dash;&dash;&dash;5&dash;&dash;&dash;&dash;5&dash;&vert;&dash;&dash;&dash;3&dash;&dash;&dash;6&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>A&vert;&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;5&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>E&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;</span> | <span role="img" aria-label="Guitar tablature for the opening riff of Smoke on the Water, in a monospace font">e&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>B&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>G&vert;&dash;&dash;&dash;&dash;&dash;3&dash;&dash;&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;3&dash;&dash;&dash;6&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>D&vert;&dash;5&dash;&dash;&dash;3&dash;&dash;&dash;5&dash;&dash;&dash;&dash;5&dash;&vert;&dash;&dash;&dash;3&dash;&dash;&dash;6&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>A&vert;&dash;5&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;5&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;<br>E&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&dash;&vert;</span> |
 
 Monospace can also be used for a graphic design technique called ASCII art (named so for its constrained usage of the [95 printable characters](https://en.wikipedia.org/wiki/ASCII#Character_set) contained in the American Standard Code for Information Interchange). Monospace fonts allow the art to have a deterministic and grid-like look of characters. Below is one of many examples you can find on the [ASCII Art Archive](https://www.asciiart.eu/).
 
@@ -62,13 +62,13 @@ In fields of science and mathematics (including adjacent fields like economics a
 
 | Proportional | Monospace |
 | :- | :- |
-| <span style="font-family: serif">&nbsp;&nbsp;36,000<br>+111,107<br>--------<br>&nbsp;147,107</span> | &nbsp;&nbsp;36,000<br>+111,107<br>--------<br>&nbsp;147,107 |
+| <span class="font-serif">&nbsp;&nbsp;36,000<br>+111,107<br>--------<br>&nbsp;147,107</span> | &nbsp;&nbsp;36,000<br>+111,107<br>--------<br>&nbsp;147,107 |
 
 In biochemistry, monospace fonts are useful to quickly parse [nucleic acid sequences](https://en.wikipedia.org/wiki/Nucleic_acid_sequence), making pairs align together in a deterministic manner. Below is one such example (don't read too much into it, it doesn't map to anything).
 
 | Proportional | Monospace |
 | :- | :- |
-| <span style="font-family: serif">TCCTGATACCGTATTC<br>GAATAAGCCGAAGCTG<br>ATGCGTAGCTAGCTAG</span> | TCCTGATACCGTATTC<br>GAATAAGCCGAAGCTG<br>ATGCGTAGCTAGCTAG |
+| <span class="font-serif">TCCTGATACCGTATTC<br>GAATAAGCCGAAGCTG<br>ATGCGTAGCTAGCTAG</span> | TCCTGATACCGTATTC<br>GAATAAGCCGAAGCTG<br>ATGCGTAGCTAGCTAG |
 
 [^*] **Edit**: I've been told by a reader that a number of proportional fonts such as Calibri and Verdana do use constant-width digits to prevent misalignments. Thanks, Klaus!
 

@@ -3,7 +3,7 @@ description: Retrospective on a year full of adventures and discoveries.
 tags: personal
 tags: retrospective
 published: 2025-10-19
-modified: 2025-10-19
+modified: 2026-12-12
 template: blog
 ---
 
@@ -17,22 +17,22 @@ It was October 19, 2024. I woke up on the day of my 30th birthday from the comfo
 
 Japan is a place I had wanted to visit since middle school. In high school a few friends and I made a pact that we'd all visit together post-graduation. Like you'd expect from a high school pact, that never panned out. Then, we tried planning again with a smaller group of people and officially set the date: October 2020 will be it! But it wasn't, for what would quickly become very obvious reason[^*].
 
-Third time's the charm, right? What initially sparked as an idea for a 2012 trip, which then became a 2020 trip, finally materialised itself at the tail end of 2024! I want to talk in much more detail about my trip to Japan so I won't spend too much time here, but I had a wonderful three weeks there. Half of it solo, half of it with friends, and all of it still in my heart a year later.
+Third time's the charm, right? What initially sparked as an idea for a 2012 trip, which then became a 2020 trip, finally materialized itself at the tail end of 2024! I want to talk in much more detail about my trip to Japan so I won't spend too much time here, but I had a wonderful three weeks there. Half of it solo, half of it with friends, and all of it still in my heart a year later.
 
 For the curious, I spent the day of my 30th birthday hiking up Mount Moiwa (藻岩山) just outside of Sapporo (札幌市) with my two high school best friends, both of whom also happened to be 30 at the time (we have a very short overlapping timeframe of about 6 weeks where the three of us are the same age). I even got a birthday cake topped with the iconic Japanese white strawberries.
 
 [^*]: If you're somehow unsure what this is referencing, try looking up SARS-CoV-2.
 
-![We tried (and sort of succeeded) in spelling out "30!"](/static/images/thirtieth/japan_30yo.webp)
+![Three friends posing at night inside a large heart-shaped frame of string lights in Sapporo, arms raised to form the shapes of a 3 and a 0](/static/images/thirtieth/japan_30yo.webp)
 {caption: We tried (and sort of succeeded) in spelling out "30!"}
 
-![Views atop Mount Moiwa outside Sapporo](/static/images/thirtieth/japan_mtn.webp)
+![Layers of forested mountains in autumn colours under a blue sky with scattered clouds, seen from a summit](/static/images/thirtieth/japan_mtn.webp)
 {caption: Views atop Mount Moiwa outside Sapporo, which I hiked on my birthday.}
 
-![The Tokyo entertainment district Kabukichō at night](/static/images/thirtieth/japan_kabukicho.webp)
+![Narrow street at night lined with glowing neon signs, red lanterns, and restaurant menus, with blurred crowds walking through](/static/images/thirtieth/japan_kabukicho.webp)
 {caption: The Tokyo entertainment district Kabukichō at night.}
 
-![New and old friends at the Nintendo Museum in Kyoto](/static/images/thirtieth/japan_nintendo.webp)
+![Six friends posing behind a row of five Toad statues with red, yellow, green, blue, and pink mushroom caps](/static/images/thirtieth/japan_nintendo.webp)
 {caption: New and old friends at the Nintendo Museum in Kyoto.}
 
 ## Hermes watches over me
@@ -57,16 +57,16 @@ Finally, over the following handful of months I'd go on to do four different tri
 
 We'll see what this new year brings in terms of travels, but so far it's looking like it might be just as packed!
 
-![An izakaya just outside of Tokyo](/static/images/thirtieth/japan.webp)
+![Wooden restaurant front at night covered in rows of white paper lanterns and vertical signs in Japanese](/static/images/thirtieth/japan.webp)
 {caption: An izakaya just outside of Tokyo.}
 
-![The streets of Old Montreal at night](/static/images/thirtieth/mtl.webp)
+![Cobblestone street at dusk with blurred crowds, café patios under red and blue umbrellas, and flags hanging from old stone buildings](/static/images/thirtieth/mtl.webp)
 {caption: The streets of Old Montreal at night.}
 
-![The New York City skyline never cease to amaze me](/static/images/thirtieth/nyc.webp)
-{caption: The New York City skyline never cease to amaze me.}
+![Lower Manhattan skyline under a blue sky with large clouds, with One World Trade Center rising above the other towers](/static/images/thirtieth/nyc.webp)
+{caption: The New York City skyline never ceases to amaze me.}
 
-![Area 15, that's the aliens thing right?](/static/images/thirtieth/vegas.webp)
+![Rusted metal sign in the style of the classic Las Vegas welcome sign, reading "Welcome to Fabulous Area15, Nevada", beside a colourful mural](/static/images/thirtieth/vegas.webp)
 {caption: Area 15, that's the aliens thing right?}
 
 ## Joy in nature's embrace
@@ -79,24 +79,24 @@ Though I mostly rock climb indoors (mostly for convenience and access reasons), 
 
 But that's not to say that I haven't also spent a great chunk of my year climbing indoors. Most weeks I climbed at least two days, and I'm at a point where 5.9s are easy warm-ups, I can climb most 5.10s thrown at me with enough perseverence, and I'm just slightly starting to climb 5.11s. And I am so proud of myself to see that amount of progress over the years!
 
-!["You may be wondering how I put myself in this situation"](/static/images/thirtieth/climbing1.webp)
+![Climber halfway up a tall granite cliff on a rope, seen from below, with evergreen branches overhanging and a clear blue sky](/static/images/thirtieth/climbing1.webp)
 {caption: "You may be wondering how I put myself in this situation."}
 
-![It's all fun and games until you look down](/static/images/thirtieth/climbing2.webp)
+![Looking down past my feet and harness from a rock ledge, with a coiled rope beside me and a rushing river in a gorge far below](/static/images/thirtieth/climbing2.webp)
 {caption: It's all fun and games until you look down.}
 
-![If you're the strongest climber in the room, you're in the wrong room](/static/images/thirtieth/dc_climbs.webp)
+![Selfie of three smiling friends in front of a bouldering wall covered in colourful holds, giving a peace sign and thumbs up](/static/images/thirtieth/dc_climbs.webp)
 {caption: If you're the strongest climber in the room, you're in the wrong room.}
 
-![Views atop Mount Hakodate at night](/static/images/thirtieth/japan_mtn2.webp)
+![City lights of Hakodate at night seen from above, filling a narrow strip of land between two dark bays](/static/images/thirtieth/japan_mtn2.webp)
 {caption: Views atop Mount Hakodate at night.}
 
-![Spent time in the mountains of Squamish](/static/images/thirtieth/squamish.webp)
+![Snow-capped mountain peaks above valleys thick with evergreen forest under a clear blue sky](/static/images/thirtieth/squamish.webp)
 {caption: Spent time in the mountains of Squamish.}
 
 ## Live music and other acts*
 
-This year was a great year for music. Between some of my favorite acts releasing new albums and seeing them play live, as well as the very recent news of my all-time favorite act (Rush) announcing one last tour after 10 years of retirement, it seemed like every month had something fun happening!
+This year was a great year for music. Between some of my favourite acts releasing new albums and seeing them play live, as well as the very recent news of my all-time favourite act (Rush) announcing one last tour after 10 years of retirement, it seemed like every month had something fun happening!
 
 At the end of October last year, I saw The Dear Hunter for the first time. I'd been wanting to see them for a long time but they had not been to Canada in many years (the last time they were in Toronto was in 2016). They've been in my list of top 5 bands for quite some time now (since early university) and I've gone through all of their records back to front so many times that I'm now almost religiously recommending them to everyone I meet (sorry-not-sorry). I got to meet the whole band and chat with them and they were such kind individuals (do meet your heroes!)
 
@@ -114,24 +114,24 @@ Towards the end of summer, I also managed to catch Back to the Future: The Music
 
 [^*]: There's 3 layers of puns in that title. Find them all?
 
-![This photo was entirely my idea, so I'm basically part of the band now!](/static/images/thirtieth/tdh.webp)
+![Group of eight posing in front of a grey backdrop, all with a hand on their chin and looking thoughtfully upwards](/static/images/thirtieth/tdh.webp)
 {caption: This photo was entirely my idea, so I'm basically part of the band now!}
 
-![Tommy being so serious is so out-of-place given how funny he is in person](/static/images/thirtieth/btbam1.webp)
+![Five people posing in front of a backdrop printed with "The Blue Nowhere" and the Between the Buried and Me logo, making rock hand signs](/static/images/thirtieth/btbam1.webp)
 {caption: Tommy being so serious is so out-of-place given how funny he is in person.}
 
-![Is it even a good music show if you're not at the gate?](/static/images/thirtieth/btbam2.webp)
+![Band playing on a stage lit in red and yellow, with guitars, keyboards, and drums, seen from the front row barrier](/static/images/thirtieth/btbam2.webp)
 {caption: Is it even a good music show if you're not at the gate?}
 
-![Now if only they'd produce the sequels as musicals as well](/static/images/thirtieth/bttf.webp)
+![Theatre stage with a glowing blue circuit-board curtain showing the "Back to the Future: The Musical" logo, above a seated audience](/static/images/thirtieth/bttf.webp)
 {caption: Now if only they'd produce the sequels as musicals as well.}
 
-![Finale spectacle of The Killers show](/static/images/thirtieth/killers.webp)
+![Arena concert finale with a cloud of confetti and streamers falling over the crowd, and the band under bright stage lights](/static/images/thirtieth/killers.webp)
 {caption: Finale spectacle of The Killers show.}
 
 ## On the road for work
 
-I'm realising as I'm writing these words that there's quite a bit of overlap between the sections of this blog post, but it's my birthday so I'm allowed, right? The past year brought quite a bit of change to what I do for work.
+I'm realizing as I'm writing these words that there's quite a bit of overlap between the sections of this blog post, but it's my birthday so I'm allowed, right? The past year brought quite a bit of change to what I do for work.
 
 Let's start from the start... What is my job? I'm part of the developer relations (DevRel) team at Google, for Google Cloud, and have been there for just about 5 years now. But what my role looks like evolved quite a bit during that time. Initially when I joined I did not do much advocacy work, focusing primarily on authoring code samples and API libraries. Shortly afterwards, I inherited a few sample applications that I'd become technical lead of.
 
@@ -147,13 +147,13 @@ Finally, I ended up either presenting at or assisting with 11 different workshop
 
 And although plans for 2026 are not quite done yet, I have the suspicion that travelling for work is going to continue being the norm for our team. Already, I have 4 more workshops in 4 cities to look forward to over the next few weeks (Austin, Sunnyvale, Seattle, and Vancouver). Overall, it's clear to say that I've been enjoying this slight role change!
 
-![A group photo full of software rockstars](/static/images/thirtieth/next.webp)
+![Selfie of six smiling friends wearing conference lanyards, making peace signs and waving](/static/images/thirtieth/next.webp)
 {caption: A group photo full of software rockstars.}
 
-![Our booth at KubeCon NA in Salt Lake City](/static/images/thirtieth/kubecon.webp)
+![Busy conference expo floor with the Google Cloud booth, its logo lit up on wooden pillars, and attendees chatting around high tables](/static/images/thirtieth/kubecon.webp)
 {caption: Our booth at KubeCon NA in Salt Lake City.}
 
-![Collecting Google Cloud wristbands like they're Infinity Stones](/static/images/thirtieth/bands.webp)
+![Wrist wearing four Google Cloud wristbands in blue, green, yellow, and red, held up in front of a full workshop room](/static/images/thirtieth/bands.webp)
 {caption: Collecting Google Cloud wristbands like they're Infinity Stones.}
 
 ## Growth loves discomfort
@@ -166,26 +166,26 @@ I've talked about the changes at work already, but that involved a lot of adapta
 
 Last year was also when I decided to [completely redesign my personal website](/hello-world/) and start blogging. That's what you're reading now! I had an initial goal of having one new blog post every month, and while I didn't quite meet that, I've still managed 8 over the past 11 months, which is close enough. I'm continuing this into next year as well.
 
-After my three weeks in Japan, I decided to pick up Japanese learning yet again. Grammar is still a work in progress (ugh), but I can recognise almost 400 kanji as well as hundreds of words. I'm planning on taking the Japanese-Language Proficiency Test (JLPT) later this year. Feeling a bit nervous about it!
+After my three weeks in Japan, I decided to pick up Japanese learning yet again. Grammar is still a work in progress (ugh), but I can recognize almost 400 kanji as well as hundreds of words. I'm planning on taking the Japanese-Language Proficiency Test (JLPT) later this year. Feeling a bit nervous about it!
 
 And lastly, the past year brought on a lot of opportunities for introspective, journaling, and deep thinking for many reasons (most of them deeply personal, so I will abstain from sharing here). Some of this involved very uncomfortable internal conversations about what I want to achieve in life, and what steps I need to undertake to get there. I'm currently brainstorming ideas on how best to eventually share all of this!
 
 And I'm of course looking forward to what learning and growth the next year brings me.
 
-![My new town, Toronto](/static/images/thirtieth/toronto.webp)
+![Toronto skyline and the CN Tower across the blue water of the lake, with sailboats, seen through tall wildflowers and shrubs](/static/images/thirtieth/toronto.webp)
 {caption: My new town, Toronto.}
 
-![My two furballs seem to be liking their new environment](/static/images/thirtieth/cats.webp)
+![Two tabby cats lying side by side on a grey couch in front of a floral cushion, one awake and one dozing](/static/images/thirtieth/cats.webp)
 {caption: My two furballs seem to be liking their new environment.}
 
-![Presenting a workshop on agentic development](/static/images/thirtieth/accelerate.webp)
+![Speaking with a microphone at the front of a bright room of attendees on laptops, with slides about Cloud Run and MCP servers on screens](/static/images/thirtieth/accelerate.webp)
 {caption: Presenting a workshop on agentic development.}
 
 ## Life's greatest treasure
 
 Friendship. The answer is friendship. And do I ever feel grateful for it!
 
-According to [my personal tracker](/obsidian/) I've hung out with 111 different people over the past year. Most of them were one-offs, but there's still a good 34 people with whom I hung out more than 5 times over these twelve months. In general I increased the amount of socialising I generally do, and I'm incredibly happy with the results. Friends feel closer, and I'm even more appreciative of how lovingly unique individuals are.
+According to [my personal tracker](/obsidian/) I've hung out with 111 different people over the past year. Most of them were one-offs, but there's still a good 34 people with whom I hung out more than 5 times over these twelve months. In general I increased the amount of socializing I generally do, and I'm incredibly happy with the results. Friends feel closer, and I'm even more appreciative of how lovingly unique individuals are.
 
 Over the past year, I've also met (or gotten much closer to, in one instance) three[^*] lovely, intelligent, and inquisitive people and I feel so lucky to get to call them close friends! Thank you for being a part of this journey. I appreciate you all so much.
 
@@ -195,28 +195,28 @@ This is a short section, but I mostly really wanted to include photos of many of
 
 [^*]: If this is about you, you should know who you are. But if in doubt, the initials are with JL, MP, and NK!
 
-![Soft-launch of my apartment with an Acadian Day gathering](/static/images/thirtieth/acadian_day.webp)
+![Selfie of five friends around a coffee table with bowls of soup, sunflowers, and a small Acadian flag, in an apartment with tall windows](/static/images/thirtieth/acadian_day.webp)
 {caption: Soft-launch of my apartment with an Acadian Day gathering.}
 
-![What a lovely crew of people!](/static/images/thirtieth/leannes_farewell.webp)
+![Night-time selfie of six smiling friends gathered on a patio, with brick storefronts behind them](/static/images/thirtieth/leannes_farewell.webp)
 {caption: What a lovely crew of people!}
 
-![Friends wear matching bracelets?](/static/images/thirtieth/fanexpo.webp)
+![Overhead view of a circle of hands meeting in the middle, each wrist wearing a beaded friendship bracelet with letters](/static/images/thirtieth/fanexpo.webp)
 {caption: Friends wear matching bracelets?}
 
-![Reunion of my university's CS department](/static/images/thirtieth/mta.webp)
+![Seven friends sitting on a couch in a cozy living room, several wearing maroon Mount Allison University sweaters](/static/images/thirtieth/mta.webp)
 {caption: Reunion of my university's CS department.}
 
-![Had a great time wandering inside Omega Mart](/static/images/thirtieth/omega.webp)
+![Selfie of two smiling friends in a neon-lit space with glowing trees and a large "Mega" sign behind them](/static/images/thirtieth/omega.webp)
 {caption: Had a great time wandering inside Omega Mart.}
 
 ## Goodbye 30, hello 31!
 
 Twelve months later, today is my birthday once again. Not in Japan this time[^*], but instead from my new home in Toronto. I continue to be grateful for what life has to offer me, and looking forward to another twelve months full of new adventures and lovely people.
 
-As always, if you want to chat about anything I've mentioned or want to catch up, don't hesitate to [let me know](/contact)!
+As always, if you want to chat about anything I've mentioned or want to catch up, don't hesitate to [get in touch](/contact)!
 
 [^*]: But my 32nd birthday sounds like a great opportunity to have a re-run of that experience, don't you think? :)
 
-![Birthday hike to close the year](/static/images/thirtieth/bday_hike.webp)
+![Selfie of five friends on a lookout above a valley of trees in autumn colours under a cloudy sky](/static/images/thirtieth/bday_hike.webp)
 {caption: Pre-birthday hike near Milton to close the year.}

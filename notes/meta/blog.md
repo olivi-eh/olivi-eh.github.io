@@ -1,6 +1,6 @@
 title: Blog
-description: Complete archive of blog posts I've written.
-modified: 2024-12-21
+description: Every blog post I've written, on technology, travel, communication, personal retrospectives, and the occasional poem.
+modified: 2026-12-12
 template: blog-index
 ---
 
@@ -8,7 +8,7 @@ template: blog-index
 
 Here you'll find a complete list of my writings, in reverse chronological order.
 I do not claim to represent any corporation or organization. Views are all my own.
-See something incorrect, or that you'd like to talk about? [Let me know](/contact/)!
+See something incorrect, or that you'd like to talk about? [Get in touch](/contact/)!
 
 ## Writings
 

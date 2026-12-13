@@ -1,23 +1,23 @@
 {% from "_macros.html" import post_info -%}
-{% macro post_cards(items, see_all) %}
+{#- level is the heading level of each post title, one below the heading the list sits under -#}
+{% macro post_cards(items, see_all, level) %}
   <div class="resume-cards-group">
   {% for post in items %}
-    <a href="{{ post.url_absolute }}">
-        <div class="resume-card">
-          <div class="resume-card-header">
-            <div>
-              <b style="font-size: 1.2em">{{ post.title_raw }}</b><br />
+    <div class="resume-card">
+      <div class="resume-card-header">
+        <div>
+          {# The link covers the whole card, so the card is clickable but only the title is the link's name #}
+          <h{{ level }} class="blog-card-title"><a href="{{ post.url_absolute }}" class="stretched-link">{{ post.title_raw }}</a></h{{ level }}>
 
-              {{ post_info(post) }}
-            </div>
-          </div>
+          {{ post_info(post) }}
         </div>
-      </a>
+      </div>
+    </div>
     {% endfor %}
     {% if see_all %}
     <div class="resume-card">
       <div class="resume-card-header">
-        <b><i class="fa-regular fa-angle-right me-1"></i><a href="/blog/">See all posts</a></b>
+        <b><i class="fa-regular fa-angle-right me-1"></i><a href="/blog/" class="stretched-link">See all posts</a></b>
       </div>
     </div>
     {% endif %}
@@ -28,9 +28,9 @@
   {% if group_by_year %}
   {% for year, items in published|groupby(attribute="published.year")|reverse %}
   <h3>{{ year }}</h3>
-  {{ post_cards(items, false) }}
+  {{ post_cards(items, false, 4) }}
   {% endfor %}
   {% else %}
-  {{ post_cards(published, not hide_see_all) }}
+  {{ post_cards(published, not hide_see_all, heading_level) }}
   {% endif %}
 </div>

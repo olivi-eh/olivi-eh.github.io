@@ -3,7 +3,7 @@ description: Quick intro on the note-taking app Obsidian, how I use it, and my t
 tags: productivity
 tags: obsidian
 published: 2025-02-09
-modified: 2025-02-09
+modified: 2026-12-12
 template: blog
 ---
 
@@ -24,9 +24,9 @@ Here's what Obsidian provides that sold it to me:
 - **Graphs and canvases** allowing me to easily visualize notes and their connections.
 - **Mobile friendly** with support for all of the same features that the desktop version offers.
 - **Native sync** providing [end-to-end encrypted sync and version control](https://obsidian.md/sync) for a modest monthly fee.
-- **Extensible** with a broad catalog of [community-created plugins](https://obsidian.md/plugins) and themes.
+- **Extensible** with a broad catalogue of [community-created plugins](https://obsidian.md/plugins) and themes.
 
-![Screenshot of my Obsidian vault opened on the graph view](/static/images/obsidian/obsidian.webp)
+![Dark Obsidian window with a folder list on the left and a graph of thousands of dots, clustered and coloured by tag, linked by thin lines](/static/images/obsidian/obsidian.webp)
 {caption: Screenshot of my Obsidian vault opened on the graph view.}
 
 ## Why store information?
@@ -51,7 +51,7 @@ So with that said, what are the kinds of notes that I have in Obsidian? Glad you
 - **Trips & events** ("Pre-travel checklist", "List of flights taken", ...)
 - **Media consumed & backlog** ("Books I've read", "Christmas films I want to watch", ...)
 
-![Screenshot of a note I created to act as an overview of my personal notes](/static/images/obsidian/olivier.webp)
+![Note titled with my name, listing links under the headings Life & logistics, Family & genealogy, Events & trips, and Media](/static/images/obsidian/olivier.webp)
 {caption: A note I created to act as an overview of notes about me.}
 
 ## Templates to reduce repetition
@@ -60,17 +60,17 @@ The first community-built plugin that I ended up trying out was [QuickAdd](https
 
 In my Obsidian vault I've set-up many of these templates which both saves me a lot of time, and ensures consistency between notes of the same category / type. When I open the command palette and search for "QuickAdd", they all show up:
 
-![Screenshot of the command palette showing QuickAdd](/static/images/obsidian/quickadd.webp)
+![Command palette filtered to "quickadd", listing commands to add a new book, film, game, trip, city, anime, event, place, series, country, concert, and thought](/static/images/obsidian/quickadd.webp)
 {caption: A few of the QuickAdd commands I have set-up.}
 
 Let's say I'm going on a trip soon. I select the **Add new trip** command, enter a name ("Trip to the Land of OOO") and a note is automatically created, stored at the expected location, with the relevant template (both the YAML metadata and the Markdown note itself) ready for me to fill out!
 
-![Screenshot of a generated trip built from its template](/static/images/obsidian/new-trip.webp)
+![New note titled "Trip to the Land of OOO" with empty date and place properties, and checklists for before and after the trip](/static/images/obsidian/new-trip.webp)
 {caption: Looking forward to my upcoming trip to OOO!}
 
 Since templates mean I get to create a lot of notes really easily, I wanted to prevent an potential issue where my directories would be full of notes of all kinds mixed together. To solve this, I have the templating plugin set-up to place the notes in a relevant `_items/` directory within the root-level category directory. This allows me to easily find the non-templated notes (in this case, something like "Packing list").
 
-![Screenshot of the directory structure of my vault, showing the Trips notes](/static/images/obsidian/trips-dirs.webp)
+![Sidebar with the Trips folder expanded, showing an "_items" subfolder circled in red above the Flights taken, Packing list, Pre-travel checklist, and Trips notes](/static/images/obsidian/trips-dirs.webp)
 {caption: The directory structure of my vault, showing the Trips notes.}
 
 ## Scripting to leverage external metadata
@@ -83,7 +83,7 @@ I currently do this for three types of notes:
 - Generating _concert notes_ from a [setlist.fm](https://www.setlist.fm/) URL which then auto-fills metadata like venue, tour name, and setlist.
 - Injecting metadata into _media notes_ using public APIs like [IGDB](https://www.igdb.com/api) to auto-fill metadata like release date, synopsis, rating, and more.
 
-![Screenshot of the Back to the Future note after injecting IMDb metadata](/static/images/obsidian/back-to-the-future.webp)
+![Note properties filled in from IMDb, including year 1985, an IMDb rating of 8.5, genres, runtime, director, writers, actors, and a plot summary](/static/images/obsidian/back-to-the-future.webp)
 {caption: The Back to the Future note after injecting IMDb metadata.}
 
 ## Querying notes to render tables
@@ -107,7 +107,7 @@ where
 sort apirating desc
 ```
 
-![Screenshot of the "Films by IMDb ratings" table](/static/images/obsidian/films-table.webp)
+![Table titled "Films by IMDb rating" listing 874 films with release year and rating, led by The Shawshank Redemption at 9.3 and The Godfather at 9.2](/static/images/obsidian/films-table.webp)
 {caption: The rendered table for films[^*] sorted by IMDb user ratings.}
 
 [^*]: Yes I know, I need to get to Coppola's The Godfather trilogy sometime.
@@ -122,10 +122,10 @@ Since I was planning to do journaling every day, I wanted to make the process as
 - The built-in [Daily notes plugin](https://help.obsidian.md/Plugins/Daily+notes) to manage and format daily notes (`YYYY/MM-MMMM/YYYY-MM-DD-dddd`)
 - The [Calendar plugin](https://obsidian.md/plugins?id=calendar) to add a calendar in the sidebar that links to the relevant daily notes.
 
-![Screenshot of the Calendar plugin](/static/images/obsidian/calendar.webp)
+![Monthly calendar for February 2025 with dots under the days that have a daily note, and the 9th highlighted](/static/images/obsidian/calendar.webp)
 {caption: Screenshot of the Calendar plugin.}
 
-![Screenshot of the template I use for daily journaling](/static/images/obsidian/daily-template.webp)
+![Template with the sections Daily logs, Thoughts, Health logs, Interesting links, and Check-in, which asks what I am grateful for and what went well or not](/static/images/obsidian/daily-template.webp)
 {caption: The template I use for daily journaling.}
 
 ## Takeaways

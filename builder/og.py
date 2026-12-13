@@ -155,7 +155,12 @@ def share_image_path(page):
 
 
 def share_image_alt(page):
-    return page['title_raw'] if has_own_image(page) else f'{author}: {DefaultCard.byline}'
+    if not has_own_image(page):
+        return f'{author}: {DefaultCard.byline}'
+    # Post cards show the title and description, so the alt text gives both
+    title = page['title_raw']
+    separator = ' ' if title.endswith(('.', '!', '?')) else '. '
+    return f'{title}{separator}{page["description"]}'
 
 
 def share_card(page):

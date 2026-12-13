@@ -53,7 +53,8 @@
   --color-yellow: var(--ctp-yellow);
 
   --font-monospace: "Google Sans Code", monospace, sans-serif;
-  --font-size: 16px;
+  /* rem, so text scales with the reader's default font size */
+  --font-size: 1rem;
   /* About 80 characters of body text; in rem so headings line up with paragraphs */
   --prose-width: 48rem;
   --line-height: 1.6;
@@ -155,7 +156,7 @@ main.post #main-content>.table-wrapper {
 }
 
 /* Inside the text column, images line up with the text edges */
-main.post p>img {
+main.post :is(p, figure)>img {
   max-width: 100%;
 }
 
@@ -172,7 +173,21 @@ main.post #main-footer {
 }
 
 #main-header>.post-back {
-  margin-bottom: 0;
+  margin-top: 1em;
+}
+
+.post-back>ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.post-back li+li::before {
+  content: "/";
+  margin: 0 0.5em;
+  color: var(--text-muted-color);
 }
 
 #main-footer>.post-nav-older,
@@ -262,7 +277,6 @@ header>nav>ul>li>a {
 }
 
 header>nav>ul>li.active>a {
-  color: var(--link-text);
   font-variation-settings: "slnt" 0, "wdth" 100, "wght" 700;
 }
 
@@ -290,23 +304,29 @@ footer {
 
 /* Tags */
 
-p>img {
+figure {
+  margin: 40px 0;
+}
+
+p>img,
+figure>img {
   display: block;
   max-width: 90%;
   height: auto;
   margin-left: auto;
   margin-right: auto;
-  margin-top: 40px;
-  margin-bottom: 40px;
   border: 1px solid var(--borders-color);
   border-radius: 10px;
 }
 
-p>.img-caption {
-  display: block;
-  text-align: center;
-  margin-top: -40px;
+p>img {
+  margin-top: 40px;
   margin-bottom: 40px;
+}
+
+figure>figcaption {
+  text-align: center;
+  margin-top: 10px;
   font-size: 0.8em;
 }
 
@@ -391,7 +411,9 @@ a:focus-visible {
 }
 
 main a[target="_blank"]:after {
+  /* The second declaration gives screen readers text instead of the icon glyph; browsers without support keep the first */
   content: "\f08e";
+  content: "\f08e" / " (opens in new tab)";
   font-family: 'Font Awesome 7 Pro';
   font-size: 0.6em;
   margin-left: 5px;
@@ -448,6 +470,20 @@ table>tbody>tr>td {
 }
 
 /* Helpers */
+
+/* Read by screen readers, but not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.font-serif {
+  font-family: serif;
+}
 
 .no-radius {
   border-radius: 0;
@@ -556,51 +592,75 @@ table>tbody>tr>td {
   margin-top: 10px;
 }
 
-.resume-cards-group>.resume-card:first-child,
-.resume-cards-group>a:first-child>.resume-card {
+.resume-cards-group>.resume-card:first-child {
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 }
 
-.resume-cards-group>.resume-card:first-child>.resume-card-header,
-.resume-cards-group>a:first-child>.resume-card>.resume-card-header {
+.resume-cards-group>.resume-card:first-child>.resume-card-header {
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 }
 
-.resume-cards-group>.resume-card:last-child,
-.resume-cards-group>a:last-child>.resume-card {
+.resume-cards-group>.resume-card:last-child {
   border-bottom-left-radius: 10px;
   border-bottom-right-radius: 10px;
 }
 
-.resume-cards-group>.resume-card:last-child>.resume-card-header:only-child,
-.resume-cards-group>a:last-child>.resume-card>.resume-card-header:only-child {
+.resume-cards-group>.resume-card:last-child>.resume-card-header:only-child {
   border-bottom-left-radius: 10px;
   border-bottom-right-radius: 10px;
 }
 
-.resume-cards-group>.resume-card:not(:last-child),
-.resume-cards-group>a:not(:last-child)>.resume-card {
+.resume-cards-group>.resume-card:not(:last-child) {
   border-bottom: none;
 }
 
-a:is(:hover, :focus-visible)>.resume-card {
-  color: var(--text-color);
-
-  .resume-card-header {
-    background-color: var(--background-hover-color);
-  }
-
-  .resume-card-header>div>b {
-    color: var(--link-color);
-  }
-}
-
 .resume-card {
+  /* Anchors a stretched link, which covers the whole card */
+  position: relative;
   border: 1px solid var(--borders-color);
   padding-bottom: 1px;
   color: var(--text-color);
+}
+
+/* A card's one link covers the card, so the whole card is clickable while the link's name stays short */
+.stretched-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.resume-card:has(.stretched-link:is(:hover, :focus-visible))>.resume-card-header {
+  background-color: var(--background-hover-color);
+}
+
+/* Bold large text, so the palette blue has enough contrast (3:1) here */
+.resume-card:has(.stretched-link:is(:hover, :focus-visible)) .blog-card-title>a {
+  color: var(--link-color);
+}
+
+/* The focus ring goes around the card rather than the title */
+.stretched-link:focus-visible {
+  outline: none;
+}
+
+.resume-card:has(.stretched-link:focus-visible) {
+  outline: 2px solid var(--link-color);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.blog-card-title {
+  font-size: 1.2em;
+  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 700;
+  margin: 0;
+  line-height: var(--line-height);
+}
+
+.blog-card-title>a {
+  border-bottom: none;
+  padding: 0;
 }
 
 .resume-card-header {
@@ -612,9 +672,6 @@ a:is(:hover, :focus-visible)>.resume-card {
   transition: background-color 0.2s ease;
 }
 
-.resume-card-header>div>b {
-  transition: color 0.2s ease;
-}
 
 .resume-card-content {
   border-top: 1px solid var(--borders-color);
@@ -785,7 +842,6 @@ a:is(:hover, :focus-visible)>.resume-card {
   body {
     background-image: none;
     padding: 0 0;
-    font-size: 16px;
   }
 
   /* Edge to edge on phones, so side borders only add clutter */

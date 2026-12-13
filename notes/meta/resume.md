@@ -1,6 +1,6 @@
 title: Resume
-description: Resume of Olivier Bourgeois, a Canadian developer advocate working on Kubernetes, secure AI agents, and open source.
-modified: 2025-01-13
+description: My resume as a Canadian developer advocate working on Kubernetes, secure AI agents, and open source.
+modified: 2026-12-12
 ---
 
 # <i class="fa-duotone fa-light fa-memo-circle-info me-1"></i>Resume

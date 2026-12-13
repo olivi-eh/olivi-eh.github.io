@@ -1,13 +1,13 @@
 title: Now
-description: Summarized snapshot of what I'm up to, updated regularly.
-modified: 2026-10-12
+description: What I'm up to right now: where I live and work, travel, side projects, and what I'm reading, playing, and watching.
+modified: 2026-12-12
 ---
 
 # <i class="fa-duotone fa-light fa-calendar-lines-pen me-1"></i>Now
 
 Most websites have an _About_ page where you can learn about the background of the person
 or business. They have a _Contact_ page where you can reach out. In contrast, a _Now_ page
-is an up-to-date summarized snapshot of where a person is focused on, at this very moment.
+is an up-to-date summarized snapshot of what a person is focused on, at this very moment.
 
 ## What have I been up to, lately?
 
@@ -23,7 +23,7 @@ Working full-time at **Google** in the **Developer Relations** team in Google Cl
 Already went on many travels this year, and still more to go! I have some "likely" travels for work between October and November (mostly for DevFest), and of course I'll be in **Salt Lake City (UT)** for KubeCon NA.
 
 <i class="fa-duotone fa-light fa-seedling color-green"></i>
-My most worked on project recently is re-optimizing my **Obsidian vault**, which has grown quite large (almost 3,000 notes).
+My most worked on project recently is re-optimizing my **Obsidian vault**, which has grown quite large (5,000+ notes).
 
 <i class="fa-duotone fa-light fa-person-hiking color-orange"></i>
 Still **rock climbing** when I get the chance, but not as much as I'd like to. Would like to put more of an effort to go.
@@ -53,4 +53,4 @@ Currently **watching**...
 
 ---
 
-This page was inspired by [Derek Siver's](https://sive.rs/now) and is listed on [NowNowNow](https://nownownow.com/).
+This page was inspired by [Derek Sivers'](https://sive.rs/now) and is listed on [NowNowNow](https://nownownow.com/).

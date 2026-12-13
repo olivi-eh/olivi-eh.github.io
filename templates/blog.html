@@ -2,14 +2,22 @@
 {% include "_prefix.html" %}
 <main id="main" class="post">
   <div id="main-header">
+    {# Matches the BreadcrumbList in the post's structured data #}
+    <nav class="post-back" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="/">Home</a></li>
+        {% if page.draft -%}
+        <li><a href="/wip/">Drafts</a></li>
+        {%- else -%}
+        <li><a href="/blog/">Blog</a></li>
+        {%- endif %}
+      </ol>
+    </nav>
     {% if page.draft -%}
-    <p class="post-back"><i class="fa-regular fa-angle-left me-1"></i><a href="/wip/">All drafts</a></p>
     <div class="admonition warning">
       <p class="admonition-title">Draft</p>
       <p>Rendered from notes/wip/ by the dev server only.</p>
     </div>
-    {%- else -%}
-    <p class="post-back"><i class="fa-regular fa-angle-left me-1"></i><a href="/blog/">All posts</a></p>
     {%- endif %}
     <h1>{{ title_raw }}</h1>
 

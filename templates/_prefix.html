@@ -91,7 +91,7 @@
         {# Up to tablets only the first line shows, to keep the header short #}
         <p>{{ byline[0] }}{% for line in byline[1:] %}<span class="d-md-none"><br>{{ line }}</span>{% endfor %}</p>
       </div>
-      <nav>
+      <nav aria-label="Main">
         <ul>
           <li {% if url_absolute=="/" %}class="active" {% endif %}><a href="/" {% if url_absolute=="/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-house"></i><span class="visually-hidden-md ms-1">Home</span>
@@ -115,14 +115,14 @@
               <i class="fa-regular fa-envelope"></i><span class="visually-hidden-md ms-1">Contact</span>
             </a></li>
         </ul>
-        <ul class="d-xs-none">
-          <li><a href="https://github.com/olivi-eh" target="_blank" rel="noopener me" aria-label="Link to my GitHub profile">
+        <ul class="d-xs-none" aria-label="Profiles">
+          <li><a href="https://github.com/olivi-eh" target="_blank" rel="noopener me" aria-label="GitHub (opens in new tab)">
               <i class="fa-brands fa-github"></i><span class="nav-tab-label" aria-hidden="true">GitHub</span>
             </a></li>
-          <li><a href="https://www.linkedin.com/in/olivi-eh/" target="_blank" rel="noopener me" aria-label="Link to my LinkedIn profile">
+          <li><a href="https://www.linkedin.com/in/olivi-eh/" target="_blank" rel="noopener me" aria-label="LinkedIn (opens in new tab)">
               <i class="fa-brands fa-linkedin"></i><span class="nav-tab-label" aria-hidden="true">LinkedIn</span>
             </a></li>
-          <li><a href="https://bsky.app/profile/olivi-eh.dev" target="_blank" rel="noopener me" aria-label="Link to my Bluesky profile">
+          <li><a href="https://bsky.app/profile/olivi-eh.dev" target="_blank" rel="noopener me" aria-label="Bluesky (opens in new tab)">
               <i class="fa-brands fa-bluesky"></i><span class="nav-tab-label" aria-hidden="true">Bluesky</span>
             </a></li>
         </ul>

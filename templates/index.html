@@ -3,7 +3,7 @@
   <div id="main-content">
     {{ md_html|safe }}
 
-    {% with posts = posts[:3] %}
+    {% with posts = posts[:3], heading_level = 3 %}
       {% include "_blog-list.html" %}
     {% endwith %}
   </div>

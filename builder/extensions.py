@@ -141,6 +141,30 @@ class ImagesExtension(Extension):
         md.treeprocessors.register(ImagesTreeprocessor(md), 'images', 10)
 
 
+class FiguresTreeprocessor(Treeprocessor):
+    """Turns a paragraph holding only an image and its {caption: ...} into a <figure> with a <figcaption>."""
+
+    def run(self, root):
+        for p in root.iter('p'):
+            children = list(p)
+            if len(children) != 2 or (p.text or '').strip():
+                continue
+            img, caption = children
+            if img.tag != 'img' or caption.tag != 'span' or caption.get('class') != 'img-caption':
+                continue
+            if (img.tail or '').strip() or (caption.tail or '').strip():
+                continue
+            p.tag = 'figure'
+            caption.tag = 'figcaption'
+            del caption.attrib['class']
+
+
+class FiguresExtension(Extension):
+    def extendMarkdown(self, md):
+        # After inline patterns (20), so the caption shortcode has become a span
+        md.treeprocessors.register(FiguresTreeprocessor(md), 'figures', 8)
+
+
 class TableWrapperTreeprocessor(Treeprocessor):
     """Wraps each table in a div that scrolls sideways when the table is wider than the screen."""
 
@@ -192,6 +216,7 @@ def get_markdown_instance(site_domain: str = domain) -> markdown.Markdown:
             AutoExternalLinksExtension(site_domain=site_domain),
             SectionFootnotesExtension(),
             ImagesExtension(),
+            FiguresExtension(),
             TableWrapperExtension(),
             ShortcodesExtension(),
         ]

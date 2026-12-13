@@ -1,4 +1,4 @@
-{# link_tags must stay false wherever post_info is rendered inside a link, such as the blog list cards #}
+{# link_tags must stay false in the blog list cards, whose stretched link covers the whole card #}
 {% macro post_info(post, link_tags=false) %}
 {% if post.published_formatted -%}
 <span class="post-info-date me-2 no-wrap"><i class="fa-duotone fa-light fa-calendar-lines-pen color-green"></i>

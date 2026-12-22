@@ -21,7 +21,7 @@ def optimize(path: Path) -> tuple[int, int]:
     with Image.open(path) as image:
         image = ImageOps.exif_transpose(image)
         if image.width > MAX_WIDTH:
-            image = image.resize((MAX_WIDTH, round(image.height * MAX_WIDTH / image.width)), Image.LANCZOS)
+            image = image.resize((MAX_WIDTH, round(image.height * MAX_WIDTH / image.width)), Image.Resampling.LANCZOS)
         if image.mode not in ('RGB', 'RGBA'):
             has_alpha = 'A' in image.getbands() or 'transparency' in image.info
             image = image.convert('RGBA' if has_alpha else 'RGB')
@@ -50,6 +50,9 @@ def main():
     total_old = total_new = 0
     for path in paths:
         if path.suffix.lower() not in QUALITY:
+            continue
+        if not path.is_relative_to(ROOT_DIR):
+            print(f'Skipping {path}: outside repository root', file=sys.stderr)
             continue
         old_size, new_size = optimize(path)
         update_references(path, path.with_suffix('.webp'))

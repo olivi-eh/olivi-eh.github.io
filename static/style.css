@@ -745,11 +745,6 @@ table>tbody>tr>td {
 
 /* Blog cards */
 
-#blog-list>.blog-list-item:not(:last-child) {
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--borders-color);
-}
-
 #blog-list>.resume-cards-group:first-child {
   margin-top: 20px;
 }
@@ -892,7 +887,7 @@ table>tbody>tr>td {
   }
 }
 
-@media (min-width: 576px) and (max-width: 768px) {
+@media (min-width: 577px) and (max-width: 768px) {
   body {
     padding: 10px 30px;
   }

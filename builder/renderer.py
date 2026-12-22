@@ -1,10 +1,10 @@
 from datetime import date
-import math
 import re
 import shutil
 import tomllib
 
 import jinja2
+from PIL import Image
 
 from builder.config import (
     DATA_DIR,
@@ -55,8 +55,15 @@ ICON_RE = re.compile(r'<i (?![^>]*\baria-hidden=)([^>]*\bclass="[^"]*\bfa-[^"]*"
 POST_LIST_TEMPLATES = {'index', 'blog-index'}
 
 
-def parse_date(value):
-    return date.fromisoformat(value) if value else None
+def parse_date(value, source=None, field=None):
+    if not value:
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError as e:
+        where = f' in {source}' if source else ''
+        label = f' ({field})' if field else ''
+        raise BuildError(f'Invalid date{label}{where}: {value!r} (expected YYYY-MM-DD)') from e
 
 
 def format_date(d):
@@ -93,8 +100,8 @@ def read_note(input_path, md, log):
     meta = {key: values[0] for key, values in md.Meta.items()}
     slug = input_path.stem
     path = SPECIAL_PATHS.get(slug, f'{slug}/')
-    published = parse_date(meta.get('published'))
-    modified = parse_date(meta.get('modified'))
+    published = parse_date(meta.get('published'), input_path.name, 'published')
+    modified = parse_date(meta.get('modified'), input_path.name, 'modified')
     word_count = count_words(html)
 
     if 'description' not in meta and slug != 'index':
@@ -107,7 +114,7 @@ def read_note(input_path, md, log):
         'slug': slug,
         'path': path,
         'template': meta.get('template', 'default'),
-        'title': f'{meta["title"]} - {author}' if 'title' in meta else default_title,
+        'title': f'{meta["title"]} - {author}' if meta.get('title') else default_title,
         'title_raw': meta.get('title', ''),
         'description': meta.get('description', default_description),
         'tags': md.Meta.get('tags', []),
@@ -123,6 +130,14 @@ def read_note(input_path, md, log):
     }
 
 
+def _logo_width(filename, target_height):
+    path = STATIC_DIR / 'assets' / filename
+    if not path.is_file():
+        raise BuildError(f'Logo not found: /static/assets/{filename}')
+    with Image.open(path) as image:
+        return round(image.width * target_height / image.height)
+
+
 def load_resume_data():
     path = DATA_DIR / 'resume.toml'
     try:
@@ -136,6 +151,9 @@ def load_resume_data():
             missing = CARD_REQUIRED_KEYS - entry.keys()
             if missing:
                 raise BuildError(f'{path.name}: {section}[{i}] is missing {", ".join(sorted(missing))}')
+            entry['logo_width'] = _logo_width(entry['logo'], entry['logo_height'])
+            if entry.get('logo_dark'):
+                entry['logo_dark_width'] = _logo_width(entry['logo_dark'], entry['logo_height'])
     return data
 
 
@@ -152,7 +170,13 @@ def expand_cards(page, j2env, resume_data):
             raise BuildError(f'Unknown cards option in {page["slug"]}: {", ".join(sorted(unknown))}')
         entries = resume_data[section]
         if 'limit' in options:
-            entries = entries[:int(options['limit'])]
+            try:
+                limit = int(options['limit'])
+                if limit < 0:
+                    raise ValueError
+            except ValueError as e:
+                raise BuildError(f'Invalid cards limit in {page["slug"]}: {options["limit"]!r}') from e
+            entries = entries[:limit]
         return str(cards(section, entries, more=options.get('more')))
 
     html = CARDS_RE.sub(replace, page['md_html'])
@@ -372,10 +396,20 @@ def build(dev=False, verbose=True):
                 (staging_dir / 'static').symlink_to(STATIC_DIR, target_is_directory=True)
                 step.detail = 'linked'
             else:
-                shutil.copytree(STATIC_DIR, staging_dir / 'static')
-                files = [f for f in STATIC_DIR.rglob('*') if f.is_file()]
+                shutil.copytree(
+                    STATIC_DIR,
+                    staging_dir / 'static',
+                    ignore=shutil.ignore_patterns('.DS_Store', '*~'),
+                )
+                files = [
+                    f for f in (staging_dir / 'static').rglob('*')
+                    if f.is_file()
+                ]
                 step.detail = f'{len(files)} files, {sum(f.stat().st_size for f in files) / 1e6:.1f} MB'
-            root_files = [f for f in STATIC_ROOT_DIR.iterdir() if f.is_file()]
+            root_files = [
+                f for f in STATIC_ROOT_DIR.iterdir()
+                if f.is_file() and f.name != '.DS_Store' and not f.name.endswith('~')
+            ]
             for filepath in root_files:
                 shutil.copy2(filepath, staging_dir / filepath.name)
             step.detail += f' + {len(root_files)} root files'

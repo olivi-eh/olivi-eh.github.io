@@ -2,6 +2,7 @@
 <html lang="en-CA" data-theme="winter">
 
   <head>
+    {% if not dev %}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0546BJCVFH"></script>
     <script>
@@ -11,6 +12,7 @@
 
       gtag('config', 'G-0546BJCVFH');
     </script>
+    {% endif %}
 
     <script>
       // Applies a saved light/dark choice before the page draws, so it doesn't flash the system theme first
@@ -76,7 +78,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&display=swap" rel="stylesheet">
 
-    <link rel='stylesheet' href="/static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
     {% if structured_data %}
 
     <script type="application/ld+json">
@@ -88,8 +90,8 @@
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <header>
-      <a href="/">
-        <img src="/static/assets/profile.jpg" alt="Olivier Bourgeois" id="header-image" class="d-xs-none" width="88" height="88">
+      <a href="/" class="d-xs-none">
+        <img src="/static/assets/profile.jpg" alt="Olivier Bourgeois" id="header-image" width="88" height="88">
       </a>
       <div id="header-card">
         {# The site name is the home page's h1; every other page has its own # heading as its h1 #}
@@ -106,7 +108,7 @@
           <li {% if url_absolute=="/" %}class="active" {% endif %}><a href="/" {% if url_absolute=="/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-house"></i><span class="visually-hidden-md ms-1">Home</span>
             </a></li>
-          <li {% if url_absolute=="/blog/" or template in ("blog", "tag") %}class="active" {% endif %}><a href="/blog/" {% if url_absolute=="/blog/" or template in ("blog", "tag") %} aria-current="page" {% endif %}>
+          <li {% if url_absolute=="/blog/" or template in ("blog", "tag") %}class="active" {% endif %}><a href="/blog/" {% if url_absolute=="/blog/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-newspaper"></i><span class="visually-hidden-md ms-1">Blog</span>
             </a></li>
           <li {% if url_absolute=="/about/" %}class="active" {% endif %}><a href="/about/" {% if url_absolute=="/about/" %} aria-current="page" {% endif %}>
@@ -118,7 +120,7 @@
           <li {% if url_absolute=="/projects/" %}class="active" {% endif %}><a href="/projects/" {% if url_absolute=="/projects/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-seedling"></i><span class="visually-hidden-md ms-1">Projects</span>
             </a></li>
-          <li {% if url_absolute=="/resume/" or url_absolute=="/employment/" %}class="active" {% endif %}><a href="/resume/" {% if url_absolute=="/resume/" or url_absolute=="/employment/" %} aria-current="page" {% endif %}>
+          <li {% if url_absolute=="/resume/" or url_absolute=="/employment/" %}class="active" {% endif %}><a href="/resume/" {% if url_absolute=="/resume/" %} aria-current="page" {% endif %}>
               <i class="fa-regular fa-memo-circle-info"></i><span class="visually-hidden-md ms-1">Resume</span>
             </a></li>
           <li {% if url_absolute=="/contact/" %}class="active" {% endif %}><a href="/contact/" {% if url_absolute=="/contact/" %} aria-current="page" {% endif %}>

@@ -85,7 +85,7 @@ def create_server(directory, port):
             # Suppress normal server logs to keep rebuild console clean
             pass
 
-    return http.server.ThreadingHTTPServer(('', port), Handler)
+    return http.server.ThreadingHTTPServer(('127.0.0.1', port), Handler)
 
 
 def watch_and_serve():

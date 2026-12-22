@@ -20,34 +20,31 @@ FOOTNOTE_DEFINITION_RE = re.compile(r'^(?:\[\^(\*|\d+)\]:?|\^(\*|\d+)\^?|<sup>(\
 FOOTNOTE_REFERENCE_RE = re.compile(r'\[\^(\*|\d+)\]')
 
 
-def get_internal_prefixes(site_domain: str = domain) -> tuple[str, ...]:
+def get_internal_hosts(site_domain: str = domain) -> frozenset[str]:
     parsed = urlparse(site_domain)
-    host = parsed.hostname or ''
+    host = (parsed.hostname or '').lower()
     base_host = host[4:] if host.startswith('www.') else host
 
     if not base_host:
-        return ()
+        return frozenset()
 
-    prefixes = []
-    for scheme in ('http', 'https'):
-        prefixes.append(f'{scheme}://{base_host}')
-        prefixes.append(f'{scheme}://www.{base_host}')
-    return tuple(prefixes)
+    return frozenset({base_host, f'www.{base_host}'})
 
 
 class AutoExternalLinksTreeprocessor(Treeprocessor):
     def __init__(self, md=None, site_domain: str = domain):
         super().__init__(md)
-        self.internal_prefixes = get_internal_prefixes(site_domain)
+        self.internal_hosts = get_internal_hosts(site_domain)
 
     def run(self, root):
         for element in root.iter('a'):
             href = element.get('href', '')
+            url = urlsplit(href)
             is_external = (
-                href.startswith(('http://', 'https://'))
-                and not href.startswith(self.internal_prefixes)
+                url.scheme in ('http', 'https')
+                and (url.hostname or '').lower() not in self.internal_hosts
             )
-            is_pdf = href.endswith('.pdf')
+            is_pdf = url.path.endswith('.pdf')
             rel = element.get('rel', '').split()
             if is_external or is_pdf:
                 element.set('target', '_blank')
@@ -58,7 +55,6 @@ class AutoExternalLinksTreeprocessor(Treeprocessor):
                 element.set('rel', ' '.join(dict.fromkeys(rel)))
 
             # /about -> /about/: pages live in directories, so GitHub Pages would otherwise redirect
-            url = urlsplit(href)
             last_segment = url.path.rsplit('/', 1)[-1]
             is_internal_page = href.startswith('/') and not href.startswith('//') and '.' not in last_segment
             if is_internal_page and last_segment:
@@ -101,21 +97,23 @@ class SectionFootnotesTreeprocessor(Treeprocessor):
                         new_p.text = line
                     parent.insert(idx + i, new_p)
 
-        for elem in root.iter():
-            if elem.tag in ('script', 'style'):
-                continue
-            if elem.tag == 'p' and elem.attrib.get('class') == 'text-small':
-                continue
-            if elem.text:
-                elem.text = FOOTNOTE_REFERENCE_RE.sub(r'<sup>\1</sup>', elem.text)
-            if elem.tail:
-                elem.tail = FOOTNOTE_REFERENCE_RE.sub(r'<sup>\1</sup>', elem.tail)
+class FootnoteReferenceInlineProcessor(InlineProcessor):
+    def handleMatch(self, m, data):
+        sup = ET.Element('sup')
+        sup.text = m.group(1)
+        return sup, m.start(0), m.end(0)
 
 
 class SectionFootnotesExtension(Extension):
     def extendMarkdown(self, md):
         md.treeprocessors.register(
             SectionFootnotesTreeprocessor(md), 'section_footnotes', 25
+        )
+        # Priority 175 is below backtick (190), so inline code like `[^1]` stays untouched
+        md.inlinePatterns.register(
+            FootnoteReferenceInlineProcessor(FOOTNOTE_REFERENCE_RE.pattern, md),
+            'footnote_references',
+            175,
         )
 
 

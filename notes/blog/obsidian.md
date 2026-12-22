@@ -13,7 +13,7 @@ Near the tail end of 2022, I came across what I thought might be the answer to a
 
 ## What's in an Obsidian?
 
-Obsidian is a multi-platform note-taking and writing app. Simple enough. But aren't there plenty of those around? Yes absolutely, but they each have downsides that I wasn't able to settle with long-term. With [Google Cloud](https://docs.google.com/) it was the difficult of linking between notes (this has improved since but it's still not quite what I want). With [Evernote](https://evernote.com/) my notes were in a proprietary format and stuck in the cloud. [Notion](https://www.notion.com/) also had the cloud-first problem and stored in an awkward non-standard Markdown format. And the list goes on.
+Obsidian is a multi-platform note-taking and writing app. Simple enough. But aren't there plenty of those around? Yes absolutely, but they each have downsides that I wasn't able to settle with long-term. With [Google Docs](https://docs.google.com/) it was the difficulty of linking between notes (this has improved since but it's still not quite what I want). With [Evernote](https://evernote.com/) my notes were in a proprietary format and stuck in the cloud. [Notion](https://www.notion.com/) also had the cloud-first problem and stored in an awkward non-standard Markdown format. And the list goes on.
 
 Here's what Obsidian provides that sold it to me:
 

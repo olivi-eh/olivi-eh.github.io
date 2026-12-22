@@ -10,6 +10,7 @@ import shutil
 from PIL import Image, ImageDraw, ImageFont
 
 from builder.config import ROOT_DIR, STATIC_DIR, author, byline as byline_sentences, domain
+from builder.log import BuildError
 
 WIDTH, HEIGHT = 1200, 630
 FONT_PATH = ROOT_DIR / 'builder' / 'fonts' / 'GoogleSansCode.ttf'
@@ -249,12 +250,17 @@ def draw_card(card):
 
 
 @cache
-def renderer_version():
-    """Changes whenever this file, the font, or the profile photo does, which invalidates the cache."""
+def _hash_renderer_inputs(stats):
     digest = hashlib.sha256()
     for path in (Path(__file__), FONT_PATH, PROFILE_PATH):
         digest.update(path.read_bytes())
     return digest.hexdigest()
+
+
+def renderer_version():
+    """Changes whenever this file, the font, or the profile photo does, which invalidates the cache."""
+    stats = tuple((p.stat().st_mtime_ns, p.stat().st_size) for p in (Path(__file__), FONT_PATH, PROFILE_PATH))
+    return _hash_renderer_inputs(stats)
 
 
 def generate_share_images(pages, out_dir):
@@ -264,7 +270,7 @@ def generate_share_images(pages, out_dir):
         card = share_card(page)
         existing = cards.setdefault(page['og_image'], card)
         if existing != card:
-            raise ValueError(f'Two different share images would be written to {page["og_image"]}; rename {page["slug"]}')
+            raise BuildError(f'Two different share images would be written to {page["og_image"]}; rename {page["slug"]}')
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     used = set()

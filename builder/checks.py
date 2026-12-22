@@ -11,7 +11,7 @@ class LinkCollector(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
-            if name in ('href', 'src') and value and value.startswith('/'):
+            if name in ('href', 'src') and value and value.startswith('/') and not value.startswith('//'):
                 self.links.append(value)
 
 

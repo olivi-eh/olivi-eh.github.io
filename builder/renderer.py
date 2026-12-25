@@ -1,11 +1,17 @@
-from datetime import date
+import base64
+import hashlib
 import re
 import shutil
 import tomllib
+from datetime import date
+from pathlib import Path
+from typing import Any, cast
 
 import jinja2
+import markdown
 from PIL import Image
 
+from builder.checks import check_internal_links, check_unreferenced_static
 from builder.config import (
     DATA_DIR,
     NOTES_DIR,
@@ -18,19 +24,32 @@ from builder.config import (
     default_description,
     default_title,
     domain,
+    language,
+    og_locale,
     site_name,
+    social_profiles,
 )
-from builder.checks import check_internal_links
 from builder.extensions import get_markdown_instance
 from builder.feeds import generate_atom, generate_rss, generate_sitemap
+from builder.fonts import build_font_awesome, build_google_sans_code, short_hash
 from builder.log import BuildError, BuildLog, bold, dim
 from builder.og import generate_share_images, share_image_alt, share_image_path
 from builder.structured_data import graph_for, to_json
 
-KNOWN_META_KEYS = {'title', 'description', 'tags', 'published', 'modified', 'template', 'related'}
+KNOWN_META_KEYS: frozenset[str] = frozenset({
+    'title',
+    'description',
+    'tags',
+    'published',
+    'modified',
+    'template',
+    'related',
+})
 
 # Values left over from notes/wip/!template.md, which mean a post isn't ready
-PLACEHOLDERS = {'TITLE', 'DESCRIPTION', 'TAG', 'OTHER TAG', 'LENGTH'}
+PLACEHOLDERS: frozenset[str] = frozenset({'TITLE', 'DESCRIPTION', 'TAG', 'OTHER TAG'})
+PLACEHOLDER_DATE: date = date(2025, 1, 1)
+TAG_SLUG_RE = re.compile(r'^[a-z0-9-]+$')
 
 # Reading speed used to estimate a post's length; code blocks and tables aren't counted
 WORDS_PER_MINUTE = 250
@@ -42,20 +61,44 @@ WORD_RE = re.compile(r"\w+(?:['’]\w+)*")
 MAX_DESCRIPTION_LENGTH = 160
 
 # Pages served from a fixed file instead of a pretty /slug/ URL
-SPECIAL_PATHS = {'index': '', '404': '404.html'}
+SPECIAL_PATHS: dict[str, str] = {'index': '', '404': '404.html'}
 
 # Matches a {cards: section limit=N more=/url/} shortcode on its own line
 CARDS_RE = re.compile(r'<p>\{cards:\s*(\w+)((?:\s+\w+=\S+?)*)\s*\}</p>')
-CARD_REQUIRED_KEYS = {'role', 'org', 'dates', 'logo', 'logo_height', 'highlights'}
+CARD_REQUIRED_KEYS: frozenset[str] = frozenset({'role', 'org', 'dates', 'logo', 'logo_height', 'highlights'})
 
 # Matches a Font Awesome <i> tag that screen readers would otherwise announce
 ICON_RE = re.compile(r'<i (?![^>]*\baria-hidden=)([^>]*\bclass="[^"]*\bfa-[^"]*"[^>]*)>')
 
 # Pages that list posts, so they change whenever a post is published
-POST_LIST_TEMPLATES = {'index', 'blog-index'}
+POST_LIST_TEMPLATES: frozenset[str] = frozenset({'index', 'blog-index'})
+
+# Inline anti-FOUC script applied before first paint; hashed automatically for the meta CSP
+THEME_INIT_SCRIPT = (
+    "try{const s=localStorage.getItem('color-scheme');"
+    "if(s==='light'||s==='dark')document.documentElement.dataset.colorScheme=s}catch{}"
+)
+FA_CSS_PLACEHOLDER = '__FA_CSS_URL__'
+
+Page = dict[str, Any]
+ResumeData = dict[str, list[dict[str, Any]]]
 
 
-def parse_date(value, source=None, field=None):
+def build_csp(inline_script: str = THEME_INIT_SCRIPT) -> str:
+    digest = base64.b64encode(hashlib.sha256(inline_script.encode('utf-8')).digest()).decode('ascii')
+    return (
+        "default-src 'self'; "
+        f"script-src 'self' 'sha256-{digest}'; "
+        "style-src 'self'; "
+        "img-src 'self'; "
+        "font-src 'self'; "
+        "object-src 'none'; "
+        "base-uri 'self'; "
+        "form-action 'self'"
+    )
+
+
+def parse_date(value: str | None, source: str | None = None, field: str | None = None) -> date | None:
     if not value:
         return None
     try:
@@ -66,38 +109,47 @@ def parse_date(value, source=None, field=None):
         raise BuildError(f'Invalid date{label}{where}: {value!r} (expected YYYY-MM-DD)') from e
 
 
-def format_date(d):
+def format_date(d: date | None) -> str | None:
     return f'{d:%B} {d.day}, {d.year}' if d else None
 
 
-def hide_icons(html):
+def hide_icons(html: str) -> str:
     """Hides Font Awesome icons from screen readers; they're decorative, and their glyphs read as junk."""
     return ICON_RE.sub(r'<i \1 aria-hidden="true">', html)
 
 
-def count_words(html):
+def count_words(html: str) -> int:
     return len(WORD_RE.findall(TAG_RE.sub(' ', UNCOUNTED_RE.sub(' ', html))))
 
 
-def check_post_ready(post):
+def check_post_ready(post: Page) -> str | None:
     """Returns why a post in notes/blog/ isn't ready to publish, or None if it is."""
     if not post['title_raw']:
         return 'it has no title (missing front matter?)'
     leftovers = sorted(PLACEHOLDERS & {post['title_raw'], post['description'], *post['tags']})
     if leftovers:
         return f'it still has template placeholders: {", ".join(leftovers)}'
+    invalid_tags = [tag for tag in post['tags'] if not TAG_SLUG_RE.match(tag)]
+    if invalid_tags:
+        return f'it has invalid tag(s) (expected lowercase slug ^[a-z0-9-]+$): {", ".join(invalid_tags)}'
+    sentinel_dates = [
+        field for field in ('published', 'modified') if post.get(field) == PLACEHOLDER_DATE
+    ]
+    if sentinel_dates:
+        return f'it still has the template date {PLACEHOLDER_DATE.isoformat()} in: {", ".join(sentinel_dates)}'
     return None
 
 
-def read_note(input_path, md, log):
+def read_note(input_path: Path, md: markdown.Markdown, log: BuildLog) -> Page:
     md.reset()
     html = md.convert(input_path.read_text(encoding='utf-8'))
+    raw_meta: dict[str, list[str]] = getattr(md, 'Meta', {})
 
-    unknown_keys = md.Meta.keys() - KNOWN_META_KEYS
+    unknown_keys = raw_meta.keys() - KNOWN_META_KEYS
     if unknown_keys:
         log.warn(f'Unknown front matter in {input_path.name}: {", ".join(sorted(unknown_keys))}')
 
-    meta = {key: values[0] for key, values in md.Meta.items()}
+    meta = {key: values[0] for key, values in raw_meta.items() if values}
     slug = input_path.stem
     path = SPECIAL_PATHS.get(slug, f'{slug}/')
     published = parse_date(meta.get('published'), input_path.name, 'published')
@@ -107,7 +159,10 @@ def read_note(input_path, md, log):
     if 'description' not in meta and slug != 'index':
         log.warn(f'No description in {input_path.name}; the site description is used instead')
     elif len(meta.get('description', '')) > MAX_DESCRIPTION_LENGTH:
-        log.warn(f'Description in {input_path.name} is over {MAX_DESCRIPTION_LENGTH} characters, so search results will cut it off')
+        log.warn(
+            f'Description in {input_path.name} is over {MAX_DESCRIPTION_LENGTH} characters, '
+            'so search results will cut it off'
+        )
 
     return {
         'md_html': html,
@@ -117,7 +172,7 @@ def read_note(input_path, md, log):
         'title': f'{meta["title"]} - {author}' if meta.get('title') else default_title,
         'title_raw': meta.get('title', ''),
         'description': meta.get('description', default_description),
-        'tags': md.Meta.get('tags', []),
+        'tags': raw_meta.get('tags', []),
         'modified': modified,
         'modified_formatted': format_date(modified),
         'published': published,
@@ -126,11 +181,11 @@ def read_note(input_path, md, log):
         'url_absolute': '/' + path,
         'word_count': word_count,
         'length': max(1, round(word_count / WORDS_PER_MINUTE)),
-        'related': md.Meta.get('related', []),
+        'related': raw_meta.get('related', []),
     }
 
 
-def _logo_width(filename, target_height):
+def _logo_width(filename: str, target_height: int) -> int:
     path = STATIC_DIR / 'assets' / filename
     if not path.is_file():
         raise BuildError(f'Logo not found: /static/assets/{filename}')
@@ -138,15 +193,18 @@ def _logo_width(filename, target_height):
         return round(image.width * target_height / image.height)
 
 
-def load_resume_data():
+def load_resume_data() -> ResumeData:
     path = DATA_DIR / 'resume.toml'
     try:
         with path.open('rb') as f:
-            data = tomllib.load(f)
+            raw = tomllib.load(f)
     except tomllib.TOMLDecodeError as e:
         raise BuildError(f'Invalid {path.name}: {e}') from e
 
-    for section, entries in data.items():
+    data: ResumeData = {}
+    for section, entries in raw.items():
+        if not isinstance(entries, list):
+            continue
         for i, entry in enumerate(entries):
             missing = CARD_REQUIRED_KEYS - entry.keys()
             if missing:
@@ -154,13 +212,14 @@ def load_resume_data():
             entry['logo_width'] = _logo_width(entry['logo'], entry['logo_height'])
             if entry.get('logo_dark'):
                 entry['logo_dark_width'] = _logo_width(entry['logo_dark'], entry['logo_height'])
+        data[section] = entries
     return data
 
 
-def expand_cards(page, j2env, resume_data):
-    cards = j2env.get_template('_cards.html').module.cards
+def expand_cards(page: Page, j2env: jinja2.Environment, resume_data: ResumeData) -> None:
+    cards = cast(Any, j2env.get_template('_cards.html').module).cards
 
-    def replace(m):
+    def replace(m: re.Match[str]) -> str:
         section = m.group(1)
         if section not in resume_data:
             raise BuildError(f'Unknown cards section in {page["slug"]}: {section}')
@@ -185,7 +244,7 @@ def expand_cards(page, j2env, resume_data):
     page['md_html'] = html
 
 
-def link_adjacent_posts(published_posts):
+def link_adjacent_posts(published_posts: list[Page]) -> None:
     # Posts are sorted newest first
     for i, post in enumerate(published_posts):
         newer = published_posts[i - 1] if i > 0 else None
@@ -194,7 +253,7 @@ def link_adjacent_posts(published_posts):
         post['older'] = {'title_raw': older['title_raw'], 'url_absolute': older['url_absolute']} if older else None
 
 
-def link_related_posts(posts, published_posts):
+def link_related_posts(posts: list[Page], published_posts: list[Page]) -> None:
     by_slug = {post['slug']: post for post in published_posts}
     for post in posts:
         unknown = [slug for slug in post['related'] if slug not in by_slug]
@@ -206,9 +265,9 @@ def link_related_posts(posts, published_posts):
         ]
 
 
-def read_drafts(md, log):
+def read_drafts(md: markdown.Markdown, log: BuildLog) -> list[Page]:
     """Reads the drafts in notes/wip/, which only dev builds render, at /wip/<slug>/."""
-    drafts = []
+    drafts: list[Page] = []
     for input_path in sorted((NOTES_DIR / 'wip').glob('*.md')):
         # Skips !template.md
         if input_path.name.startswith('!'):
@@ -231,7 +290,7 @@ def read_drafts(md, log):
     return sorted(drafts, key=lambda p: p['published'] or date.min, reverse=True)
 
 
-def make_drafts_page(drafts):
+def make_drafts_page(drafts: list[Page]) -> Page:
     path = 'wip/'
     return {
         'md_html': '',
@@ -256,9 +315,9 @@ def make_drafts_page(drafts):
     }
 
 
-def make_tag_pages(published_posts):
+def make_tag_pages(published_posts: list[Page]) -> list[Page]:
     tags = sorted({tag for post in published_posts for tag in post['tags']})
-    pages = []
+    pages: list[Page] = []
     for tag in tags:
         tagged = [post for post in published_posts if tag in post['tags']]
         modified = max(post['modified'] or post['published'] for post in tagged)
@@ -287,7 +346,61 @@ def make_tag_pages(published_posts):
     return pages
 
 
-def render_notes(md, j2env, out_dir, log, dev):
+def _prepare_static(staging_dir: Path, dev: bool) -> str:
+    staging_static = staging_dir / 'static'
+    if dev:
+        # Symlink each child of static/ so rebuilds stay fast while generated fonts/ stay inside staging
+        staging_static.mkdir(parents=True, exist_ok=True)
+        for child in sorted(STATIC_DIR.iterdir()):
+            if child.name == '.DS_Store' or child.name.endswith('~'):
+                continue
+            (staging_static / child.name).symlink_to(child, target_is_directory=child.is_dir())
+        detail = 'linked'
+    else:
+        images_dir = (STATIC_DIR / 'images').resolve()
+
+        def ignore_static(directory: str, names: list[str]) -> set[str]:
+            ignored = {name for name in names if name == '.DS_Store' or name.endswith('~')}
+            if Path(directory).resolve() == images_dir and 'wip' in names:
+                ignored.add('wip')
+            return ignored
+
+        shutil.copytree(STATIC_DIR, staging_static, ignore=ignore_static)
+        files = [f for f in staging_static.rglob('*') if f.is_file()]
+        detail = f'{len(files)} files, {sum(f.stat().st_size for f in files) / 1e6:.1f} MB'
+
+    root_files = [
+        f for f in STATIC_ROOT_DIR.iterdir()
+        if f.is_file() and f.name != '.DS_Store' and not f.name.endswith('~')
+    ]
+    for filepath in root_files:
+        shutil.copy2(filepath, staging_dir / filepath.name)
+    return f'{detail} + {len(root_files)} root files'
+
+
+def _make_asset_url(staging_dir: Path) -> Any:
+    cache: dict[str, str] = {}
+
+    def asset_url(path: str) -> str:
+        if path in cache:
+            return cache[path]
+        target = staging_dir / path.lstrip('/')
+        if not target.is_file():
+            raise BuildError(f'Static asset not found for cache-busting: {path}')
+        digest = short_hash(target.read_bytes())
+        result = f'{path}?v={digest}'
+        cache[path] = result
+        return result
+
+    return asset_url
+
+
+def render_notes(
+    md: markdown.Markdown,
+    j2env: jinja2.Environment,
+    log: BuildLog,
+    dev: bool,
+) -> tuple[list[Page], list[Page], list[Page], list[tuple[Page, str]]]:
     blog_pages = [read_note(p, md, log) for p in sorted((NOTES_DIR / 'blog').rglob('*.md'))]
 
     # Every file in notes/blog/ gets deployed, so a draft there fails the production build
@@ -331,25 +444,22 @@ def render_notes(md, j2env, out_dir, log, dev):
         nodes = None if page.get('draft') else graph_for(page, resume_data)
         page['structured_data'] = to_json(nodes) if nodes else None
 
-    seen = set()
+    seen: set[str] = set()
     for page in pages:
         if page['slug'] in seen:
             raise BuildError(f'Duplicate page slug: {page["slug"]}')
         seen.add(page['slug'])
 
+    rendered: list[tuple[Page, str]] = []
     for page in pages:
-        output_path = out_dir / page['path']
-        if page['path'] == '' or page['path'].endswith('/'):
-            output_path = output_path / 'index.html'
-        output_path.parent.mkdir(parents=True, exist_ok=True)
         template = j2env.get_template(f'{page["template"]}.html')
         html = template.render(page, page=page, posts=posts, drafts=drafts)
-        output_path.write_text(hide_icons(html), encoding='utf-8')
+        rendered.append((page, html))
 
-    return pages, posts, drafts
+    return pages, posts, drafts, rendered
 
 
-def build(dev=False, verbose=True):
+def build(dev: bool = False, verbose: bool = True, allow_missing_fa: bool = False) -> None:
     log = BuildLog(verbose)
     if verbose:
         site = domain.removeprefix('https://').rstrip('/')
@@ -368,15 +478,59 @@ def build(dev=False, verbose=True):
         loader=jinja2.FileSystemLoader(str(TEMPLATES_DIR)),
         autoescape=True,
     )
-    j2env.globals.update(site_name=site_name, default_title=default_title, byline=byline, domain=domain, dev=dev)
 
     try:
+        with log.step('Static assets') as step:
+            step.detail = _prepare_static(staging_dir, dev)
+
+        with log.step('Text fonts') as step:
+            preload_url, font_count, font_bytes = build_google_sans_code(staging_dir / 'static')
+            step.detail = f'{font_count} WOFF2, {font_bytes / 1024:.1f} KB'
+
+        cast(dict[str, Any], j2env.globals).update(
+            site_name=site_name,
+            default_title=default_title,
+            author=author,
+            byline=byline,
+            domain=domain,
+            language=language,
+            og_locale=og_locale,
+            social_profiles=social_profiles,
+            dev=dev,
+            csp=build_csp(THEME_INIT_SCRIPT),
+            theme_init_script=THEME_INIT_SCRIPT,
+            google_sans_code_preload_url=preload_url,
+            fa_css_placeholder=FA_CSS_PLACEHOLDER,
+            asset_url=_make_asset_url(staging_dir),
+        )
+
         with log.step('Pages') as step:
-            pages, posts, drafts = render_notes(md, j2env, staging_dir, log, dev)
+            pages, posts, drafts, rendered = render_notes(md, j2env, log, dev)
             published_posts = [p for p in posts if p['published']]
             step.detail = f'{len(pages)} pages, {len(published_posts)} posts'
             if dev:
                 step.detail += f', {len(drafts)} drafts'
+
+        with log.step('Icon fonts') as step:
+            css_texts = [(STATIC_DIR / 'style.css').read_text(encoding='utf-8')]
+            js_dir = STATIC_DIR / 'js'
+            js_texts = [p.read_text(encoding='utf-8') for p in sorted(js_dir.glob('*.js'))] if js_dir.is_dir() else []
+            fa_css_url, icon_count, fa_bytes = build_font_awesome(
+                staging_dir / 'static',
+                (html for _, html in rendered),
+                css_texts,
+                js_texts,
+                allow_missing=dev or allow_missing_fa,
+                log=log,
+            )
+            for page, html in rendered:
+                output_path = staging_dir / page['path']
+                if page['path'] == '' or page['path'].endswith('/'):
+                    output_path = output_path / 'index.html'
+                output_path.parent.mkdir(parents=True, exist_ok=True)
+                final_html = hide_icons(html.replace(FA_CSS_PLACEHOLDER, fa_css_url))
+                output_path.write_text(final_html, encoding='utf-8')
+            step.detail = f'{icon_count} icons, {fa_bytes / 1024:.1f} KB'
 
         with log.step('Share images') as step:
             images, drawn = generate_share_images(pages, staging_dir)
@@ -390,32 +544,13 @@ def build(dev=False, verbose=True):
             generate_atom(published_posts, staging_dir)
             step.detail = 'sitemap, RSS, Atom'
 
-        with log.step('Static assets') as step:
+        with log.step('Checks') as step:
+            links_ok = check_internal_links(staging_dir)
             if dev:
-                # Link static/ instead of copying it, so rebuilds stay fast
-                (staging_dir / 'static').symlink_to(STATIC_DIR, target_is_directory=True)
-                step.detail = 'linked'
+                step.detail = f'{links_ok} links OK'
             else:
-                shutil.copytree(
-                    STATIC_DIR,
-                    staging_dir / 'static',
-                    ignore=shutil.ignore_patterns('.DS_Store', '*~'),
-                )
-                files = [
-                    f for f in (staging_dir / 'static').rglob('*')
-                    if f.is_file()
-                ]
-                step.detail = f'{len(files)} files, {sum(f.stat().st_size for f in files) / 1e6:.1f} MB'
-            root_files = [
-                f for f in STATIC_ROOT_DIR.iterdir()
-                if f.is_file() and f.name != '.DS_Store' and not f.name.endswith('~')
-            ]
-            for filepath in root_files:
-                shutil.copy2(filepath, staging_dir / filepath.name)
-            step.detail += f' + {len(root_files)} root files'
-
-        with log.step('Links') as step:
-            step.detail = f'{check_internal_links(staging_dir)} internal links OK'
+                static_ok = check_unreferenced_static(staging_dir)
+                step.detail = f'{links_ok} links, {static_ok} static files OK'
     except Exception:
         shutil.rmtree(staging_dir)
         raise
@@ -424,7 +559,7 @@ def build(dev=False, verbose=True):
         OUT_DIR.rename(old_dir)
     staging_dir.rename(OUT_DIR)
     if old_dir.exists():
-        # rmtree removes the static/ symlink itself without following it
+        # rmtree removes any static/ symlinks without following them
         shutil.rmtree(old_dir)
 
     log.done(f'Built {len(pages)} pages' + ('' if dev else f' {dim("→")} {OUT_DIR.relative_to(OUT_DIR.parent)}/'))

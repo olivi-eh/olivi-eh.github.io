@@ -25,7 +25,7 @@ Please describe how you verified your changes locally:
 
 ## Checklist
 
-- [ ] My code follows the guidelines in [CONTRIBUTING.md](file:///.github/CONTRIBUTING.md).
+- [ ] My code follows the guidelines in [CONTRIBUTING.md](https://github.com/olivi-eh/olivi-eh.github.io/blob/main/.github/CONTRIBUTING.md).
 - [ ] If changing posts, I followed the markdown front-matter structure.
 - [ ] I wrote clear and descriptive commit messages.
 - [ ] I have commented my code, particularly in hard-to-understand areas.

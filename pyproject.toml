@@ -7,19 +7,35 @@ requires-python = ">=3.15"
 authors = [
     { name = "Olivier Bourgeois" }
 ]
-keywords = ["static-site-generator", "blog", "portfolio", "markdown", "jinja2", "python3"]
-classifiers = [
-    "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.15",
-    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
-    "Operating System :: OS Independent",
-]
 dependencies = [
+    "brotli>=1.1.0",
+    "fonttools>=4.55.0",
     "jinja2>=3.1.6",
-    "markdown>=3.11.3",
+    "markdown>=3.11.4",
     "pillow>=13.0",
 ]
 
 [project.urls]
 Homepage = "https://olivi-eh.dev"
 Repository = "https://github.com/olivi-eh/olivi-eh.github.io"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+    "ty>=0.0.1a1",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

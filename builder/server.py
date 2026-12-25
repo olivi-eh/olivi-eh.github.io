@@ -3,6 +3,7 @@ import sys
 import threading
 import time
 from pathlib import Path
+from typing import Any
 
 from builder.config import (
     DATA_DIR,
@@ -17,11 +18,11 @@ from builder.log import BuildError, bold, cyan, dim, error, timestamp
 from builder.renderer import build
 
 PORT = 8082
-WATCH_DIRS = [NOTES_DIR, DATA_DIR, TEMPLATES_DIR, STATIC_DIR, STATIC_ROOT_DIR]
+WATCH_DIRS: list[Path] = [NOTES_DIR, DATA_DIR, TEMPLATES_DIR, STATIC_DIR, STATIC_ROOT_DIR]
 
 
-def snapshot():
-    files = {}
+def snapshot() -> dict[Path, float]:
+    files: dict[Path, float] = {}
     for directory in WATCH_DIRS:
         for p in directory.rglob('*'):
             # Skip hidden files (.DS_Store, editor swap files) and backups
@@ -35,7 +36,7 @@ def snapshot():
     return files
 
 
-def describe_changes(before, after):
+def describe_changes(before: dict[Path, float], after: dict[Path, float]) -> str:
     changed = sorted(
         p.relative_to(ROOT_DIR).as_posix()
         for p in before.keys() | after.keys()
@@ -46,14 +47,16 @@ def describe_changes(before, after):
     return f'{changed[0]} {dim(f"and {len(changed) - 1} more")}'
 
 
-def describe_exception(e):
+def describe_exception(e: Exception) -> str:
     location = ''
-    if getattr(e, 'filename', None) and getattr(e, 'lineno', None):
-        location = f' ({Path(e.filename).resolve().relative_to(ROOT_DIR, walk_up=True)}:{e.lineno})'
+    filename = getattr(e, 'filename', None)
+    lineno = getattr(e, 'lineno', None)
+    if filename and lineno:
+        location = f' ({Path(filename).resolve().relative_to(ROOT_DIR, walk_up=True)}:{lineno})'
     return f'{type(e).__name__}: {e}{location}'
 
 
-def safe_build(verbose):
+def safe_build(verbose: bool) -> None:
     try:
         build(dev=True, verbose=verbose)
     except BuildError as e:
@@ -62,12 +65,12 @@ def safe_build(verbose):
         error(describe_exception(e))
 
 
-def create_server(directory, port):
+def create_server(directory: Path, port: int) -> http.server.ThreadingHTTPServer:
     class Handler(http.server.SimpleHTTPRequestHandler):
-        def __init__(self, *args, **kwargs):
+        def __init__(self, *args: Any, **kwargs: Any) -> None:
             super().__init__(*args, directory=str(directory), **kwargs)
 
-        def send_error(self, code, message=None, explain=None):
+        def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
             # Serve the site's own 404 page, as GitHub Pages does, instead of Python's default error page
             not_found = Path(self.directory) / '404.html'
             if code != 404 or not not_found.is_file():
@@ -81,14 +84,14 @@ def create_server(directory, port):
             if self.command != 'HEAD':
                 self.wfile.write(body)
 
-        def log_message(self, format, *args):
+        def log_message(self, format: str, *args: Any) -> None:
             # Suppress normal server logs to keep rebuild console clean
             pass
 
     return http.server.ThreadingHTTPServer(('127.0.0.1', port), Handler)
 
 
-def watch_and_serve():
+def watch_and_serve() -> None:
     safe_build(verbose=True)
 
     try:

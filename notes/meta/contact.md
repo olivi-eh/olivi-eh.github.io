@@ -10,16 +10,6 @@ or simply would like to say hi? I would love to hear from you! Read more [about 
 
 The fastest way to reach me is via email at <span id="email" data-user="bourgeoisor" data-host="gmail.com">`bourgeoisor [symbol] gmail.com`</span>.
 
-<script>
-  // Builds the address in the browser so it isn't in the HTML for scrapers to collect
-  const email = document.getElementById('email');
-  const address = `${email.dataset.user}@${email.dataset.host}`;
-  const link = document.createElement('a');
-  link.href = `mailto:${address}`;
-  link.textContent = address;
-  email.replaceChildren(link);
-</script>
-
 ## Socials
 
 You can follow me or DM me through one of my social accounts:

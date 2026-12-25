@@ -24,17 +24,32 @@ If you've spotted a typo or want to submit a layout bug fix:
 ### Prerequisites
 Make sure you have [uv](https://github.com/astral-sh/uv) installed.
 
-### Setup & Local testing
+### Setup & local testing
 1. Clone your fork and navigate to the directory:
    ```sh
    git clone https://github.com/your-username/olivi-eh.github.io.git
    cd olivi-eh.github.io
    ```
-2. Start the local development server:
+2. *(Maintainer only)* Clone the private Font Awesome Pro assets repo into `vendor/fa-pro/`:
+   ```sh
+   git clone https://github.com/olivi-eh/fa-pro.git vendor/fa-pro
+   ```
+   Without `vendor/fa-pro/`, the dev server (`./dev.sh`) and `uv run build.py --allow-missing-fa` still succeed with a warning and an empty icon stylesheet so you can work on layout, content, and generator code normally.
+3. Start the local development server:
    ```sh
    ./dev.sh
    ```
-3. Open your browser and navigate to [http://localhost:8082](http://localhost:8082). The server will automatically reload and rebuild your pages as you make edits to files under `notes/`, `templates/`, and `static/`.
+4. Open your browser and navigate to [http://localhost:8082](http://localhost:8082). The server automatically rebuilds the site whenever files change under `notes/`, `data/`, `templates/`, `static/`, or `static-root/` (refresh your browser to see updates).
+
+### Checks and tests
+Before opening a pull request, run the linter, type checker, test suite, and production build:
+
+```sh
+uv run --locked ruff check
+uv run --locked ty check
+uv run --locked pytest
+uv run --locked build.py --allow-missing-fa
+```
 
 ### Formatting and style
 - Keep Markdown files clean and follow the front-matter templates.

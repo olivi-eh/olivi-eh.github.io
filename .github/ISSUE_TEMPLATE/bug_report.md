@@ -28,7 +28,7 @@ If applicable, add screenshots or copy-paste build console/dev server logs to he
 **Environment details (please complete the following information):**
 - Browser / Device: [e.g. Chrome, Safari, Firefox on macOS/iOS]
 - OS: [e.g. macOS, Windows, Linux]
-- Python version (if generator/build related): [e.g. Python 3.12]
+- Python version (if generator/build related): [e.g. Python 3.15]
 
 **Additional context**
 Add any other context about the problem here.

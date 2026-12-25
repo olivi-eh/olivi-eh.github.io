@@ -1,4 +1,5 @@
 import re
+from typing import Any
 from urllib.parse import urlparse, urlsplit, urlunsplit
 from xml.etree import ElementTree as ET
 
@@ -8,11 +9,11 @@ from markdown.inlinepatterns import InlineProcessor
 from markdown.treeprocessors import Treeprocessor
 from PIL import Image
 
-from builder.config import ROOT_DIR, domain, social_profiles
+from builder.config import ROOT_DIR, domain, social_profile_urls
 from builder.log import BuildError
 
 # Everything 'extra' bundles except 'footnotes', which SectionFootnotesExtension replaces
-EXTRA_EXTENSIONS = ['fenced_code', 'attr_list', 'def_list', 'tables', 'abbr', 'md_in_html']
+EXTRA_EXTENSIONS: list[str] = ['fenced_code', 'attr_list', 'def_list', 'tables', 'abbr', 'md_in_html']
 
 # Matches a footnote definition at the start of a line: [^1], [^1]:, ^1, ^1^, <sup>1</sup>, ...
 FOOTNOTE_DEFINITION_RE = re.compile(r'^(?:\[\^(\*|\d+)\]:?|\^(\*|\d+)\^?|<sup>(\*|\d+)</sup>:?)\s*(.*)')
@@ -32,11 +33,11 @@ def get_internal_hosts(site_domain: str = domain) -> frozenset[str]:
 
 
 class AutoExternalLinksTreeprocessor(Treeprocessor):
-    def __init__(self, md=None, site_domain: str = domain):
+    def __init__(self, md: markdown.Markdown | None = None, site_domain: str = domain) -> None:
         super().__init__(md)
         self.internal_hosts = get_internal_hosts(site_domain)
 
-    def run(self, root):
+    def run(self, root: ET.Element) -> ET.Element | None:
         for element in root.iter('a'):
             href = element.get('href', '')
             url = urlsplit(href)
@@ -49,7 +50,7 @@ class AutoExternalLinksTreeprocessor(Treeprocessor):
             if is_external or is_pdf:
                 element.set('target', '_blank')
                 rel.append('noopener')
-            if href in social_profiles:
+            if href in social_profile_urls:
                 rel.append('me')
             if rel:
                 element.set('rel', ' '.join(dict.fromkeys(rel)))
@@ -59,14 +60,15 @@ class AutoExternalLinksTreeprocessor(Treeprocessor):
             is_internal_page = href.startswith('/') and not href.startswith('//') and '.' not in last_segment
             if is_internal_page and last_segment:
                 element.set('href', urlunsplit(url._replace(path=url.path + '/')))
+        return None
 
 
 class AutoExternalLinksExtension(Extension):
-    def __init__(self, site_domain: str = domain, **kwargs):
+    def __init__(self, site_domain: str = domain, **kwargs: Any) -> None:
         super().__init__(**kwargs)
         self.site_domain = site_domain
 
-    def extendMarkdown(self, md):
+    def extendMarkdown(self, md: markdown.Markdown) -> None:
         md.treeprocessors.register(
             AutoExternalLinksTreeprocessor(md, site_domain=self.site_domain),
             'auto_external_links',
@@ -75,7 +77,7 @@ class AutoExternalLinksExtension(Extension):
 
 
 class SectionFootnotesTreeprocessor(Treeprocessor):
-    def run(self, root):
+    def run(self, root: ET.Element) -> ET.Element | None:
         parent_map = {c: p for p in root.iter() for c in p}
         for p in list(root.iter('p')):
             if not p.text:
@@ -96,16 +98,18 @@ class SectionFootnotesTreeprocessor(Treeprocessor):
                     else:
                         new_p.text = line
                     parent.insert(idx + i, new_p)
+        return None
+
 
 class FootnoteReferenceInlineProcessor(InlineProcessor):
-    def handleMatch(self, m, data):
+    def handleMatch(self, m: re.Match[str], data: str) -> tuple[ET.Element, int, int]:
         sup = ET.Element('sup')
         sup.text = m.group(1)
         return sup, m.start(0), m.end(0)
 
 
 class SectionFootnotesExtension(Extension):
-    def extendMarkdown(self, md):
+    def extendMarkdown(self, md: markdown.Markdown) -> None:
         md.treeprocessors.register(
             SectionFootnotesTreeprocessor(md), 'section_footnotes', 25
         )
@@ -118,7 +122,7 @@ class SectionFootnotesExtension(Extension):
 
 
 class ImagesTreeprocessor(Treeprocessor):
-    def run(self, root):
+    def run(self, root: ET.Element) -> ET.Element | None:
         for img in root.iter('img'):
             img.set('loading', 'lazy')
             img.set('decoding', 'async')
@@ -132,17 +136,18 @@ class ImagesTreeprocessor(Treeprocessor):
             with Image.open(path) as image:
                 img.set('width', str(image.width))
                 img.set('height', str(image.height))
+        return None
 
 
 class ImagesExtension(Extension):
-    def extendMarkdown(self, md):
+    def extendMarkdown(self, md: markdown.Markdown) -> None:
         md.treeprocessors.register(ImagesTreeprocessor(md), 'images', 10)
 
 
 class FiguresTreeprocessor(Treeprocessor):
     """Turns a paragraph holding only an image and its {caption: ...} into a <figure> with a <figcaption>."""
 
-    def run(self, root):
+    def run(self, root: ET.Element) -> ET.Element | None:
         for p in root.iter('p'):
             children = list(p)
             if len(children) != 2 or (p.text or '').strip():
@@ -155,10 +160,11 @@ class FiguresTreeprocessor(Treeprocessor):
             p.tag = 'figure'
             caption.tag = 'figcaption'
             del caption.attrib['class']
+        return None
 
 
 class FiguresExtension(Extension):
-    def extendMarkdown(self, md):
+    def extendMarkdown(self, md: markdown.Markdown) -> None:
         # After inline patterns (20), so the caption shortcode has become a span
         md.treeprocessors.register(FiguresTreeprocessor(md), 'figures', 8)
 
@@ -166,7 +172,7 @@ class FiguresExtension(Extension):
 class TableWrapperTreeprocessor(Treeprocessor):
     """Wraps each table in a div that scrolls sideways when the table is wider than the screen."""
 
-    def run(self, root):
+    def run(self, root: ET.Element) -> ET.Element | None:
         parent_map = {child: parent for parent in root.iter() for child in parent}
         for table in list(root.iter('table')):
             parent = parent_map[table]
@@ -176,17 +182,18 @@ class TableWrapperTreeprocessor(Treeprocessor):
             parent.remove(table)
             wrapper.append(table)
             parent.insert(idx, wrapper)
+        return None
 
 
 class TableWrapperExtension(Extension):
-    def extendMarkdown(self, md):
+    def extendMarkdown(self, md: markdown.Markdown) -> None:
         md.treeprocessors.register(TableWrapperTreeprocessor(md), 'table_wrapper', 5)
 
 
 class ShortcodesInlineProcessor(InlineProcessor):
-    CLASS_MAP = {'small': 'text-small', 'caption': 'img-caption'}
+    CLASS_MAP: dict[str, str] = {'small': 'text-small', 'caption': 'img-caption'}
 
-    def handleMatch(self, m, data):
+    def handleMatch(self, m: re.Match[str], data: str) -> tuple[ET.Element, int, int]:
         tag_type = m.group(1)
         text = m.group(2)
         class_name = self.CLASS_MAP.get(tag_type, tag_type)
@@ -197,7 +204,7 @@ class ShortcodesInlineProcessor(InlineProcessor):
 
 
 class ShortcodesExtension(Extension):
-    def extendMarkdown(self, md):
+    def extendMarkdown(self, md: markdown.Markdown) -> None:
         pattern = r'\{(small|caption):\s*(.*?)\}'
         md.inlinePatterns.register(
             ShortcodesInlineProcessor(pattern, md), 'shortcodes', 175

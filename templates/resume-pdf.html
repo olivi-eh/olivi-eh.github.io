@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ author }} — Resume</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.36in 0.52in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Calibri, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9pt;
+      line-height: 1.28;
+      color: #1f2328;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 8pt;
+    }
+
+    h1 {
+      margin: 0 0 2.5pt 0;
+      font-size: 19pt;
+      font-weight: 700;
+      color: #0b5394;
+      letter-spacing: -0.01em;
+    }
+
+    .tagline {
+      margin: 0 0 1.5pt 0;
+      font-size: 9.2pt;
+      color: #1f2328;
+    }
+
+    .contact {
+      margin: 0;
+      font-size: 8.9pt;
+      color: #1f2328;
+    }
+
+    .contact a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    section {
+      margin-top: 7pt;
+    }
+
+    h2 {
+      margin: 0 0 4pt 0;
+      padding-bottom: 1.5pt;
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0b5394;
+      border-bottom: 1pt solid #0b5394;
+    }
+
+    .entry {
+      margin-bottom: 5.5pt;
+      break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+    }
+
+    .entry-org {
+      font-weight: 700;
+      font-size: 9.2pt;
+    }
+
+    .entry-dates {
+      font-weight: 700;
+      font-size: 8.9pt;
+      white-space: nowrap;
+    }
+
+    .entry-role {
+      font-style: italic;
+      font-size: 8.9pt;
+    }
+
+    .entry-meta {
+      font-style: italic;
+      font-size: 8.8pt;
+      white-space: nowrap;
+    }
+
+    .entry-meta a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      margin: 2pt 0 0 0;
+      padding-left: 11pt;
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      margin-bottom: 1.2pt;
+      padding-left: 2pt;
+    }
+
+    li::before {
+      content: "·";
+      position: absolute;
+      left: -9pt;
+      font-weight: 700;
+      color: #444;
+    }
+
+    .skills-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5pt;
+    }
+
+    .skills-table th,
+    .skills-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 1pt 0;
+      font-size: 8.9pt;
+    }
+
+    .skills-table th {
+      width: 88pt;
+      font-weight: 700;
+      padding-right: 10pt;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>{{ author }}</h1>
+    <p class="tagline">{{ pdf.tagline }}</p>
+    <p class="contact">
+      <a href="mailto:{{ pdf.email }}">{{ pdf.email }}</a> — <a href="{{ pdf.website }}">{{ pdf.website }}</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Industry Experience</h2>
+    {% for entry in employment %}
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">{{ entry.org }}</span>
+        <span class="entry-dates">{{ entry.dates.replace('—', '–') }}</span>
+      </div>
+      <div class="entry-row">
+        <span class="entry-role">{{ entry.role }}</span>
+        {% if entry.location %}<span class="entry-meta">{{ entry.location }}</span>{% endif %}
+      </div>
+      <ul>
+        {% for item in entry.highlights %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    {% for entry in projects %}
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">{{ entry.org }}</span>
+        <span class="entry-dates">{{ entry.dates.replace('—', '–') }}</span>
+      </div>
+      <div class="entry-row">
+        <span class="entry-role">{{ entry.role }}</span>
+        {% set link = entry.website or entry.source %}
+        {% if link %}<span class="entry-meta"><a href="{{ link }}">{{ link }}</a></span>{% endif %}
+      </div>
+      <ul>
+        {% for item in entry.highlights %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    {% for entry in education %}
+    <div class="entry">
+      <div class="entry-row">
+        <span class="entry-org">{{ entry.org }}</span>
+        <span class="entry-dates">{{ entry.dates.replace('—', '–') }}</span>
+      </div>
+      <div class="entry-row">
+        <span class="entry-role">{{ entry.role }}</span>
+        {% if entry.location %}<span class="entry-meta">{{ entry.location }}</span>{% endif %}
+      </div>
+      <ul>
+        {% for item in entry.highlights %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+
+  {% if pdf.skills %}
+  <section>
+    <h2>Technical Strengths</h2>
+    <table class="skills-table">
+      {% for row in pdf.skills %}
+      <tr>
+        <th>{{ row['category'] }}</th>
+        <td>{{ row['items'] }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </section>
+  {% endif %}
+</body>
+</html>

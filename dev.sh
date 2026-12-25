@@ -2,5 +2,4 @@
 
 set -e
 
-uv run build.py --serve
-
+exec uv run build.py --serve

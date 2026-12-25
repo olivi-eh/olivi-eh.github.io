@@ -1,22 +1,24 @@
 """Generates the 1200x630 share images (og:image): one per blog post and draft, and a default for every other page."""
 
-from dataclasses import dataclass
-from functools import cache
 import hashlib
 import os
-from pathlib import Path
 import shutil
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
+from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-from builder.config import ROOT_DIR, STATIC_DIR, author, byline as byline_sentences, domain
+from builder.config import ROOT_DIR, STATIC_DIR, author, domain
+from builder.config import byline as byline_sentences
 from builder.log import BuildError
 
 WIDTH, HEIGHT = 1200, 630
-FONT_PATH = ROOT_DIR / 'builder' / 'fonts' / 'GoogleSansCode.ttf'
-PROFILE_PATH = STATIC_DIR / 'assets' / 'profile.jpg'
+FONT_PATH: Path = ROOT_DIR / 'builder' / 'fonts' / 'GoogleSansCode.ttf'
+PROFILE_PATH: Path = STATIC_DIR / 'assets' / 'profile.jpg'
 # Images are cached by their content, so rebuilds only redraw the ones whose text changed
-CACHE_DIR = ROOT_DIR / '.cache' / 'og'
+CACHE_DIR: Path = ROOT_DIR / '.cache' / 'og'
 SITE = domain.removeprefix('https://').rstrip('/')
 
 # Catppuccin Latte colours, as in static/style.css
@@ -60,15 +62,15 @@ DEFAULT_LABEL_GAP = 28
 DEFAULT_NAME_GAP = 28
 
 
-def font(size, weight):
+def font(size: int, weight: int) -> ImageFont.FreeTypeFont:
     f = ImageFont.truetype(str(FONT_PATH), size)
     f.set_variation_by_axes([weight])
     return f
 
 
-def wrap(text, f, max_width):
+def wrap(text: str, f: ImageFont.FreeTypeFont, max_width: int) -> list[str]:
     """Splits text into lines no wider than max_width, breaking between words."""
-    lines = []
+    lines: list[str] = []
     line = ''
     for word in text.split():
         candidate = f'{line} {word}'.strip()
@@ -82,16 +84,19 @@ def wrap(text, f, max_width):
     return lines
 
 
-def truncate(lines, max_lines, f, max_width):
+def truncate(lines: list[str], max_lines: int, f: ImageFont.FreeTypeFont, max_width: int) -> list[str]:
     if len(lines) <= max_lines:
         return lines
     words = lines[max_lines - 1].split()
     while len(words) > 1 and f.getlength(' '.join(words) + '…') > max_width:
         words.pop()
-    return lines[:max_lines - 1] + [' '.join(words).rstrip('.,;:') + '…']
+    return [*lines[: max_lines - 1], ' '.join(words).rstrip('.,;:') + '…']
 
 
-def fit_content(title, description):
+def fit_content(
+    title: str,
+    description: str,
+) -> tuple[ImageFont.FreeTypeFont, list[str], ImageFont.FreeTypeFont, list[str]]:
     """Picks the longest description, then the largest title size, that fit above the footer."""
     description_font = font(DESCRIPTION_SIZE, 400)
     description_lines = wrap(description, description_font, TEXT_WIDTH)
@@ -108,8 +113,10 @@ def fit_content(title, description):
             title_height = len(title_lines) * round(size * TITLE_LINE_HEIGHT)
             if title_height + TITLE_DESCRIPTION_GAP + shown * description_line_height <= available:
                 return (
-                    title_font, title_lines,
-                    description_font, truncate(description_lines, max_lines, description_font, TEXT_WIDTH),
+                    title_font,
+                    title_lines,
+                    description_font,
+                    truncate(description_lines, max_lines, description_font, TEXT_WIDTH),
                 )
 
     # Nothing fit: use the smallest title, truncated, and one line of description
@@ -118,7 +125,7 @@ def fit_content(title, description):
     return title_font, title_lines, description_font, truncate(description_lines, 1, description_font, TEXT_WIDTH)
 
 
-def circular_avatar(size):
+def circular_avatar(size: int) -> Image.Image:
     """Crops the profile photo to a circle with a thin outline, drawn at 4x and scaled down to smooth the edges."""
     scale = 4
     big = size * scale
@@ -146,16 +153,19 @@ class DefaultCard:
     label: str = SITE
 
 
-def has_own_image(page):
+Card = PostCard | DefaultCard
+
+
+def has_own_image(page: dict[str, Any]) -> bool:
     """Blog posts and drafts get an image of their own; every other page shares the default."""
     return page['template'] == 'blog'
 
 
-def share_image_path(page):
+def share_image_path(page: dict[str, Any]) -> str:
     return f'og/{page["slug"]}.png' if has_own_image(page) else DEFAULT_IMAGE
 
 
-def share_image_alt(page):
+def share_image_alt(page: dict[str, Any]) -> str:
     if not has_own_image(page):
         return f'{author}: {DefaultCard.byline}'
     # Post cards show the title and description, so the alt text gives both
@@ -164,7 +174,7 @@ def share_image_alt(page):
     return f'{title}{separator}{page["description"]}'
 
 
-def share_card(page):
+def share_card(page: dict[str, Any]) -> Card:
     if not has_own_image(page):
         return DefaultCard()
     details = None
@@ -178,7 +188,7 @@ def share_card(page):
     )
 
 
-def draw_post_card(card):
+def draw_post_card(card: PostCard) -> Image.Image:
     image = Image.new('RGB', (WIDTH, HEIGHT), BACKGROUND)
     draw = ImageDraw.Draw(image)
 
@@ -209,7 +219,7 @@ def draw_post_card(card):
     return image
 
 
-def draw_default_card(card):
+def draw_default_card(card: DefaultCard) -> Image.Image:
     image = Image.new('RGB', (WIDTH, HEIGHT), BACKGROUND)
     draw = ImageDraw.Draw(image)
 
@@ -221,8 +231,10 @@ def draw_default_card(card):
     name_line_height = round(DEFAULT_NAME_SIZE * DEFAULT_NAME_LINE_HEIGHT)
     byline_line_height = round(DEFAULT_BYLINE_SIZE * DEFAULT_BYLINE_LINE_HEIGHT)
     total = (
-        LABEL_SIZE + DEFAULT_LABEL_GAP
-        + len(name_lines) * name_line_height + DEFAULT_NAME_GAP
+        LABEL_SIZE
+        + DEFAULT_LABEL_GAP
+        + len(name_lines) * name_line_height
+        + DEFAULT_NAME_GAP
         + len(byline_lines) * byline_line_height
     )
 
@@ -245,35 +257,37 @@ def draw_default_card(card):
     return image
 
 
-def draw_card(card):
+def draw_card(card: Card) -> Image.Image:
     return draw_default_card(card) if isinstance(card, DefaultCard) else draw_post_card(card)
 
 
 @cache
-def _hash_renderer_inputs(stats):
+def _hash_renderer_inputs(stats: tuple[tuple[int, int], ...]) -> str:
     digest = hashlib.sha256()
     for path in (Path(__file__), FONT_PATH, PROFILE_PATH):
         digest.update(path.read_bytes())
     return digest.hexdigest()
 
 
-def renderer_version():
+def renderer_version() -> str:
     """Changes whenever this file, the font, or the profile photo does, which invalidates the cache."""
     stats = tuple((p.stat().st_mtime_ns, p.stat().st_size) for p in (Path(__file__), FONT_PATH, PROFILE_PATH))
     return _hash_renderer_inputs(stats)
 
 
-def generate_share_images(pages, out_dir):
-    """Writes each page's card to out_dir / page['og_image']. Returns how many images there are and how many had to be drawn."""
-    cards = {}
+def generate_share_images(pages: list[dict[str, Any]], out_dir: Path) -> tuple[int, int]:
+    """Writes each page's card to out_dir / page['og_image']. Returns total images and how many were redrawn."""
+    cards: dict[str, Card] = {}
     for page in pages:
         card = share_card(page)
         existing = cards.setdefault(page['og_image'], card)
         if existing != card:
-            raise BuildError(f'Two different share images would be written to {page["og_image"]}; rename {page["slug"]}')
+            raise BuildError(
+                f'Two different share images would be written to {page["og_image"]}; rename {page["slug"]}'
+            )
 
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    used = set()
+    used: set[str] = set()
     drawn = 0
     for image_path, card in cards.items():
         key = hashlib.sha256(f'{renderer_version()}{card!r}'.encode()).hexdigest()

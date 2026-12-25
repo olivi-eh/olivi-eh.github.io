@@ -256,7 +256,7 @@ header>a {
 #header-card>.site-name {
   font-family: var(--font-monospace);
   font-size: 2.5rem;
-  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 600;
+  font-weight: 600;
   color: var(--text-color);
   margin-top: 0.67em;
   margin-bottom: 0;
@@ -289,7 +289,7 @@ header>nav>ul {
 header>nav>ul>li>a {
   color: var(--text-color);
   border-bottom: none;
-  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 500;
+  font-weight: 500;
   padding: 0 10px;
   display: block;
   padding-top: 6px;
@@ -297,7 +297,7 @@ header>nav>ul>li>a {
 }
 
 header>nav>ul>li.active>a {
-  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 700;
+  font-weight: 700;
 }
 
 /* Social link labels only show in the tab bar, where every other item has one; aria-label names the link */
@@ -379,8 +379,7 @@ h4,
 h5,
 h6 {
   font-family: var(--font-monospace);
-  font-weight: 800;
-  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 600;
+  font-weight: 600;
   color: var(--header-color);
   margin-bottom: 0px;
 }
@@ -414,7 +413,7 @@ hr {
 
 strong,
 b {
-  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 700;
+  font-weight: 700;
 }
 
 a {
@@ -502,7 +501,7 @@ table>thead {
 }
 
 table>thead>tr>th {
-  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 700;
+  font-weight: 700;
   padding: 15px;
   border-bottom: 1px solid var(--borders-color);
 }
@@ -610,6 +609,10 @@ table>tbody>tr>td {
   color: var(--color-yellow);
 }
 
+.fa-secondary-yellow {
+  --fa-secondary-color: var(--color-yellow);
+}
+
 .color-orange {
   color: var(--color-orange);
 }
@@ -634,7 +637,7 @@ table>tbody>tr>td {
 }
 
 .admonition>.admonition-title {
-  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 700;
+  font-weight: 700;
   margin-bottom: -15px;
 }
 
@@ -713,7 +716,7 @@ table>tbody>tr>td {
 
 .blog-card-title {
   font-size: 1.2em;
-  font-variation-settings: "slnt" 0, "wdth" 100, "wght" 700;
+  font-weight: 700;
   margin: 0;
   line-height: var(--line-height);
 }

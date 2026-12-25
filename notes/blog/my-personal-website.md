@@ -96,7 +96,7 @@ In terms of responsiveness, I heavily leveraged media queries. In general, this 
 ```
 
 For the icons, I leveraged my trusty [Font Awesome](https://fontawesome.com/) Pro lifetime licence (one of my favourite Kickstarter purchases). For those on a budget, they do have a free tier with over 2,000 icons available. I am absolutely not sponsored; I just really like their offerings.
-<i class="fa-duotone fa-light fa-face-smile-hearts" style="--fa-primary-color: var(--ctp-red); --fa-secondary-color: var(--ctp-yellow);"></i>
+<i class="fa-duotone fa-light fa-face-smile-hearts color-red fa-secondary-yellow"></i>
 
 ![The same page styled, with my photo and name above a rounded navigation bar with icons, and the Now text in a monospace font inside a card](/static/images/my-personal-website/website-after-style.webp)
 {caption: The now/ page with styling.}

@@ -1,41 +1,22 @@
 <!DOCTYPE html>
-<html lang="en-CA" data-theme="winter">
+<html lang="{{ language }}" data-theme="winter">
 
   <head>
-    {% if not dev %}
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0546BJCVFH"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="{{ csp }}">
 
-      gtag('config', 'G-0546BJCVFH');
-    </script>
-    {% endif %}
-
-    <script>
-      // Applies a saved light/dark choice before the page draws, so it doesn't flash the system theme first
-      try {
-        const scheme = localStorage.getItem('color-scheme');
-        if (scheme === 'light' || scheme === 'dark') {
-          document.documentElement.dataset.colorScheme = scheme;
-        }
-      } catch { }
-    </script>
+    <script>{{ theme_init_script|safe }}</script>
 
     <title>{{ title }}</title>
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="author" content="Olivier Bourgeois">
+    <meta name="author" content="{{ author }}">
     <meta name="description" content="{{ description }}">
     {# Drafts only exist in dev builds; tag pages are also blocked in robots.txt; the 404 page is served for any missing URL #}
     <meta name="robots" content="{{ 'noindex, follow' if template == 'tag' or slug == '404' or page.draft else 'index, follow' }}">
 
     <meta property="og:site_name" content="{{ site_name }}">
-    <meta property="og:locale" content="en_CA">
+    <meta property="og:locale" content="{{ og_locale }}">
     <meta property="og:title" content="{{ title_raw or default_title }}">
     {% if template == "blog" and published %}
     <meta property="og:type" content="article">
@@ -66,19 +47,13 @@
     {% endif %}
     <link rel="alternate" type="application/rss+xml" title="RSS feed" href="/rss.xml">
     <link rel="alternate" type="application/atom+xml" title="Atom feed" href="/atom.xml">
-    <link rel="icon" type="image/x-icon" href="/static/favicon.ico?v=4" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=5">
+    <link rel="icon" type="image/x-icon" href="{{ asset_url('/static/favicon.ico') }}" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="{{ asset_url('/static/favicon.svg') }}">
 
-    <link rel="stylesheet" href="/static/fonts/css/fontawesome.min.css">
-    <link rel="stylesheet" href="/static/fonts/css/duotone-light.min.css">
-    <link rel="stylesheet" href="/static/fonts/css/regular.min.css">
-    <link rel="stylesheet" href="/static/fonts/css/brands.min.css">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preload" href="{{ google_sans_code_preload_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ asset_url('/static/fonts/google-sans-code.css') }}">
+    <link rel="stylesheet" href="{{ fa_css_placeholder }}">
+    <link rel="stylesheet" href="{{ asset_url('/static/style.css') }}">
     {% if structured_data %}
 
     <script type="application/ld+json">
@@ -91,14 +66,14 @@
     <a href="#main" class="skip-link">Skip to content</a>
     <header>
       <a href="/" class="d-xs-none">
-        <img src="/static/assets/profile.jpg" alt="Olivier Bourgeois" id="header-image" width="88" height="88">
+        <img src="/static/assets/profile.jpg" alt="{{ author }}" id="header-image" width="88" height="88">
       </a>
       <div id="header-card">
         {# The site name is the home page's h1; every other page has its own # heading as its h1 #}
         {% if slug == "index" %}
-        <h1 class="site-name">Olivier Bourgeois</h1>
+        <h1 class="site-name">{{ site_name }}</h1>
         {% else %}
-        <p class="site-name">Olivier Bourgeois</p>
+        <p class="site-name">{{ site_name }}</p>
         {% endif %}
         {# Up to tablets only the first line shows, to keep the header short #}
         <p>{{ byline[0] }}{% for line in byline[1:] %}<span class="d-md-none"><br>{{ line }}</span>{% endfor %}</p>
@@ -128,15 +103,11 @@
             </a></li>
         </ul>
         <ul class="d-xs-none" aria-label="Profiles">
-          <li><a href="https://github.com/olivi-eh" target="_blank" rel="noopener me" aria-label="GitHub (opens in new tab)">
-              <i class="fa-brands fa-github"></i><span class="nav-tab-label" aria-hidden="true">GitHub</span>
+          {% for profile in social_profiles if profile.header %}
+          <li><a href="{{ profile.url }}" target="_blank" rel="noopener me" aria-label="{{ profile.name }} (opens in new tab)">
+              <i class="{{ profile.icon }}"></i><span class="nav-tab-label" aria-hidden="true">{{ profile.name }}</span>
             </a></li>
-          <li><a href="https://www.linkedin.com/in/olivi-eh/" target="_blank" rel="noopener me" aria-label="LinkedIn (opens in new tab)">
-              <i class="fa-brands fa-linkedin"></i><span class="nav-tab-label" aria-hidden="true">LinkedIn</span>
-            </a></li>
-          <li><a href="https://bsky.app/profile/olivi-eh.dev" target="_blank" rel="noopener me" aria-label="Bluesky (opens in new tab)">
-              <i class="fa-brands fa-bluesky"></i><span class="nav-tab-label" aria-hidden="true">Bluesky</span>
-            </a></li>
+          {% endfor %}
         </ul>
       </nav>
     </header>

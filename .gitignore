@@ -5,6 +5,8 @@ out/
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
 
 # IDEs and OS files
 .idea/
@@ -13,6 +15,10 @@ __pycache__/
 # Drafts stay local; only the post template is tracked
 notes/wip/*
 !notes/wip/\!template.md
+static/images/wip/
+
+# Private Font Awesome Pro checkout (cloned from olivi-eh/fa-pro)
+vendor/fa-pro/
 
 # Build cache (generated share images)
 .cache/

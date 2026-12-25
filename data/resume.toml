@@ -6,7 +6,7 @@ role = "Senior DevRel Developer"
 org = "Google"
 dates = "2020 — Now"
 location = "Toronto, ON"
-logo = "logo-google.png"
+logo = "logo-google.webp"
 logo_height = 40
 highlights = [
     "Technical lead for flagship Google Cloud reference architectures, Microservices Demo and Bank of Anthos, showcasing cloud-native best practices, totalling 21,000+ stars.",
@@ -22,7 +22,7 @@ role = "Senior Software Developer"
 org = "Dell EMC"
 dates = "2018 — 2020"
 location = "Moncton, NB"
-logo = "logo-dell-emc.png"
+logo = "logo-dell-emc.webp"
 logo_height = 30
 highlights = [
     "Developer on a software offering for storing and analyzing high volumes of streaming data.",
@@ -38,7 +38,7 @@ role = "Research Assistant"
 org = "Mount Allison University"
 dates = "2018"
 location = "Sackville, NB"
-logo = "logo-mount-allison.png"
+logo = "logo-mount-allison.webp"
 logo_height = 40
 highlights = [
     "Developed a custom template for displaying dynamically loaded data on Ektron CMS.",
@@ -51,7 +51,7 @@ role = "Software Developer"
 org = "Canada Moto Guide"
 dates = "2016 — 2017"
 location = "Sackville, NB"
-logo = "logo-canada-moto-guide.png"
+logo = "logo-canada-moto-guide.webp"
 logo_height = 35
 highlights = [
     "Revamped the overall feel of the website with bolder colours and responsive design.",
@@ -64,7 +64,7 @@ role = "Software Development Intern"
 org = "Dell EMC"
 dates = "2017"
 location = "Moncton, NB"
-logo = "logo-dell-emc.png"
+logo = "logo-dell-emc.webp"
 logo_height = 30
 highlights = [
     "Implemented a metric aggregation system for multi-node clusters using StatsD and Graphite.",
@@ -77,7 +77,7 @@ role = "IT Technician"
 org = "Mount Allison University"
 dates = "2015 — 2017"
 location = "Sackville, NB"
-logo = "logo-mount-allison.png"
+logo = "logo-mount-allison.webp"
 logo_height = 40
 highlights = [
     "Performed troubleshooting of various software and hardware issues.",
@@ -90,7 +90,7 @@ role = "Teaching Assistant"
 org = "Mount Allison University"
 dates = "2015 — 2017"
 location = "Sackville, NB"
-logo = "logo-mount-allison.png"
+logo = "logo-mount-allison.webp"
 logo_height = 40
 highlights = [
     "Helped and guided students during computer science course labs.",
@@ -103,7 +103,7 @@ role = "Software Development Intern"
 org = "EMC Corporation"
 dates = "2016"
 location = "Moncton, NB"
-logo = "logo-emc-corporation.png"
+logo = "logo-emc-corporation.webp"
 logo_height = 35
 highlights = [
     "Led the development and automation of a virtual cluster deployment tool running in OpenStack.",
@@ -116,8 +116,8 @@ role = "Creator"
 org = "Kaero"
 dates = "2024 — Now"
 source = "https://github.com/olivi-eh/kaero"
-logo = "logo-kaero.png"
-logo_dark = "logo-kaero-dark.png"
+logo = "logo-kaero.webp"
+logo_dark = "logo-kaero-dark.webp"
 logo_height = 30
 highlights = [
     "Kaero is a lightweight and cozy terminal-based IRC client built in Golang.",
@@ -131,8 +131,8 @@ org = "XIV ToDo"
 dates = "2021 — Now"
 website = "https://xivtodo.com"
 source = "https://github.com/olivi-eh/xivtodo"
-logo = "logo-xivtodo.png"
-logo_dark = "logo-xivtodo-dark.png"
+logo = "logo-xivtodo.webp"
+logo_dark = "logo-xivtodo-dark.webp"
 logo_height = 30
 highlights = [
     "XIV ToDo is a companion web app for the massively multiplayer online game, Final Fantasy XIV.",
@@ -147,8 +147,8 @@ org = "olivi-eh.dev"
 dates = "2015 — Now"
 website = "https://olivi-eh.dev"
 source = "https://github.com/olivi-eh/olivi-eh.github.io"
-logo = "logo-olivi-eh.png"
-logo_dark = "logo-olivi-eh-dark.png"
+logo = "logo-olivi-eh.webp"
+logo_dark = "logo-olivi-eh-dark.webp"
 logo_height = 30
 logo_alt = "Logo for olivi-eh/"
 highlights = [
@@ -162,10 +162,42 @@ role = "B.Sc. Computer Science"
 org = "Mount Allison University"
 dates = "2014 — 2018"
 location = "Sackville, NB"
-logo = "logo-mount-allison.png"
+logo = "logo-mount-allison.webp"
 logo_height = 40
 highlights = [
     "President of the Mathematics and Computer Science Society.",
     "Senior team member for the International Collegiate Programming Contest.",
     "Peer tutor for the Meighen Centre for Learning Assistance and Research.",
 ]
+
+# Metadata and technical strengths used by generate_resume_pdf.py to build static/assets/OlivierBourgeois-Resume.pdf
+[pdf]
+tagline = "Senior DevRel Developer — Cloud, back-end development, and developer experience."
+email = "bourgeoisor@gmail.com"
+website = "https://olivi-eh.dev"
+employment_limit = 2
+projects_limit = 2
+
+[[pdf.skills]]
+category = "Languages"
+items = "Go, Python, Java, JavaScript, C++, Shell"
+
+[[pdf.skills]]
+category = "AI"
+items = "Gemini, Vertex AI, ADK, MCP, Copilot, LangChain"
+
+[[pdf.skills]]
+category = "Web"
+items = "HTML5, CSS3, JavaScript, Vue.js"
+
+[[pdf.skills]]
+category = "Tools"
+items = "Git, Google Cloud, Kubernetes, Docker, Terraform, Atlassian, Jenkins, Ansible"
+
+[[pdf.skills]]
+category = "Concepts"
+items = "Algorithm Design, RESTful Principles, Agile Methodologies"
+
+[[pdf.skills]]
+category = "Systems"
+items = "Linux, macOS, Windows"
